@@ -11,7 +11,7 @@ import (
 )
 
 // WebApp is where the email flows live (parsing an .eml needs a browser).
-var WebApp = "https://cachet.vercel.app"
+var WebApp = "https://cachet-dkim.vercel.app"
 
 // SetWebApp updates the web app URL shown in links.
 func SetWebApp(cur realm, url string) {

@@ -5,7 +5,7 @@ DKIM signatures, verified inside GnoVM: no oracle, no bot, no backend.
 
 | | |
 | --- | --- |
-| Web app | https://cachet.vercel.app |
+| Web app | https://cachet-dkim.vercel.app |
 | Realm (gnoweb) | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/cachet |
 | DKIM library | https://onyx.testnets.gno.land/p/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/dkim |
 | Demo consumer | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/edufaucet |
@@ -28,14 +28,14 @@ means:
 
 1. Install [Adena](https://adena.app), switch to Onyx and get test GNOT from the
    [faucet](https://faucet.gno.land).
-2. Open [/verify](https://cachet.vercel.app/verify) and drop in any `.eml` you
+2. Open [/verify](https://cachet-dkim.vercel.app/verify) and drop in any `.eml` you
    have (Gmail: ⋮ → *Download message*). The signature is checked twice: in
    your browser, and on chain via a free query. Press **Flip one byte** and both
    checks fail.
-3. Open [/badge](https://cachet.vercel.app/badge). Email yourself with the
+3. Open [/badge](https://cachet-dkim.vercel.app/badge). Email yourself with the
    subject it shows (`cachet:<your address>`), download that email, and drop it
    in. You get a domain badge with an SVG seal on gnoweb.
-4. Open [/send](https://cachet.vercel.app/send) and send 1 GNOT to a friend's
+4. Open [/send](https://cachet-dkim.vercel.app/send) and send 1 GNOT to a friend's
    email. Share the link and watch them claim it.
 
 ## How it works
