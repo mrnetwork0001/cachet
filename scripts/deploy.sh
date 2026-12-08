@@ -7,10 +7,10 @@
 # Packages are immutable once added, so every step first checks whether the
 # path already exists and skips it. Run the Gno tests before anything is sent.
 #
-# Measured on a local chain (gno 1.8.1, storage price 100 ugnot/byte):
-#   p/dkim        ~50M gas,  74 KB storage  ->  ~7.4 GNOT deposit
-#   r/cachet     ~107M gas, 112 KB storage  -> ~11.3 GNOT deposit
-#   r/edufaucet   ~12M gas,   8 KB storage  ->  ~0.8 GNOT deposit
+# Deployed to onyx-1 on 2026-12-08 (storage price 100 ugnot/byte):
+#   p/dkim       ~116M gas,  74 KB storage  ->  ~7.4 GNOT deposit
+#   r/cachet      ~90M gas, 112 KB storage  -> ~11.3 GNOT deposit
+#   r/edufaucet   ~10M gas,   8 KB storage  ->  ~0.8 GNOT deposit
 # so the deployer needs roughly 20 GNOT plus fees and any faucet donation.
 set -euo pipefail
 
@@ -44,22 +44,33 @@ balance_ugnot() {
   query "bank/balances/$ADDR" "" | python3 -c 'import sys,re;m=re.search(r"(\d+)ugnot",sys.stdin.read());print(m.group(1) if m else 0)'
 }
 
-tx() { # gas-wanted, then gnokey maketx args
-  local gas="$1"; shift
-  local fee=$(( gas / 1000 * 12 / 10 + 1 )) # min price is 1 ugnot / 1000 gas; 20% over
+tx() { # gnokey maketx args. Simulates first (free) and pays for measured gas + 10%.
+  local out used gas fee
+  out="$("$GNOKEY" maketx "$@" -gas-wanted 2000000000 -gas-fee 2000000ugnot \
+    -chainid "$CHAIN_ID" -remote "$RPC" -broadcast -simulate only \
+    -insecure-password-stdin "$KEY" <"$PASSWORD_FILE" 2>&1)" || { echo "$out" | grep -E "Data:|Error" | head -3 >&2; return 1; }
+  used="$(echo "$out" | sed -n 's/^GAS USED: *//p')"
+  [[ -n "$used" ]] || { echo "$out" >&2; return 1; }
+  gas=$(( used * 11 / 10 ))
+  fee=$(( gas / 1000 + 1 )) # min price is 1 ugnot per 1000 gas; the full fee is charged
+  echo "  simulated ${used} gas -> wanted ${gas}, fee ${fee}ugnot"
   "$GNOKEY" maketx "$@" \
     -gas-wanted "$gas" -gas-fee "${fee}ugnot" \
-    -chainid "$CHAIN_ID" -remote "$RPC" -broadcast \
+    -chainid "$CHAIN_ID" -remote "$RPC" -broadcast -simulate skip \
     -insecure-password-stdin "$KEY" <"$PASSWORD_FILE"
 }
 
-addpkg() { # dir, pkgpath, gas, max-deposit-ugnot
+addpkg() { # dir, pkgpath, max-deposit-ugnot
   if exists "$2"; then
     echo "• $2 already exists, skipping"
     return
   fi
   echo "• adding $2"
-  tx "$3" addpkg -pkgdir "$1" -pkgpath "$2" -max-deposit "${4}ugnot"
+  tx addpkg -pkgdir "$1" -pkgpath "$2" -max-deposit "${3}ugnot"
+  # The public RPC balances across nodes that can lag a few blocks; a call
+  # simulated against a lagging node fails with "unexpected node". Wait.
+  until exists "$2"; do sleep 3; done
+  sleep 10
 }
 
 [[ -r "$PASSWORD_FILE" ]] || { echo "missing $PASSWORD_FILE" >&2; exit 1; }
@@ -75,13 +86,13 @@ fi
 echo "Running Gno tests…"
 (cd "$ROOT/gno" && "$GNO" test ./p/dkim ./r/cachet ./r/edufaucet)
 
-addpkg "$ROOT/gno/p/dkim" "$DKIM" 80000000 9000000
-addpkg "$ROOT/gno/r/cachet" "$CACHET" 160000000 14000000
-addpkg "$ROOT/gno/r/edufaucet" "$FAUCET" 25000000 1500000
+addpkg "$ROOT/gno/p/dkim" "$DKIM" 9000000
+addpkg "$ROOT/gno/r/cachet" "$CACHET" 14000000
+addpkg "$ROOT/gno/r/edufaucet" "$FAUCET" 1500000
 
 if (( FUND_FAUCET > 0 )); then
   echo "• donating ${FUND_FAUCET}ugnot to edufaucet"
-  tx 20000000 call -pkgpath "$FAUCET" -func Donate -send "${FUND_FAUCET}ugnot"
+  tx call -pkgpath "$FAUCET" -func Donate -send "${FUND_FAUCET}ugnot"
 fi
 
 echo

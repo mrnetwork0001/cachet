@@ -138,7 +138,7 @@ local gno 1.8.1 node, whose stdlibs are byte-identical to Onyx's.
 | `ClaimDrop` | ≈ 27 M | ≈ 0.02 GNOT |
 | `CreateDrop` | ≈ 13 M | ≈ 0.35 GNOT |
 | `ProposeKey` | ≈ 17 M | ≈ 0.46 GNOT |
-| Deploy `p/dkim` / `r/cachet` | 50 M / 107 M | 7.4 / 11.3 GNOT |
+| Deploy `p/dkim` / `r/cachet` (Onyx) | 116 M / 90 M | 7.4 / 11.3 GNOT |
 
 Getting verification from ~52 M down to ~9 M meant working around the
 interpreter's costs. Bytes are sliced, not appended one at a time. Base64 is
