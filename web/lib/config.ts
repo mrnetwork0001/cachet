@@ -1,0 +1,22 @@
+// Network settings. Defaults target the Onyx testnet; set NEXT_PUBLIC_* to
+// point the app at a local gnodev chain (chain id "dev").
+
+const ADDR = "g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m";
+
+export const config = {
+  chainId: process.env.NEXT_PUBLIC_CHAIN_ID ?? "onyx-1",
+  chainName: process.env.NEXT_PUBLIC_CHAIN_NAME ?? "Gno.land Onyx testnet",
+  rpc: process.env.NEXT_PUBLIC_RPC ?? "https://rpc.onyx.testnets.gno.land:443",
+  gnoweb: process.env.NEXT_PUBLIC_GNOWEB ?? "https://onyx.testnets.gno.land",
+  faucet: "https://faucet.gno.land",
+  pkg: process.env.NEXT_PUBLIC_CACHET_PKG ?? `gno.land/r/${ADDR}/cachet`,
+  dkimPkg: `gno.land/p/${ADDR}/dkim`,
+  faucetPkg: process.env.NEXT_PUBLIC_FAUCET_PKG ?? `gno.land/r/${ADDR}/edufaucet`,
+  github: "https://github.com/mrnetwork0001/cachet",
+};
+
+export const realmUrl = (sub = "") => `${config.gnoweb}/${config.pkg.replace(/^gno\.land\//, "")}${sub ? ":" + sub : ""}`;
+export const pkgUrl = (pkg: string) => `${config.gnoweb}/${pkg.replace(/^gno\.land\//, "")}`;
+
+export const SUBJECT_PREFIX = "cachet:";
+export const UGNOT = 1_000_000;

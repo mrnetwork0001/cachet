@@ -22,6 +22,7 @@ import (
 	"crypto/sha256"
 	"crypto/x509"
 	"encoding/base64"
+	"encoding/json"
 	"encoding/pem"
 	"flag"
 	"fmt"
@@ -60,12 +61,16 @@ var (
 	keyDir = flag.String("keys", "testdata", "directory holding the fixed RSA test keys")
 	out    = flag.String("out", "../../gno/p/dkim/vectors_test.gno", "output file")
 	outR   = flag.String("out-realm", "../../gno/r/cachet/vectors_test.gno", "realm test vectors")
+	outW   = flag.String("out-web", "../../web/lib/fixtures/vectors.json", "web test fixtures")
 	outE   = flag.String("out-faucet", "../../gno/r/edufaucet/vectors_test.gno", "edufaucet test vectors")
 	keys   = map[string]*key{}
 	extra  = map[string]string{} // selectors with no signer (revoked etc.)
 )
 
-var signFor = flag.String("sign-for", "", "print a signed, stripped header block whose Subject names this address, and exit")
+var (
+	signFor  = flag.String("sign-for", "", "print a signed, stripped header block whose Subject names this address, and exit")
+	signFull = flag.Bool("full", false, "with -sign-for: print the whole signed message (an .eml) instead")
+)
 
 func main() {
 	flag.Parse()
@@ -73,6 +78,10 @@ func main() {
 	if *signFor != "" {
 		msg := mail("Dev <dev@example.com>", "cachet:"+*signFor)
 		signed := sign(msg, opts("rsa2048", dkim.CanonicalizationRelaxed, []string{"From", "To", "Subject", "Date", "Message-ID", "MIME-Version"}))
+		if *signFull {
+			fmt.Print("Received: from mail.example.com by mx.example.net\r\nX-Spam-Score: 0\r\n" + signed)
+			return
+		}
 		hdr, _ := splitHeaderBlock(signed)
 		fmt.Print(stripped("cli", vector{headers: hdr}).headers)
 		return
@@ -144,7 +153,8 @@ func main() {
 	}
 	writeGno(vs)
 	log.Printf("wrote %d vectors to %s", len(vs), *out)
-	writeRealmVectors()
+	rvs := writeRealmVectors()
+	writeWebFixtures(vs, rvs)
 }
 
 // ---------------------------------------------------------------- messages
@@ -604,7 +614,9 @@ func mail(from, subject string) string {
 		"\r\n" + body
 }
 
-func writeRealmVectors() {
+type realmVec struct{ name, headers, full string }
+
+func writeRealmVectors() []realmVec {
 	std := []string{"From", "To", "Subject", "Date", "Message-ID", "MIME-Version"}
 	rsa := opts("rsa2048", dkim.CanonicalizationRelaxed, std)
 	ed := opts("ed", dkim.CanonicalizationRelaxed, std)
@@ -612,7 +624,7 @@ func writeRealmVectors() {
 	uni.o.Domain, uni.o.Selector = "uni.edu", "s1"
 	noSubj := opts("rsa2048", dkim.CanonicalizationRelaxed, []string{"From", "To", "Date"})
 
-	type rv struct{ name, headers string }
+	type rv struct{ name, headers, full string }
 	var vs []rv
 	addv := func(name, msg string, o signOpts, mut mutation) {
 		signed := sign(msg, o)
@@ -620,7 +632,7 @@ func writeRealmVectors() {
 			signed = mut(signed)
 		}
 		hdr, _ := splitHeaderBlock(signed)
-		vs = append(vs, rv{name, stripped(name, vector{headers: hdr}).headers})
+		vs = append(vs, rv{name, stripped(name, vector{headers: hdr}).headers, signed})
 	}
 	addv("alice", mail("Alice <alice@example.com>", "cachet:"+addrAlice), rsa, nil)
 	addv("alice_ed25519", mail("Alice <alice@example.com>", "cachet:"+addrAlice), ed, nil)
@@ -667,4 +679,54 @@ func writeRealmVectors() {
 	if err := os.WriteFile(*outE, []byte(e.String()), 0o644); err != nil {
 		log.Fatal(err)
 	}
+	var out []realmVec
+	for _, v := range vs {
+		out = append(out, realmVec{v.name, v.headers, v.full})
+	}
+	return out
+}
+
+// writeWebFixtures emits the same vectors as JSON for web/lib tests: the
+// DKIM vectors for the TypeScript verifier, and full messages with their
+// expected stripped form for the .eml stripper.
+func writeWebFixtures(vs []vector, rvs []realmVec) {
+	type dv struct {
+		Name        string `json:"name"`
+		Headers     string `json:"headers"`
+		WantValid   bool   `json:"wantValid"`
+		WantFrom    string `json:"wantFrom"`
+		WantSubject string `json:"wantSubject"`
+	}
+	type sv struct {
+		Name     string `json:"name"`
+		Full     string `json:"full"`
+		Stripped string `json:"stripped"`
+	}
+	f := struct {
+		Keys  map[string]string `json:"keys"`
+		DKIM  []dv              `json:"dkim"`
+		Strip []sv              `json:"strip"`
+	}{Keys: map[string]string{}}
+	for _, sel := range []string{"rsa2048", "rsa2048b", "rsa1024", "weak", "ed"} {
+		f.Keys[domain+"/"+sel] = keys[sel].txt
+	}
+	f.Keys[domain+"/revoked"] = extra["revoked"]
+	f.Keys["uni.edu/s1"] = keys["rsa1024"].txt
+	for _, v := range vs {
+		f.DKIM = append(f.DKIM, dv{v.name, v.headers, v.wantValid, v.wantFrom, v.wantSubject})
+	}
+	for _, v := range rvs {
+		f.Strip = append(f.Strip, sv{v.name, v.full, v.headers})
+	}
+	b, err := json.MarshalIndent(f, "", "  ")
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Dir(*outW), 0o755); err != nil {
+		log.Fatal(err)
+	}
+	if err := os.WriteFile(*outW, b, 0o644); err != nil {
+		log.Fatal(err)
+	}
+	log.Printf("wrote web fixtures to %s", *outW)
 }

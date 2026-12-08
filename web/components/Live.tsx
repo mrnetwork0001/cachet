@@ -1,0 +1,86 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { getFeed, getStats, getDomains, formatGnot, type Activity, type Stats } from "@/lib/gno";
+
+export function LiveStats() {
+  const [s, setS] = useState<Stats | null>(null);
+  const [err, setErr] = useState(false);
+  useEffect(() => {
+    getStats()
+      .then(setS)
+      .catch(() => setErr(true));
+  }, []);
+  const cells: [string, string][] = s
+    ? [
+        ["GNOT sent to emails", formatGnot(s.ugnotSent).replace(" GNOT", "")],
+        ["Drops claimed", `${s.dropsClaimed}/${s.drops}`],
+        ["Domain badges", String(s.badges)],
+        ["Domains", String(s.domains)],
+        ["DKIM keys", String(s.keys)],
+      ]
+    : [];
+  if (err) return <p className="text-sm text-ink-soft">Live stats are unavailable right now.</p>;
+  return (
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+      {(s ? cells : Array.from({ length: 5 }, () => ["…", "…"])).map(([label, v], i) => (
+        <div key={i} className="paper-card px-4 py-3">
+          <div className="font-serif text-2xl font-semibold">{v}</div>
+          <div className="text-xs text-ink-soft">{label}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const icon: Record<string, string> = { drop: "✉️", claim: "🔓", refund: "↩️", badge: "🔏", key: "🔑" };
+
+function ago(t: number) {
+  const d = Date.now() / 1000 - t;
+  if (d < 60) return "just now";
+  if (d < 3600) return `${Math.floor(d / 60)} min ago`;
+  if (d < 86400) return `${Math.floor(d / 3600)} h ago`;
+  return `${Math.floor(d / 86400)} d ago`;
+}
+
+export function LiveFeed() {
+  const [feed, setFeed] = useState<Activity[] | null>(null);
+  const [domains, setDomains] = useState<{ domain: string; count: number }[]>([]);
+  useEffect(() => {
+    getFeed()
+      .then(setFeed)
+      .catch(() => setFeed([]));
+    getDomains()
+      .then(setDomains)
+      .catch(() => {});
+  }, []);
+  return (
+    <div className="grid gap-6 md:grid-cols-2">
+      <div className="paper-card p-5">
+        <h3 className="font-serif text-lg font-semibold">On chain, just now</h3>
+        <ul className="mt-3 space-y-2 text-sm">
+          {feed === null && <li className="text-ink-soft">Loading…</li>}
+          {feed?.length === 0 && <li className="text-ink-soft">Nothing yet. Be the first.</li>}
+          {feed?.slice(0, 8).map((a, i) => (
+            <li key={i} className="flex gap-2">
+              <span>{icon[a.kind] ?? "•"}</span>
+              <span className="flex-1">{a.text}</span>
+              <span className="text-ink-soft">{ago(a.time)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="paper-card p-5">
+        <h3 className="font-serif text-lg font-semibold">Verified domains</h3>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {domains.length === 0 && <span className="text-sm text-ink-soft">No badges yet.</span>}
+          {domains.map((d) => (
+            <span key={d.domain} className="rounded-full border border-line bg-white px-3 py-1 text-sm">
+              @{d.domain} <span className="text-ink-soft">{d.count}</span>
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,307 @@
+{
+  "keys": {
+    "example.com/ed": "v=DKIM1; k=ed25519; p=9MQLfdynDYdjIY+jME3EEZrel6Ts3My1qkxLyRSl4mk=",
+    "example.com/revoked": "v=DKIM1; k=rsa; p=",
+    "example.com/rsa1024": "v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDRzdxe/RHrFM5P6ZhP52U7ELjylGwqQbkLuIH2XdnUtrTGXgaK5VlHtr9fhnqw84/gOMOYMSZsimM5MtKH/9djpO9YZW7n3gt/+tQIvENS617cKmTyAJ+ar44lLtJHu7NTO1wQoG8oHwGq1xgkGAHSClouU0wQ0OuY8IYJpjFGwQIDAQAB",
+    "example.com/rsa2048": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA30gVwsas3hngifHto9SHl7oYOAjnIEvSPvRnEy5exHyfZJBS5Gs8bnqgm1+kCNA57mUZVP35YI8u1uBBocGdZ9vLk1PPSq2FukJ3VIRLddjnOAGNL2eI6DIA2OX/hbHVzPtolf15AgNKfijsyUpZyAENsWb64PcaEOT2AOesoH9ku+cEW8RloQ8af5IKlnSsROYTfSKaxBjfEdKElA57fd4f/O/SnRbpjMdxWB7Juli/LXNZ0ZpkU4BVG5RvLsKDu7Jr0fS29NqALEIvUoe2fr66TVxGmcjo3ijjGo29r+GWj4Y01CCtZXKyYUZerXdVfqg4Jgqn2+7myIwJYIWTYQIDAQAB",
+    "example.com/rsa2048b": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwPaWykaZZl2nfsDUyMtK8GbUUOGexQ6HwE9k3/oOwPBm+orj49PhXRVGmGM6zghTcHUHnIXGEXHRB6h8Yjmq/VztPOLBA/JL4AulsYewptYJiZktyDocq8+ZkQVMc4xyRqlOJEYezTNlBQGHGhLUiYAhLMn8JeudmpHP2j0qDQzPJt1/DN6d4q8GnyawgXFcZpKGTYm8MezXWMzGnbS3ggB/5e1/fNzTgJKgzvVmNbDfw1ri90KtH7H/w/8x/Lhem5hswD4+vpp3iYfKGxNgi+2J07PMKaAtY8Tp9h6YA1/XjAD1/df2nlCl/fFkrf9OimJAbBI2a/J/i84uhXPN6QIDAQAB",
+    "example.com/weak": "v=DKIM1; k=rsa; p=MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBANfWzQGTS4GJbO4vnm0wDk+omUKTUaHGPG2OzuflSg18HNt72N44KSVxWKIcw7H8/alOjjM8ZQDF889jx9816wECAwEAAQ==",
+    "uni.edu/s1": "v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDRzdxe/RHrFM5P6ZhP52U7ELjylGwqQbkLuIH2XdnUtrTGXgaK5VlHtr9fhnqw84/gOMOYMSZsimM5MtKH/9djpO9YZW7n3gt/+tQIvENS617cKmTyAJ+ar44lLtJHu7NTO1wQoG8oHwGq1xgkGAHSClouU0wQ0OuY8IYJpjFGwQIDAQAB"
+  },
+  "dkim": [
+    {
+      "name": "rsa2048_relaxed",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728229;\r\n v=1;\r\n b=cZYeN5tm8ABNiu6cEqxJDUMSeMX1PWfqx32L1dtE0ybI2mw31ZWm2hRio062ddinH2pN08s4\r\n v0jX2KQZL4lbtGCyV8RLyN4gbYpRkJ2R1Zup8VMPsSOVuryjQu9ZB20Z/I/hCEFm2qZ3zA9yhe+\r\n SEGXIAeG4cvBs4TfT1A4oftjDNNzV/gRCwwFRMIWTHdCp6Kvxb4wU2/DoWuEsB8QAgeYULCOPB5\r\n LJN2yzLCJhQOCgL45dcv/mtYwS4Z8rgRRkMaqVq9jyUiO4jWKQNwem4d4WB7fzzXLVIp/33F+Tf\r\n WQBCZ/CGb0xBPxl3fxUb/Dchzcj+mZYh/Ri7jEiWhSmTQ==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": true,
+      "wantFrom": "alice@example.com",
+      "wantSubject": "cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m"
+    },
+    {
+      "name": "rsa2048_simple",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=simple/simple; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728229;\r\n v=1;\r\n b=VoXjzH/OuEbBMOrQuMVhrjiBza/uTNzJc8mcAq2LCcoK3HvNQLkQd4FWVYZR02nRWIRK1HhI\r\n BqueqTuHyJ0qScwGkjgIedwtSgQjaq+CvDJdEb9RfDr+V0SxtFIVAPl2ElkrnEvVL113FPNEskD\r\n bte7377yso4Abb0wHBfWOjlu3+dqCpkY/qmszcErOT7V6EM32EOmENMvUI2BGHqS7dqthsD5Nfi\r\n PLL2keRZUVtKnswxL/I89sxpYv696w+xIwzdGsPcixeijcSnjxth3ntO2zmgk0GrLjLnM2wCfHx\r\n pfrRD7ANfynC05iIU+nYo+iEZD1iYwj6Yy9zqLCNsHcRg==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": true,
+      "wantFrom": "alice@example.com",
+      "wantSubject": "cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m"
+    },
+    {
+      "name": "rsa1024_relaxed",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa1024; t=1796728229;\r\n v=1;\r\n b=sZUJF+GtCcPmz6i7NxGudolWe66qYCS8pJ+1qan5vhG03dym0RquG7elrJ9fM7RvVK9JRYg0\r\n 5TnuZLbNtjewH3dCee99KAzXO3cjkH0PYKtTViXDkmwfaGgr30cD3+A8Y0l4Gngx4/iNXn0ANUm\r\n fVQwIT6MXXuPtoDJ5w6gFxpM=\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": true,
+      "wantFrom": "alice@example.com",
+      "wantSubject": "cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m"
+    },
+    {
+      "name": "ed25519_relaxed",
+      "headers": "DKIM-Signature: a=ed25519-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=ed; t=1796728229; v=1;\r\n b=6b+7j1IA4lPVWMssAnkslxA1UYlCOlSshX757X79HRj61uh3xyGN1KUVweYjIkligfxK4m50\r\n MldmbafsNpITDQ==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": true,
+      "wantFrom": "alice@example.com",
+      "wantSubject": "cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m"
+    },
+    {
+      "name": "ed25519_simple",
+      "headers": "DKIM-Signature: a=ed25519-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=simple/simple; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=ed; t=1796728229; v=1;\r\n b=QQboHw31+98ydkby+V+VkKvz9EDnMNFO45NkFMwdbMbvyZ52Iq098c5Andc8/3jfrM1zHcmy\r\n 6nZHI4GxltepCg==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": true,
+      "wantFrom": "alice@example.com",
+      "wantSubject": "cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m"
+    },
+    {
+      "name": "folded_relaxed",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728229;\r\n v=1;\r\n b=fn1IF4k8CMpDp6YfxoM6OpKXzvBPKUYi0g7ZzwTMSfP+Ck2SWETL/DJDA4P5LzSIo/CijBp+\r\n D323crcfSGODD6TcvzTYSWqlwhN+L2VwaLv1r+w9V2xfRhc1tDCMVo6HML/Fjx/kqRx70uKLikn\r\n h+uoVlGvpQgP/kC3Ggg0BvAgj8T8ZPmiS8wujIZxFiQDC+bibVmk/UTAjK8JhRrAikAwfW8nLeX\r\n zGnvFmRgYuN8Ka4+wgES5aOWkaYjrQuEen54HSm2Kt4Z96AVj0XZeDeMZ0J2OAoz4MseCW4cGNq\r\n svF9iM/d1fdDWh6aPwuWqeWOciiCOr/HdsoVFrAI1h0aw==\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-2@example.com\u003e\r\nSubject:   cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\n\t   and a folded   continuation\t line  \r\nFrom: \"Alice\r\n Example\" \u003calice@example.com\u003e\r\nTo:\talice@example.com,\r\n\tbob@example.com\r\n",
+      "wantValid": true,
+      "wantFrom": "alice@example.com",
+      "wantSubject": "cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m and a folded continuation line"
+    },
+    {
+      "name": "folded_simple",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=simple/simple; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728229;\r\n v=1;\r\n b=JCj+LtGyHAm3/XA01qIYbExqJ8pw70KVIpKqxkdMWFY2qxXxU+wH/AV+CNFp2PqAUOVVSgXB\r\n 9jcDkNkVaEsP0tmMYZ5v72f0QZqLPIEUYakQTUj2HAgTpVXBSS3nKb3cZHyIuh3T8KK59+1D58i\r\n Osocg5C4Dfu/XjgDUobeiLVCQbGj4NJEudM32SOAgNs0BhQP9Y7ebAqq8nS4YUmoykWGAnZmX47\r\n Hu29NfY/AyjoVFHqKJhEwef98NpVDEAe1bF7vCAiZ/2WTabzB+rpchkb41RQfSmj3iPJLW514O/\r\n V/dClCNPQAto2XtprcyBnXEadxcPfarBYurmiVMDXqxaQ==\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-2@example.com\u003e\r\nSubject:   cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\n\t   and a folded   continuation\t line  \r\nFrom: \"Alice\r\n Example\" \u003calice@example.com\u003e\r\nTo:\talice@example.com,\r\n\tbob@example.com\r\n",
+      "wantValid": true,
+      "wantFrom": "alice@example.com",
+      "wantSubject": "cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m and a folded continuation line"
+    },
+    {
+      "name": "mixedcase_relaxed",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728229;\r\n v=1;\r\n b=T6Id/5quOYOyrGNbySVFf93R+npjn5FMw1X9qA2oFCSK/qPNm+aca+o0A+ysqq7Alawz+Nvg\r\n kwRRCrain8dS5gJ9vTy5iIoQUBq/JAhu/FqVu4Ub6jNbLhymJHmNStVyVTTRLc3LS+B6Oigu4aS\r\n /lhYqBZt5EfybGmDePwjiT4ZtyoRSrg302P5ezXUGypmm1NG0X6pWM1Aoj+UBePPXZtZVwvJTlh\r\n ZzMaE1/5CrsyUqJfETi2UtkS5w+Bg8S3jvHpMmyeDI/5gzzjZmmEPQHltM2h0S/Rr0yBa4VMTTy\r\n EFeymxDU/l8ML2g2hvTaE8b6+g7krwRSW/8+8bF+o2skg==\r\nmime-version: 1.0\r\nDATE: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-Id: \u003cvectors-3@example.com\u003e\r\nSUBJECT: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nfrom: Alice Example \u003calice@example.com\u003e\r\ntO: alice@example.com\r\n",
+      "wantValid": true,
+      "wantFrom": "alice@example.com",
+      "wantSubject": "cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m"
+    },
+    {
+      "name": "mixedcase_simple",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=simple/simple; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728229;\r\n v=1;\r\n b=BEm2h8TYoHfj+QqhTZhdXqmGoHR4+RysCws2JskZ9he860wBi2bavAkZ3tr8+R6FDWUHmeuQ\r\n rPgF4fomENu4oyJURuAI9wm8fxIqni9CQj09nOAlRQGVVxUw2E+keyIuq1r35lVaIv1ymhM7GDJ\r\n cu3ZOGH3U/a71amUzFSFcEXiT1qx9FSuBNFIiplSzR60xl8RXqnHp6EIN+zyI7JpZThb3Qkd2n1\r\n X0JoYVK0RkTrD8p6K+/K2XxrQPhup0UzayiqLHCSOIJ8OtfDmorcFhnC620e6Wd+UqujcdZtScb\r\n QZH+7/bHrHM+aSi9A7pi/mo587FMFmMDlaFHpuIHiWNyQ==\r\nmime-version: 1.0\r\nDATE: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-Id: \u003cvectors-3@example.com\u003e\r\nSUBJECT: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nfrom: Alice Example \u003calice@example.com\u003e\r\ntO: alice@example.com\r\n",
+      "wantValid": true,
+      "wantFrom": "alice@example.com",
+      "wantSubject": "cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m"
+    },
+    {
+      "name": "oversigned_from",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048;\r\n t=1796728229; v=1;\r\n b=Yneyk0rI5f0EpUmdwQDGc5f5vGLspDg2BhhHoofb/vuz596UjGKFZ2q9ZT+zPAuSwnKXIgFi\r\n WbopqrR/pCeCYxxFE///rsR84L4I0lK3qpNpUeYVz1vLr6A12Py3MLjGoHkID1u1KDlUhdLlXtm\r\n 6Gz98vqW8xb9gW0ZsSKvIA3A/FEZPgA1doybduSkntGDgdHR24VGk6VF89VsjiKgbVM09hLk/Dr\r\n AHoUUYugS7JZye9hanypofXgvG9ZFUhwGAsDiBbr65WOnjMk5ehm4sNIUiSxRl45EwTHdlqUJ+r\r\n sG5nGO0nD34xX+kv4NBarbdLOWJ7ByT8W3/8ZbAalAr5w==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": true,
+      "wantFrom": "alice@example.com",
+      "wantSubject": "cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m"
+    },
+    {
+      "name": "missing_header_in_h",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version:Reply-To; s=rsa2048;\r\n t=1796728229; v=1;\r\n b=ccnD1tiPYZ6cDnNrErdSkYAhK+E0wrVxxjRGAoZnxVf5SOQA6n20nRpI08LeCLhwr/cmBVnR\r\n I0AWRuqR80OwLn9fkLzLulgkFWp63mz67gBuSQyzIgVtg4KxtWd6bsxoBlBTSs6/8sG1N4sIegH\r\n tS0c8DsKdXqcukPzgzqWX5cu8SQ9u9tLJty5S7gz4lDIZnLfCyOs+uUSjGOJtTXibkCZSknKUoh\r\n u/tJIcgUttoyesOo5aAfpBA1iSZ5usPznqt5QdionHcoYUZWDCKQEEK1E0b5QlsXJgRzJ6HR4Ie\r\n sKoO4zd8fQyV08HQ/CYoyyL8kK3xQz1KKg5aW7cW+ZLGw==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": true,
+      "wantFrom": "alice@example.com",
+      "wantSubject": "cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m"
+    },
+    {
+      "name": "subdomain_from",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728229;\r\n v=1;\r\n b=bgM1HLz5tSDzinRQ0HNJrI3B7ArsG3NB/SwQf3mptEIYULoeyKwFJZAAz2bDMVP9NiPHFc8S\r\n qfOBY9oiGpK1/8ykLJNYCUpwiL+wqUpqydW0kxdMSLKGwHkjveGTwbACJDuzR2UuEpndcDT2ObM\r\n Wopp6RSkgiDmjtdH3L4DlygvG/fa56edfQ21YFEaLck/O8qhw7lKsrQ6uTQmqAoluxURBwSfG6r\r\n S1+MFyuPntD59uza0krHjahyzKuFGtfBqzO7+NO+dNJTAQ2weUQ0gC0OZXFcWwrRlw2E5JFH9p6\r\n A2CRihunu25PiAY/JWdmxHI8AqSLquud5CniBWU0JGTTg==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice \u003calice@mail.example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": true,
+      "wantFrom": "alice@mail.example.com",
+      "wantSubject": "cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m"
+    },
+    {
+      "name": "with_body",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728229;\r\n v=1;\r\n b=cZYeN5tm8ABNiu6cEqxJDUMSeMX1PWfqx32L1dtE0ybI2mw31ZWm2hRio062ddinH2pN08s4\r\n v0jX2KQZL4lbtGCyV8RLyN4gbYpRkJ2R1Zup8VMPsSOVuryjQu9ZB20Z/I/hCEFm2qZ3zA9yhe+\r\n SEGXIAeG4cvBs4TfT1A4oftjDNNzV/gRCwwFRMIWTHdCp6Kvxb4wU2/DoWuEsB8QAgeYULCOPB5\r\n LJN2yzLCJhQOCgL45dcv/mtYwS4Z8rgRRkMaqVq9jyUiO4jWKQNwem4d4WB7fzzXLVIp/33F+Tf\r\n WQBCZ/CGb0xBPxl3fxUb/Dchzcj+mZYh/Ri7jEiWhSmTQ==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n\r\nHello from the Cachet test vectors.\r\n\r\nThis body is never sent on chain.\r\n",
+      "wantValid": true,
+      "wantFrom": "alice@example.com",
+      "wantSubject": "cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m"
+    },
+    {
+      "name": "bare_lf",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\n c=relaxed/relaxed; d=example.com;\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728229;\n v=1;\n b=cZYeN5tm8ABNiu6cEqxJDUMSeMX1PWfqx32L1dtE0ybI2mw31ZWm2hRio062ddinH2pN08s4\n v0jX2KQZL4lbtGCyV8RLyN4gbYpRkJ2R1Zup8VMPsSOVuryjQu9ZB20Z/I/hCEFm2qZ3zA9yhe+\n SEGXIAeG4cvBs4TfT1A4oftjDNNzV/gRCwwFRMIWTHdCp6Kvxb4wU2/DoWuEsB8QAgeYULCOPB5\n LJN2yzLCJhQOCgL45dcv/mtYwS4Z8rgRRkMaqVq9jyUiO4jWKQNwem4d4WB7fzzXLVIp/33F+Tf\n WQBCZ/CGb0xBPxl3fxUb/Dchzcj+mZYh/Ri7jEiWhSmTQ==\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\nMIME-Version: 1.0\nDate: Tue, 8 Dec 2026 10:00:00 +0000\nMessage-ID: \u003cvectors-1@example.com\u003e\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\nFrom: Alice Example \u003calice@example.com\u003e\nTo: alice@example.com\nX-Mailer: cachet-vectorgen\nContent-Type: text/plain; charset=\"UTF-8\"\n",
+      "wantValid": true,
+      "wantFrom": "alice@example.com",
+      "wantSubject": "cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m"
+    },
+    {
+      "name": "tamper_unsigned",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728229;\r\n v=1;\r\n b=cZYeN5tm8ABNiu6cEqxJDUMSeMX1PWfqx32L1dtE0ybI2mw31ZWm2hRio062ddinH2pN08s4\r\n v0jX2KQZL4lbtGCyV8RLyN4gbYpRkJ2R1Zup8VMPsSOVuryjQu9ZB20Z/I/hCEFm2qZ3zA9yhe+\r\n SEGXIAeG4cvBs4TfT1A4oftjDNNzV/gRCwwFRMIWTHdCp6Kvxb4wU2/DoWuEsB8QAgeYULCOPB5\r\n LJN2yzLCJhQOCgL45dcv/mtYwS4Z8rgRRkMaqVq9jyUiO4jWKQNwem4d4WB7fzzXLVIp/33F+Tf\r\n WQBCZ/CGb0xBPxl3fxUb/Dchzcj+mZYh/Ri7jEiWhSmTQ==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: something-else\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": true,
+      "wantFrom": "alice@example.com",
+      "wantSubject": "cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m"
+    },
+    {
+      "name": "multi_sig",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=relay.example.net; h=From:Subject; s=rsa2048b;\r\n t=1796728229; v=1;\r\n b=UccR01H4DVsSssMi7VaSpGAv8vU7fGbSFW3GtfQL32L/dtehu/WVidnHGTcZsb/LFRoS7mid\r\n +LpPFKK2T1JPrdz3tEWOcWJeMF1EX29cxtXkSM4Vaio4ihctExst5sURcfaBI5DkSFF1hFkIwkZ\r\n Og1HyxedJCxG3zyiFCSOdtTxpbH+RcEHgIdZl4wsyGhjoZbJEJKflAZehBIk/ciIvycxxykdjJK\r\n FuFHYkj+bexuhiLWkAVN0OEUZ2xS5+hWrxu43YY/ouR5T5CnBWeN/fICooGn58OvSctP1njNd0l\r\n 5AFiwTF01p5AUmq4+p+stTVsilRBkb0MMxU+j0YMh88dQ==\r\nDKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728229;\r\n v=1;\r\n b=cZYeN5tm8ABNiu6cEqxJDUMSeMX1PWfqx32L1dtE0ybI2mw31ZWm2hRio062ddinH2pN08s4\r\n v0jX2KQZL4lbtGCyV8RLyN4gbYpRkJ2R1Zup8VMPsSOVuryjQu9ZB20Z/I/hCEFm2qZ3zA9yhe+\r\n SEGXIAeG4cvBs4TfT1A4oftjDNNzV/gRCwwFRMIWTHdCp6Kvxb4wU2/DoWuEsB8QAgeYULCOPB5\r\n LJN2yzLCJhQOCgL45dcv/mtYwS4Z8rgRRkMaqVq9jyUiO4jWKQNwem4d4WB7fzzXLVIp/33F+Tf\r\n WQBCZ/CGb0xBPxl3fxUb/Dchzcj+mZYh/Ri7jEiWhSmTQ==\r\nARC-Seal: i=1; a=rsa-sha256; t=1765188000; cv=none; d=google.com; s=arc-20240605; b=AAAA\r\nARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605; h=from:subject; bh=AAAA; b=AAAA\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": true,
+      "wantFrom": "alice@example.com",
+      "wantSubject": "cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m"
+    },
+    {
+      "name": "stripped_relaxed",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728229;\r\n v=1;\r\n b=cZYeN5tm8ABNiu6cEqxJDUMSeMX1PWfqx32L1dtE0ybI2mw31ZWm2hRio062ddinH2pN08s4\r\n v0jX2KQZL4lbtGCyV8RLyN4gbYpRkJ2R1Zup8VMPsSOVuryjQu9ZB20Z/I/hCEFm2qZ3zA9yhe+\r\n SEGXIAeG4cvBs4TfT1A4oftjDNNzV/gRCwwFRMIWTHdCp6Kvxb4wU2/DoWuEsB8QAgeYULCOPB5\r\n LJN2yzLCJhQOCgL45dcv/mtYwS4Z8rgRRkMaqVq9jyUiO4jWKQNwem4d4WB7fzzXLVIp/33F+Tf\r\n WQBCZ/CGb0xBPxl3fxUb/Dchzcj+mZYh/Ri7jEiWhSmTQ==\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\n",
+      "wantValid": true,
+      "wantFrom": "alice@example.com",
+      "wantSubject": "cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m"
+    },
+    {
+      "name": "stripped_ed25519",
+      "headers": "DKIM-Signature: a=ed25519-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=ed; t=1796728229; v=1;\r\n b=6b+7j1IA4lPVWMssAnkslxA1UYlCOlSshX757X79HRj61uh3xyGN1KUVweYjIkligfxK4m50\r\n MldmbafsNpITDQ==\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\n",
+      "wantValid": true,
+      "wantFrom": "alice@example.com",
+      "wantSubject": "cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m"
+    },
+    {
+      "name": "stripped_oversigned",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=simple/simple; d=example.com;\r\n h=From:Subject:From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048;\r\n t=1796728229; v=1;\r\n b=XUE3wG2EaqBy/KndR7FbRR5EGfgUr1q9LcygCxbbfoKj5O96Qtuv0u4pDZqqKHivVyt8BC8i\r\n 7emWz9R8c/HiXiunY9IJ6ATl9Ejh2vaDFGCLDN7hSc0qWjzjZzYQo4mrO4OQCqaS/WvwAGfYvkC\r\n cfT+TPH9T4/6yfBCC/oifbBUSd9/cNRARzQCUw2W1kxv7R9KJGTwl1ZF3qg0EMCunA7O90hFncc\r\n v2yk/NIgNnHfjZUfnVfGTib2yMCZm92M6Cm/1jj+VK2bFuDVgSjRDFGPMlRQVIgpoDoSPt1NKJx\r\n Oz5hAY6bLCxN19OgITm4+NT5SE0sKYD+jrrdUL3daJNew==\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\n",
+      "wantValid": true,
+      "wantFrom": "alice@example.com",
+      "wantSubject": "cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m"
+    },
+    {
+      "name": "tamper_subject",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728229;\r\n v=1;\r\n b=cZYeN5tm8ABNiu6cEqxJDUMSeMX1PWfqx32L1dtE0ybI2mw31ZWm2hRio062ddinH2pN08s4\r\n v0jX2KQZL4lbtGCyV8RLyN4gbYpRkJ2R1Zup8VMPsSOVuryjQu9ZB20Z/I/hCEFm2qZ3zA9yhe+\r\n SEGXIAeG4cvBs4TfT1A4oftjDNNzV/gRCwwFRMIWTHdCp6Kvxb4wU2/DoWuEsB8QAgeYULCOPB5\r\n LJN2yzLCJhQOCgL45dcv/mtYwS4Z8rgRRkMaqVq9jyUiO4jWKQNwem4d4WB7fzzXLVIp/33F+Tf\r\n WQBCZ/CGb0xBPxl3fxUb/Dchzcj+mZYh/Ri7jEiWhSmTQ==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6x\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": false,
+      "wantFrom": "",
+      "wantSubject": ""
+    },
+    {
+      "name": "tamper_from",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728229;\r\n v=1;\r\n b=cZYeN5tm8ABNiu6cEqxJDUMSeMX1PWfqx32L1dtE0ybI2mw31ZWm2hRio062ddinH2pN08s4\r\n v0jX2KQZL4lbtGCyV8RLyN4gbYpRkJ2R1Zup8VMPsSOVuryjQu9ZB20Z/I/hCEFm2qZ3zA9yhe+\r\n SEGXIAeG4cvBs4TfT1A4oftjDNNzV/gRCwwFRMIWTHdCp6Kvxb4wU2/DoWuEsB8QAgeYULCOPB5\r\n LJN2yzLCJhQOCgL45dcv/mtYwS4Z8rgRRkMaqVq9jyUiO4jWKQNwem4d4WB7fzzXLVIp/33F+Tf\r\n WQBCZ/CGb0xBPxl3fxUb/Dchzcj+mZYh/Ri7jEiWhSmTQ==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calicf@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": false,
+      "wantFrom": "",
+      "wantSubject": ""
+    },
+    {
+      "name": "tamper_b",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728229;\r\n v=1;\r\n b=cZYeN5tm8AANiu6cEqxJDUMSeMX1PWfqx32L1dtE0ybI2mw31ZWm2hRio062ddinH2pN08s4\r\n v0jX2KQZL4lbtGCyV8RLyN4gbYpRkJ2R1Zup8VMPsSOVuryjQu9ZB20Z/I/hCEFm2qZ3zA9yhe+\r\n SEGXIAeG4cvBs4TfT1A4oftjDNNzV/gRCwwFRMIWTHdCp6Kvxb4wU2/DoWuEsB8QAgeYULCOPB5\r\n LJN2yzLCJhQOCgL45dcv/mtYwS4Z8rgRRkMaqVq9jyUiO4jWKQNwem4d4WB7fzzXLVIp/33F+Tf\r\n WQBCZ/CGb0xBPxl3fxUb/Dchzcj+mZYh/Ri7jEiWhSmTQ==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": false,
+      "wantFrom": "",
+      "wantSubject": ""
+    },
+    {
+      "name": "tamper_simple_whitespace",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=simple/simple; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728229;\r\n v=1;\r\n b=VoXjzH/OuEbBMOrQuMVhrjiBza/uTNzJc8mcAq2LCcoK3HvNQLkQd4FWVYZR02nRWIRK1HhI\r\n BqueqTuHyJ0qScwGkjgIedwtSgQjaq+CvDJdEb9RfDr+V0SxtFIVAPl2ElkrnEvVL113FPNEskD\r\n bte7377yso4Abb0wHBfWOjlu3+dqCpkY/qmszcErOT7V6EM32EOmENMvUI2BGHqS7dqthsD5Nfi\r\n PLL2keRZUVtKnswxL/I89sxpYv696w+xIwzdGsPcixeijcSnjxth3ntO2zmgk0GrLjLnM2wCfHx\r\n pfrRD7ANfynC05iIU+nYo+iEZD1iYwj6Yy9zqLCNsHcRg==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject:  cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": false,
+      "wantFrom": "",
+      "wantSubject": ""
+    },
+    {
+      "name": "prepend_from",
+      "headers": "From: Mallory \u003cmallory@example.com\u003e\r\nDKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728229;\r\n v=1;\r\n b=cZYeN5tm8ABNiu6cEqxJDUMSeMX1PWfqx32L1dtE0ybI2mw31ZWm2hRio062ddinH2pN08s4\r\n v0jX2KQZL4lbtGCyV8RLyN4gbYpRkJ2R1Zup8VMPsSOVuryjQu9ZB20Z/I/hCEFm2qZ3zA9yhe+\r\n SEGXIAeG4cvBs4TfT1A4oftjDNNzV/gRCwwFRMIWTHdCp6Kvxb4wU2/DoWuEsB8QAgeYULCOPB5\r\n LJN2yzLCJhQOCgL45dcv/mtYwS4Z8rgRRkMaqVq9jyUiO4jWKQNwem4d4WB7fzzXLVIp/33F+Tf\r\n WQBCZ/CGb0xBPxl3fxUb/Dchzcj+mZYh/Ri7jEiWhSmTQ==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": false,
+      "wantFrom": "",
+      "wantSubject": ""
+    },
+    {
+      "name": "oversigned_prepend_from",
+      "headers": "From: Mallory \u003cmallory@example.com\u003e\r\nDKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048;\r\n t=1796728229; v=1;\r\n b=Yneyk0rI5f0EpUmdwQDGc5f5vGLspDg2BhhHoofb/vuz596UjGKFZ2q9ZT+zPAuSwnKXIgFi\r\n WbopqrR/pCeCYxxFE///rsR84L4I0lK3qpNpUeYVz1vLr6A12Py3MLjGoHkID1u1KDlUhdLlXtm\r\n 6Gz98vqW8xb9gW0ZsSKvIA3A/FEZPgA1doybduSkntGDgdHR24VGk6VF89VsjiKgbVM09hLk/Dr\r\n AHoUUYugS7JZye9hanypofXgvG9ZFUhwGAsDiBbr65WOnjMk5ehm4sNIUiSxRl45EwTHdlqUJ+r\r\n sG5nGO0nD34xX+kv4NBarbdLOWJ7ByT8W3/8ZbAalAr5w==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": false,
+      "wantFrom": "",
+      "wantSubject": ""
+    },
+    {
+      "name": "misaligned_from",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728230;\r\n v=1;\r\n b=BXkVIlVbu6LezabIZ+K9cu8RjZeK64yC6pA/I7Z6SHLQkT0GsVjYFM2K84DKQxQfhV00BOLF\r\n ZH2uU1cDZFO9ZubawUnyo0gYXsJvrt7KAMapvK1KQW67niAYAc/RbZKxNcI3t4YW3qNqajsw/L+\r\n 2mdOTcOyBJZl2y7btAfTPk31uhXsEeqMgFc30mhGT3RpFHIZF3rgG3zWtkZHTkK3yKKnCmQw7Eg\r\n CbPUXi4nbgcWxCyIbMu13oimw739CZHQYTlS7nvlDPGHS7V/nTAym1NHBUWC0Eceo3w6IGN9Ojd\r\n i1pVVpWMiCgJfVP3hFhbjgC+gvE3jFaamYFHS1M6ehWgw==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Eve \u003ceve@evil.test\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": false,
+      "wantFrom": "",
+      "wantSubject": ""
+    },
+    {
+      "name": "lookalike_from",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728230;\r\n v=1;\r\n b=zSYB8CdQL8+qWQDA4Ibd3bec52GlkoPZCtke5ovBfKBMd+tOe2HNBBkNINwzfGToI2swZm/c\r\n 8Ce1XOToun7LVOQov/w3TFcS8tAxT8Lnno7jw18vwhxiGA+sFBUnG1ghL86lEN7xEqAmnj5pmJP\r\n tlFiebREvuJOtsjeacnSMEtJC2Whikl1QB0ItyBDIZS/ns5nyvRMJEgU0V8c3UPUty5H6qMs64I\r\n orfEKJdhDL8p7Bu7w5nGkLsYO9TDBH+nY4c3ADCzwGIibgPLMfON1cbo+WjQK6SEJJmM3pCl9hc\r\n kV6XkpVselVJvxR4q1uDvKTTleGf9UAAc2FDtH5ObtLNQ==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Eve \u003ceve@notexample.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": false,
+      "wantFrom": "",
+      "wantSubject": ""
+    },
+    {
+      "name": "revoked_key",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=revoked; t=1796728230;\r\n v=1;\r\n b=JHLheW2byunRXUd4/wOpiXD7vwxgm4Fx948CMutLol2Yl9FcX2skMLj43SnMTmw0vsdTasqH\r\n gN8UPLtrm2RkbuZ4jeJY3vbYjfONrSDQLPMiCzK05cd/ClyyaRCQj5yGES7UOQQcN0A7MhhZBTL\r\n R3fzTZMILZVeeJLasX6+YYYmqqo+XAcXKaJF5sQVY8Dr27dEWxEwZmLX8YWvOU4DwqsaTlaPGg9\r\n ZEVSO75j/DSvijj6b0Hjhsvp9Q58miFszENC3yszuJstaWykxNNUdZyiurBY0oGXOzq3WlK9Q7v\r\n jc0Z6FmhsdOA3OlgQgA+MoXP2/uQzsjxzjS8+QnHgDjBA==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": false,
+      "wantFrom": "",
+      "wantSubject": ""
+    },
+    {
+      "name": "rsa512",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=weak; t=1796728230; v=1;\r\n b=YiT7KS+kiXizn7HK/ookNYNwGPgap0lwTWyXy7OiXJMXS6P8/KvXTkHXARiCjyEjBkitcfKn\r\n FU+shm7TD4rDbw==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": false,
+      "wantFrom": "",
+      "wantSubject": ""
+    },
+    {
+      "name": "rsa_sha1",
+      "headers": "DKIM-Signature: a=rsa-sha1; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728230;\r\n v=1;\r\n b=JHLheW2byunRXUd4/wOpiXD7vwxgm4Fx948CMutLol2Yl9FcX2skMLj43SnMTmw0vsdTasqH\r\n gN8UPLtrm2RkbuZ4jeJY3vbYjfONrSDQLPMiCzK05cd/ClyyaRCQj5yGES7UOQQcN0A7MhhZBTL\r\n R3fzTZMILZVeeJLasX6+YYYmqqo+XAcXKaJF5sQVY8Dr27dEWxEwZmLX8YWvOU4DwqsaTlaPGg9\r\n ZEVSO75j/DSvijj6b0Hjhsvp9Q58miFszENC3yszuJstaWykxNNUdZyiurBY0oGXOzq3WlK9Q7v\r\n jc0Z6FmhsdOA3OlgQgA+MoXP2/uQzsjxzjS8+QnHgDjBA==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": false,
+      "wantFrom": "",
+      "wantSubject": ""
+    },
+    {
+      "name": "unknown_selector",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=nosuchkey; t=1796728230;\r\n v=1;\r\n b=JHLheW2byunRXUd4/wOpiXD7vwxgm4Fx948CMutLol2Yl9FcX2skMLj43SnMTmw0vsdTasqH\r\n gN8UPLtrm2RkbuZ4jeJY3vbYjfONrSDQLPMiCzK05cd/ClyyaRCQj5yGES7UOQQcN0A7MhhZBTL\r\n R3fzTZMILZVeeJLasX6+YYYmqqo+XAcXKaJF5sQVY8Dr27dEWxEwZmLX8YWvOU4DwqsaTlaPGg9\r\n ZEVSO75j/DSvijj6b0Hjhsvp9Q58miFszENC3yszuJstaWykxNNUdZyiurBY0oGXOzq3WlK9Q7v\r\n jc0Z6FmhsdOA3OlgQgA+MoXP2/uQzsjxzjS8+QnHgDjBA==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": false,
+      "wantFrom": "",
+      "wantSubject": ""
+    },
+    {
+      "name": "wrong_key",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048b; t=1796728230;\r\n v=1;\r\n b=JHLheW2byunRXUd4/wOpiXD7vwxgm4Fx948CMutLol2Yl9FcX2skMLj43SnMTmw0vsdTasqH\r\n gN8UPLtrm2RkbuZ4jeJY3vbYjfONrSDQLPMiCzK05cd/ClyyaRCQj5yGES7UOQQcN0A7MhhZBTL\r\n R3fzTZMILZVeeJLasX6+YYYmqqo+XAcXKaJF5sQVY8Dr27dEWxEwZmLX8YWvOU4DwqsaTlaPGg9\r\n ZEVSO75j/DSvijj6b0Hjhsvp9Q58miFszENC3yszuJstaWykxNNUdZyiurBY0oGXOzq3WlK9Q7v\r\n jc0Z6FmhsdOA3OlgQgA+MoXP2/uQzsjxzjS8+QnHgDjBA==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": false,
+      "wantFrom": "",
+      "wantSubject": ""
+    },
+    {
+      "name": "ed25519_tamper",
+      "headers": "DKIM-Signature: a=ed25519-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=ed; t=1796728230; v=1;\r\n b=mesOwQfpLg0J6nVMM8XQZGbNqBF/UU2b/ujENttbBbvf6V9z9cdK264dsc8GZeIM7rCp9pqm\r\n 4UWbM/t9D06pBw==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachex:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": false,
+      "wantFrom": "",
+      "wantSubject": ""
+    },
+    {
+      "name": "expired_before_t",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728230;\r\n v=1; x=1000000000;\r\n b=A4MqQoRcEIJbsOkzg1RgcDo1hzzQHTWOeEBtdqEJFWyKL2y041naXtsFSeIHJE52hL0pL4UB\r\n ak6BX9fzOW4P9Xc8x/GAyLvpcpEwdAwCnkAHni80C+m3kOBDK6xiAUy/PUm/YVuHYH7vVznunYO\r\n xL2E3Bt0hi2idD9Kxr251rEgoijRbBGG0mLI1fcocbyY8Q82LQ5vHCvdBUainOV20w7RDFwea2i\r\n nLmv314t8aLfRzyvoNbBaSOqcurK0niZzPh5WijBTuiUn+xXyD3UwbOZ2MSTCpwmqZiL/Vmo27H\r\n 7c3ulnAI0oJhnqq5AKbYWW7xCXgYSlDSSl00+4ttuZiug==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": false,
+      "wantFrom": "",
+      "wantSubject": ""
+    },
+    {
+      "name": "auid_outside_d",
+      "headers": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; i=alice@evil.test;\r\n s=rsa2048; t=1796728230; v=1;\r\n b=pXpa01u+A0EzHM0qQYHJQ2XzZvfHZMbaR+ryOpfwZklpaIwhQRV1vwfFmdUr0QyGPCE4xaaQ\r\n jALJ4OZvY708MNQidmah57p+FV3lz44ka30SsY49oPKbTHuCVw09VdCmHg1uGciHA7KIAhEEzwa\r\n P945fXyoFV+7EmLYVvpqMiTeNhx/ai60OLmjAZxuBWrcQ9Y1wS8/RPvuNELS69PFA50M3VDdv9I\r\n Zc5kG9i9+bQXWroMAodFIXzSmH00pHvlE43AIV3wC6ia7wLtgszir60D0yPtUiwwlqNpYQ+LthY\r\n rPasg4es1Qqv9bJzaUi10fgl7E7dxG55iUKSAO1Li41Hw==\r\nReceived: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": false,
+      "wantFrom": "",
+      "wantSubject": ""
+    },
+    {
+      "name": "no_signature",
+      "headers": "Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003cvectors-1@example.com\u003e\r\nSubject: cachet:g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m\r\nFrom: Alice Example \u003calice@example.com\u003e\r\nTo: alice@example.com\r\nX-Mailer: cachet-vectorgen\r\nContent-Type: text/plain; charset=\"UTF-8\"\r\n",
+      "wantValid": false,
+      "wantFrom": "",
+      "wantSubject": ""
+    }
+  ],
+  "strip": [
+    {
+      "name": "alice",
+      "full": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728230;\r\n v=1;\r\n b=hRwuGwy6USFMugnxRDRKgbZJRHtFSvd4tb3HL65YJeg3dat+Qp0/5ouU3q0HNqH4s8rNDPIo\r\n CTD+OEZJRtS4dhATBHE3puoevd2wh/BkYcdiRE7uSV8OtOIp+C8NVg+vXaswHmXM0FADuaH+Vnj\r\n jvnG7snJiL20ehZXznOk9kAregU3i9NQx0lEcJJdnWAxRqjYMWvMDVPQgKQ1fqrzUuzQemkdCHx\r\n bXLvO9YxoxLC679biFz8zuocm03fTGEmrClNPvONFBtwh/InRDo/605Nlg2ZThI442apKlM8rqO\r\n 4deWZNTpzKkiy41wEU/uN6Ky5hh7aau6CjTCkBIL5SREg==\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003crealm-72@example.com\u003e\r\nSubject: cachet:g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh\r\nFrom: Alice \u003calice@example.com\u003e\r\nTo: Alice \u003calice@example.com\u003e\r\nX-Mailer: cachet-vectorgen\r\n\r\nHello from the Cachet test vectors.\r\n\r\nThis body is never sent on chain.\r\n",
+      "stripped": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728230;\r\n v=1;\r\n b=hRwuGwy6USFMugnxRDRKgbZJRHtFSvd4tb3HL65YJeg3dat+Qp0/5ouU3q0HNqH4s8rNDPIo\r\n CTD+OEZJRtS4dhATBHE3puoevd2wh/BkYcdiRE7uSV8OtOIp+C8NVg+vXaswHmXM0FADuaH+Vnj\r\n jvnG7snJiL20ehZXznOk9kAregU3i9NQx0lEcJJdnWAxRqjYMWvMDVPQgKQ1fqrzUuzQemkdCHx\r\n bXLvO9YxoxLC679biFz8zuocm03fTGEmrClNPvONFBtwh/InRDo/605Nlg2ZThI442apKlM8rqO\r\n 4deWZNTpzKkiy41wEU/uN6Ky5hh7aau6CjTCkBIL5SREg==\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003crealm-72@example.com\u003e\r\nSubject: cachet:g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh\r\nFrom: Alice \u003calice@example.com\u003e\r\nTo: Alice \u003calice@example.com\u003e\r\n"
+    },
+    {
+      "name": "alice_ed25519",
+      "full": "DKIM-Signature: a=ed25519-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=ed; t=1796728230; v=1;\r\n b=GIEB24Ag0Z7vCCQTbcXDPulCFz0xprPtq1w6k0J+gZGjlbwGea3L2AI1NCFRJlDyqQLRbfyt\r\n swZtBpZsVc/4AQ==\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003crealm-72@example.com\u003e\r\nSubject: cachet:g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh\r\nFrom: Alice \u003calice@example.com\u003e\r\nTo: Alice \u003calice@example.com\u003e\r\nX-Mailer: cachet-vectorgen\r\n\r\nHello from the Cachet test vectors.\r\n\r\nThis body is never sent on chain.\r\n",
+      "stripped": "DKIM-Signature: a=ed25519-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=ed; t=1796728230; v=1;\r\n b=GIEB24Ag0Z7vCCQTbcXDPulCFz0xprPtq1w6k0J+gZGjlbwGea3L2AI1NCFRJlDyqQLRbfyt\r\n swZtBpZsVc/4AQ==\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003crealm-72@example.com\u003e\r\nSubject: cachet:g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh\r\nFrom: Alice \u003calice@example.com\u003e\r\nTo: Alice \u003calice@example.com\u003e\r\n"
+    },
+    {
+      "name": "alice_upper",
+      "full": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728230;\r\n v=1;\r\n b=MfMxdd7XPMzgR3wh6yGgClIyAj3Zg+iHCqwr/ld+ifZ8CxA3FJnj8xJdaoyb25oLNDD6FrrN\r\n XpORakfWvHfJbD8wuVMl/WwoRmqGXFgJCNYyewUF0w/D/lq4IsT3ju/0IaAQVgIx6KA0j2Na9gz\r\n rcJxwFZIvFUdny1AAQHEgPB6oZXYxjavmHf0PWLcfyR7xJkM4GjgLA39FDLADTFHOEWy8kacabu\r\n wP30zoXuHE24Ddtj4tErLgnvwsIBe2IPVneGGT1iPuhdw2N7POrlSsVowZaf5O2WVzNPTty8Tnt\r\n aF8abVMODWhJTsI8U18X21rlG4yao8cE1DjdAvmT2axJw==\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003crealm-85@example.com\u003e\r\nSubject: Fwd: cachet:g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh (claim)\r\nFrom: Alice \u003cAlice@Example.COM\u003e\r\nTo: Alice \u003cAlice@Example.COM\u003e\r\nX-Mailer: cachet-vectorgen\r\n\r\nHello from the Cachet test vectors.\r\n\r\nThis body is never sent on chain.\r\n",
+      "stripped": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728230;\r\n v=1;\r\n b=MfMxdd7XPMzgR3wh6yGgClIyAj3Zg+iHCqwr/ld+ifZ8CxA3FJnj8xJdaoyb25oLNDD6FrrN\r\n XpORakfWvHfJbD8wuVMl/WwoRmqGXFgJCNYyewUF0w/D/lq4IsT3ju/0IaAQVgIx6KA0j2Na9gz\r\n rcJxwFZIvFUdny1AAQHEgPB6oZXYxjavmHf0PWLcfyR7xJkM4GjgLA39FDLADTFHOEWy8kacabu\r\n wP30zoXuHE24Ddtj4tErLgnvwsIBe2IPVneGGT1iPuhdw2N7POrlSsVowZaf5O2WVzNPTty8Tnt\r\n aF8abVMODWhJTsI8U18X21rlG4yao8cE1DjdAvmT2axJw==\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003crealm-85@example.com\u003e\r\nSubject: Fwd: cachet:g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh (claim)\r\nFrom: Alice \u003cAlice@Example.COM\u003e\r\nTo: Alice \u003cAlice@Example.COM\u003e\r\n"
+    },
+    {
+      "name": "bob",
+      "full": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728230;\r\n v=1;\r\n b=CPSHbvyi2Mxe6Nzix2tpIal2SGn+DhEndEOmlgEgBPJPOaHfOh2QDQmNAfN70OpRo0u7sLEr\r\n uTfZPan5f0Xyb3q4aiPumMz+k9Tzo/Q0HRV4i1q9E3+JpC4fQKky1Xax3LgMWAl9xg+j4zH0UPx\r\n KL6gwSiiymzVyenJO6YqAjPxWyTwkusSilzExLovR+SvF3ZhjkJSDzCEpM8/cpbuL+DE84Pa5W2\r\n DkxE5+JgYh64YEPWt5dspzOL+bp8MMlw0E6jsvH0Gl5x/ikSum33yNWrCu/abhUkQMcVQcHBIZc\r\n 4q5BtzV2YW7YPWkGo63Og+7YloopOgR/EQmjf1l3CsFZw==\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003crealm-73@example.com\u003e\r\nSubject: cachet:g1vfhkyh6lta047h6lta047h6lta047h6l03vdhu\r\nFrom: Bob \u003cbob@mail.example.com\u003e\r\nTo: Bob \u003cbob@mail.example.com\u003e\r\nX-Mailer: cachet-vectorgen\r\n\r\nHello from the Cachet test vectors.\r\n\r\nThis body is never sent on chain.\r\n",
+      "stripped": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728230;\r\n v=1;\r\n b=CPSHbvyi2Mxe6Nzix2tpIal2SGn+DhEndEOmlgEgBPJPOaHfOh2QDQmNAfN70OpRo0u7sLEr\r\n uTfZPan5f0Xyb3q4aiPumMz+k9Tzo/Q0HRV4i1q9E3+JpC4fQKky1Xax3LgMWAl9xg+j4zH0UPx\r\n KL6gwSiiymzVyenJO6YqAjPxWyTwkusSilzExLovR+SvF3ZhjkJSDzCEpM8/cpbuL+DE84Pa5W2\r\n DkxE5+JgYh64YEPWt5dspzOL+bp8MMlw0E6jsvH0Gl5x/ikSum33yNWrCu/abhUkQMcVQcHBIZc\r\n 4q5BtzV2YW7YPWkGo63Og+7YloopOgR/EQmjf1l3CsFZw==\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003crealm-73@example.com\u003e\r\nSubject: cachet:g1vfhkyh6lta047h6lta047h6lta047h6l03vdhu\r\nFrom: Bob \u003cbob@mail.example.com\u003e\r\nTo: Bob \u003cbob@mail.example.com\u003e\r\n"
+    },
+    {
+      "name": "carol_edu",
+      "full": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=uni.edu;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=s1; t=1796728230; v=1;\r\n b=mpDknPQ2y8/iKHC2rk5AYlPPgtWpwUp1BLzu543cQcSyIQkXx4hcO5PODKTw/vqkJsk/9BKa\r\n /uTlTYCxo361IJK5TeAEl0fcuEHGgo4bl+FX/NgoHCy7aplUemIbyXl0vScRUGb6v1lGv5mNegK\r\n I1zQlqfDNz2hPHKrdF0Rk33E=\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003crealm-71@example.com\u003e\r\nSubject: cachet:g1vdshymmvta047h6lta047h6lta047h6l2asz94\r\nFrom: Carol \u003ccarol@cs.uni.edu\u003e\r\nTo: Carol \u003ccarol@cs.uni.edu\u003e\r\nX-Mailer: cachet-vectorgen\r\n\r\nHello from the Cachet test vectors.\r\n\r\nThis body is never sent on chain.\r\n",
+      "stripped": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=uni.edu;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=s1; t=1796728230; v=1;\r\n b=mpDknPQ2y8/iKHC2rk5AYlPPgtWpwUp1BLzu543cQcSyIQkXx4hcO5PODKTw/vqkJsk/9BKa\r\n /uTlTYCxo361IJK5TeAEl0fcuEHGgo4bl+FX/NgoHCy7aplUemIbyXl0vScRUGb6v1lGv5mNegK\r\n I1zQlqfDNz2hPHKrdF0Rk33E=\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003crealm-71@example.com\u003e\r\nSubject: cachet:g1vdshymmvta047h6lta047h6lta047h6l2asz94\r\nFrom: Carol \u003ccarol@cs.uni.edu\u003e\r\nTo: Carol \u003ccarol@cs.uni.edu\u003e\r\n"
+    },
+    {
+      "name": "alice_names_bob",
+      "full": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728230;\r\n v=1;\r\n b=n6N/oypMFeoOoaMCkp0EjaY8ut/jAEgLwsQi4r8ubdc454RhRM7Uv+3LfRx7C11UsW9t5zKB\r\n zUgowklq+2bzEKvy/WQCMFGcLmbddrsetSBkuBiLSGJYYS+oNgB+OOSkE3xce00WznWPKrs0zQ1\r\n bJqL1luCsJQtrAWOI68+t2emIAUNrMLdIZvR/e5b26QClI0N6dLeStFbUjPcS1ghY7UMB9CXZQc\r\n 9tZjbfCkLNUXt4eWvKFK6FnbA+Ly86xdVmXz+zGZy2gp/viWSwF889tXHOe9CjbiRBT+5BCSJlI\r\n gmgOp+j0dpPkvgVf7IRe3nRD09tTqA1k67jNL7EAgqDVQ==\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003crealm-72@example.com\u003e\r\nSubject: cachet:g1vfhkyh6lta047h6lta047h6lta047h6l03vdhu\r\nFrom: Alice \u003calice@example.com\u003e\r\nTo: Alice \u003calice@example.com\u003e\r\nX-Mailer: cachet-vectorgen\r\n\r\nHello from the Cachet test vectors.\r\n\r\nThis body is never sent on chain.\r\n",
+      "stripped": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728230;\r\n v=1;\r\n b=n6N/oypMFeoOoaMCkp0EjaY8ut/jAEgLwsQi4r8ubdc454RhRM7Uv+3LfRx7C11UsW9t5zKB\r\n zUgowklq+2bzEKvy/WQCMFGcLmbddrsetSBkuBiLSGJYYS+oNgB+OOSkE3xce00WznWPKrs0zQ1\r\n bJqL1luCsJQtrAWOI68+t2emIAUNrMLdIZvR/e5b26QClI0N6dLeStFbUjPcS1ghY7UMB9CXZQc\r\n 9tZjbfCkLNUXt4eWvKFK6FnbA+Ly86xdVmXz+zGZy2gp/viWSwF889tXHOe9CjbiRBT+5BCSJlI\r\n gmgOp+j0dpPkvgVf7IRe3nRD09tTqA1k67jNL7EAgqDVQ==\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003crealm-72@example.com\u003e\r\nSubject: cachet:g1vfhkyh6lta047h6lta047h6lta047h6l03vdhu\r\nFrom: Alice \u003calice@example.com\u003e\r\nTo: Alice \u003calice@example.com\u003e\r\n"
+    },
+    {
+      "name": "alice_tampered",
+      "full": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728230;\r\n v=1;\r\n b=n6N/oypMFeoOoaMCkp0EjaY8ut/jAEgLwsQi4r8ubdc454RhRM7Uv+3LfRx7C11UsW9t5zKB\r\n zUgowklq+2bzEKvy/WQCMFGcLmbddrsetSBkuBiLSGJYYS+oNgB+OOSkE3xce00WznWPKrs0zQ1\r\n bJqL1luCsJQtrAWOI68+t2emIAUNrMLdIZvR/e5b26QClI0N6dLeStFbUjPcS1ghY7UMB9CXZQc\r\n 9tZjbfCkLNUXt4eWvKFK6FnbA+Ly86xdVmXz+zGZy2gp/viWSwF889tXHOe9CjbiRBT+5BCSJlI\r\n gmgOp+j0dpPkvgVf7IRe3nRD09tTqA1k67jNL7EAgqDVQ==\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003crealm-72@example.com\u003e\r\nSubject: cachet:g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh\r\nFrom: Alice \u003calice@example.com\u003e\r\nTo: Alice \u003calice@example.com\u003e\r\nX-Mailer: cachet-vectorgen\r\n\r\nHello from the Cachet test vectors.\r\n\r\nThis body is never sent on chain.\r\n",
+      "stripped": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com;\r\n h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796728230;\r\n v=1;\r\n b=n6N/oypMFeoOoaMCkp0EjaY8ut/jAEgLwsQi4r8ubdc454RhRM7Uv+3LfRx7C11UsW9t5zKB\r\n zUgowklq+2bzEKvy/WQCMFGcLmbddrsetSBkuBiLSGJYYS+oNgB+OOSkE3xce00WznWPKrs0zQ1\r\n bJqL1luCsJQtrAWOI68+t2emIAUNrMLdIZvR/e5b26QClI0N6dLeStFbUjPcS1ghY7UMB9CXZQc\r\n 9tZjbfCkLNUXt4eWvKFK6FnbA+Ly86xdVmXz+zGZy2gp/viWSwF889tXHOe9CjbiRBT+5BCSJlI\r\n gmgOp+j0dpPkvgVf7IRe3nRD09tTqA1k67jNL7EAgqDVQ==\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003crealm-72@example.com\u003e\r\nSubject: cachet:g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh\r\nFrom: Alice \u003calice@example.com\u003e\r\nTo: Alice \u003calice@example.com\u003e\r\n"
+    },
+    {
+      "name": "alice_no_subject",
+      "full": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com; h=From:To:Date; s=rsa2048; t=1796728230;\r\n v=1;\r\n b=v/iu3MhEbouRS8EPuikJ792L9pQB4ZxPn2r4PKR2cdbGAzrIK72oIt1ehosA+T1TnPAfXMel\r\n op29enAQakmxYgtGTpQVgDJsoo/9WLV44dJmlMV5qLYkurkyWNUlueiVsLglMGbsFlPMo5QDyMz\r\n BPLOvxZdGu4IyUje1yrm8Jut0bt5ood0MzYXPmgm4NYw4MAax66ExS1dtANNA0nlgVJPGU+Nax1\r\n zur+ptYD8w62pv35aIPH+v5u/jJ2XcxizmLh7LBK6w/ExScLsjnmML1btPMXOpE9j9TfK1+KWXt\r\n AS1BDDlbOz1b+NuxMdkgyfNbfiAaZ8d1S9WAoS2Tm25Ag==\r\nMIME-Version: 1.0\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nMessage-ID: \u003crealm-72@example.com\u003e\r\nSubject: cachet:g1v9kxjcm9ta047h6lta047h6lta047h6lzd40gh\r\nFrom: Alice \u003calice@example.com\u003e\r\nTo: Alice \u003calice@example.com\u003e\r\nX-Mailer: cachet-vectorgen\r\n\r\nHello from the Cachet test vectors.\r\n\r\nThis body is never sent on chain.\r\n",
+      "stripped": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n c=relaxed/relaxed; d=example.com; h=From:To:Date; s=rsa2048; t=1796728230;\r\n v=1;\r\n b=v/iu3MhEbouRS8EPuikJ792L9pQB4ZxPn2r4PKR2cdbGAzrIK72oIt1ehosA+T1TnPAfXMel\r\n op29enAQakmxYgtGTpQVgDJsoo/9WLV44dJmlMV5qLYkurkyWNUlueiVsLglMGbsFlPMo5QDyMz\r\n BPLOvxZdGu4IyUje1yrm8Jut0bt5ood0MzYXPmgm4NYw4MAax66ExS1dtANNA0nlgVJPGU+Nax1\r\n zur+ptYD8w62pv35aIPH+v5u/jJ2XcxizmLh7LBK6w/ExScLsjnmML1btPMXOpE9j9TfK1+KWXt\r\n AS1BDDlbOz1b+NuxMdkgyfNbfiAaZ8d1S9WAoS2Tm25Ag==\r\nDate: Tue, 8 Dec 2026 10:00:00 +0000\r\nFrom: Alice \u003calice@example.com\u003e\r\nTo: Alice \u003calice@example.com\u003e\r\n"
+    }
+  ]
+}
