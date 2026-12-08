@@ -29,13 +29,13 @@ var vectors = []vector{
 		note: "RSA-2048, relaxed/relaxed: the Gmail shape",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=NIZWvMOVzRV4hya8PG8S6TPXTaxmdf15tnO3NOavp3kmhx+mpzHqkEv3Ky9Snnk0ZfAVSYTx\r\n" +
-			" nm+hJK+kvj4iCOaNgmL3Oqg8ZZR9CkGu/3W+JQ7YpVGQLnygSq1qZFKAW0dMXapJWfQ9620ZNVQ\r\n" +
-			" BSAe8/ROcI2AgIQPxi/+WuJbDCa/1tXe4to7gfxanKtgtgqGTjAFP9yr+V4CObLqAeSbQPY0a2I\r\n" +
-			" wqeTvWtnTgNKYcX3hnsuY1S+Au/KX30Vh/S1gXHqVZBcrXjocUvAUdA/3eNh9xiFAh7u/lcKnRm\r\n" +
-			" 5lr4RoBK+xLWdNsR0V6Tl7DbI9BBnrYS+xYjAUj0hpl2Q==\r\n" +
+			" b=iGJ9AyJ/6I//UZukKjrlfGEmAOoj4VbqslJrrd6gtzDYu7znUECo0AF9lRAuwC4JcUwS3hzi\r\n" +
+			" 2WdFFCZ3bvc/yVqZg79vwJ7QYTnYjekQhJpGYEWvMvCSWa8s//PwuL9nX7rHuQ5pb4fHjVttvaq\r\n" +
+			" 9HfgeaHqM+nmSmOFBz5BgsTBEaeNvgPhdG5eeJ9qACs8vUBemfrOdU8tV5c9x+RiXpcizs/pv+E\r\n" +
+			" j5c3/mRu17lkgyTruhhaFAGr5GS83artPVNjhNskaDVDjHvjznaz9Txk2erOf/xO8pM6SLSX7fl\r\n" +
+			" n6x7nu/bknIJmhiEo2szXL3AboF4LNELlHab/K6OhebLg==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -55,13 +55,13 @@ var vectors = []vector{
 		note: "RSA-2048, simple/simple",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=simple/simple; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=GHvTuMUraMpmXPmOS7+3cUhYw26djoNxDaanYqSjJunYw04ucT/BndPKVKuiJXDcs5l0uLc5\r\n" +
-			" p2lMsd4laH7Is7fgimNB7vmIwRHcwUVUiDvgsET6UTl++XfFe5GYZvkv1W8/NXaP9bimrZxrBvd\r\n" +
-			" VYz905qrl7u2ppbTM4nYfNubKaNsrkDSb+6ArTgBZ80vFZO7Z8+NA48C37a6ZV3A8e1sWZZ2o8B\r\n" +
-			" 1DxUwX/bzYklpaIyIqLTDV38TC8SKb4aWS4I8+GrAPhen0LlZtDblDmNQE2zrBOVg0g/y2KIx7A\r\n" +
-			" h0fsUJh5lzzmh+XTAIyENbH4C4XvTYgPi4C5PHXEqy06Q==\r\n" +
+			" b=09uhymbYDqoKDEzSbpMQsuWYgkjR7mA7a+0W0JhjE3eu+eiplJjIC1gVYgGH333BxcwjYJqc\r\n" +
+			" RYH+3Cfo6/5GhZzSSHDM2XRgNIFEsnBQl8mEsOC+en/XiZND/wUqUukZNhfUpkeXUGIjieE96Pw\r\n" +
+			" tYjpeaCacOJd3JGmPm4+F8ZzF6e2Yrf8occc51WgqZFuIxv54DBlm3D/tPkFUGE4SMqj0xyukGa\r\n" +
+			" 9+ZPhAK+XdYFSDz8d5wio7xUwvAU517rxxMnpFe1cSKE5a6MRYZcpgmSl0jiTk+tbPXaXb75wWw\r\n" +
+			" RYHzO8xT+MtlvKEOGrUiLaRffF+1vGhmw4o25scGIGJxA==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -81,11 +81,11 @@ var vectors = []vector{
 		note: "RSA-1024 (GitHub uses a 1024-bit key)",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa1024; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa1024; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=dwGze0gJgygN3P3hj4Ml0DsXOn4W8yor6cGcgu1OQ4PGWhR98yDwimBWkEj7HExd2IstglLS\r\n" +
-			" DSqki1iEP02Uht94OcVkiB+ABFtMNFojsvky+oI9OE9NgIlVrZhQsnZi92VlRJlWjmkYtqKj95g\r\n" +
-			" fSW8Ex5EDISGutr9lJEm8L+M=\r\n" +
+			" b=S54lr5wj4/0FZM51O1h8Sef2kxp/DRlxokZ/9YRt8Dj01tVRL/TWSDl/AKagNg6lcKKzvskq\r\n" +
+			" yIyWLLuvt8jo6ND8Yy48CEFp0ltED0rbdA/UEHzFpjO+ZkkApWsTHDtCpVVeZYgH1sV/OEIdpyL\r\n" +
+			" I+BnyXhkiey1GG/SxtkZaHRA=\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -105,9 +105,9 @@ var vectors = []vector{
 		note: "Ed25519-SHA256 (RFC 8463)",
 		headers: "DKIM-Signature: a=ed25519-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=ed; t=1796726508; v=1;\r\n" +
-			" b=GcbhAvuDoCIhnbkeDsNuATXGam/87GiTVNsGwT5rwzKBQ29d7DnMfJkhnsFRGjt3evaM1tAs\r\n" +
-			" BGI+hXRYyGvRDw==\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=ed; t=1796727484; v=1;\r\n" +
+			" b=4g0Ldp7DtmMM9tbIVz6j6G1yeRMQubMs4K4daNZJ0w1WUfWDpGqqBTAgr8fFhbtuDw9zGH7R\r\n" +
+			" qnwfqG8y6ZfXBQ==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -127,9 +127,9 @@ var vectors = []vector{
 		note: "Ed25519-SHA256, simple/simple",
 		headers: "DKIM-Signature: a=ed25519-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=simple/simple; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=ed; t=1796726508; v=1;\r\n" +
-			" b=9YN6anjZTZ5Xzu9iWBQylNK3sYNk0ZI3L/GAxK/lwNRXbpT1dX/2llviSryQsG46CvWQ3x8U\r\n" +
-			" 8X04NDstsRQuCg==\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=ed; t=1796727484; v=1;\r\n" +
+			" b=kEJTeW6ZNALKKg1+U5F0TckIkRP8PGN1FCiL/SgY+rhl2hh7DBmRaZyYD+E47TgzoqLDsVJL\r\n" +
+			" L5lazQIV+7LjDg==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -149,13 +149,13 @@ var vectors = []vector{
 		note: "folded Subject and To with tabs and runs of spaces",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=xBSTtzZAgMUKV9KbAWNBuhuY45In7Yz0WFBre6eRQH//6Z7CPjQtW1UHEPKmLbWcD27Gk6Ai\r\n" +
-			" uGZbIv2DMc4N5yfUnTmHAWoRadUwWGyYiDm1pDeL8iWSBqhv97wf/9hsKIWPZZXaXO3AkrsegLV\r\n" +
-			" WENLoYSIortOZw/V9XUJeBjbjqK4uRYP74rK15gkYw2ePY/ZYxmOtJhPUfu4aLrMdBDAVG52W9e\r\n" +
-			" +WSxaPyHzZSDmQXrRbGSJdsAs4+xWv74kW24x4fgcw6nVXirLAHNRhZuXQUeLtX1esDUrntObA4\r\n" +
-			" aV0gI0qHcHFayAV1xdNdXQTArcuQSf+jC7KwwD5QPFSnQ==\r\n" +
+			" b=wbNuI7rs8dS/bKUlNaTVeS+fLaeuU19gWF89dWXAOktxq4MhtlpM62lnc3FRazIQZNVINWsR\r\n" +
+			" 87yu37WfmP9kIOqZBhDo8zkrdDoI9XLL6gOxFBcSWGXXPlyNWJIriIVI5sGtOm0ntpi/kddRJFT\r\n" +
+			" fBaaJ6cTFGqkkRMKTJg6ZKIjkFaDOUNQjMXpf1KiCX9GXSGB6v5AR8GBAzcJzTpOdFBQ8eifw4o\r\n" +
+			" 0Az+Jkcv/uqVfPPhAQeP1VxWBtrNESx8VEPgRLU7RVGzCNKTopAO4tP37RsJvooaTX7Z7QnAgoQ\r\n" +
+			" GX8e+yg4YjR1wVvVkhbNGpLyF9ZvnGT1esjGKZKIkgEkA==\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"Message-ID: <vectors-2@example.com>\r\n" +
@@ -175,13 +175,13 @@ var vectors = []vector{
 		note: "folded headers under simple canonicalization",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=simple/simple; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=DyAFTRoDpZ3xFXAMhAyhNZ4aaKoiud3NEXAL72GcjHrqcagoYsX0V4eIqQ62GINXGDOpJ8Qk\r\n" +
-			" 6xQyI2mMdK+FvNKjsB4b9uBjwqzorYWiwiXd7KSjn8Vbbi6CvkgYfNjBzupqH/dQJ/RjJIHnuEG\r\n" +
-			" TKsrk5KvrQK/LX1uWxJ5SYHHdjbgyLyNyN2XGXrt5Lpl1ysd6e+gFk7VFIxppUf3+WQWjUEvI+B\r\n" +
-			" WTCV7z6BtmS8OUUsIxfrZEMNym7jIc7XSm1dq0iSq7hqT6GIutXUmbcJbv0nPmB4E/RLVz13Of+\r\n" +
-			" L8G5Uxm16tDvdKyGK2DL1QIp+vgEl2758Tuutv6ZwLeoQ==\r\n" +
+			" b=N2YU8VzKtEOBvBZPJ7t/qj0e1SqWo8Qy5Vp7G6JAgkYaYhA+sg13twrD6ulBd1oUU86g1h+8\r\n" +
+			" 0VW2JCHhptfJMndTk8SIXsE86PWjTlA1g7JfPpQvtrFBDB6eN45gO7bAOZ5pb9GOHNKF2WGkdLG\r\n" +
+			" BkFhQOapESBCCNNHUBsUKiVI2WbQJpxTviUo0ATTOggmJrC5QieYJtuP0lz0r7HQIw1roia9XMh\r\n" +
+			" 9xHGr90ovd3a5BP/XUM9WrLtYT9kOFzXZutRnfVz9vxCmuSoi58AejNc5Sq5KlpmN3E8QpoD3E7\r\n" +
+			" b+Gp5hmBIGP0rrpzpx88e4ClDwlvxY19OVY18A/dNST1w==\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"Message-ID: <vectors-2@example.com>\r\n" +
@@ -201,13 +201,13 @@ var vectors = []vector{
 		note: "mixed-case header names",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=KnH//3umKyRCZ0QJSzhMBMxlpJad10gsru+5suUTx+DfWOU7y1RNt4nTqSk3/V9rQ13m0oUz\r\n" +
-			" 3r3iotXlUj7zkxWL71pXcTboXBIqdyIOA3+dN3GO2vronZZVaOWhybhsYCjM0Rgndnt5Fdwufzl\r\n" +
-			" XsdG8Xj3G6yGmxSBXyzBg1wmjSlUr/3mz28iLe2JpCEKO5nCAkGU9iWUP/8kcX6tqEVM0MpvvN3\r\n" +
-			" 5T7fUnIAGJnzAE60vzo5B0rsSUflNErY7qH7lcWGz4MIId5dLDD/TEiNM9h2VyXVCIewEjDAci4\r\n" +
-			" /aMmoGSAePv/b0lx7abYmGfFkIAUHbMb69HCzcnJFP6XA==\r\n" +
+			" b=Ts+yVdrJ8k/a000fJyCboIB/s/WYQTzytnZUAuwabLk+mxzi3HRl6z9pKYPivHs5K0kdyo+1\r\n" +
+			" gjQrVzPnnGW/IXipdE1K5t2MIVZv+SjD/FlhLSfOq8wgl98HGAF/vzhbLz8m0ypLhqppRJWe/ek\r\n" +
+			" g5/PbGQjFiFvtQPQ7dGfBtNPjbQGXdZJWNZC96/+5VBJ/0SPmLAb0ZAIYr/AikB5vuhUDi/EQcl\r\n" +
+			" 7/HCQXfyMIKTEKKDe2hEECXaBxlNrw6y0s9gT6Pa4dy5TLeH141l7FuMlJd48nIR2kDee67XXzr\r\n" +
+			" 6U1x8UNS4v4BTTNShjZ3jQY1dfpF+p9P5ndGM2ATZVjKQ==\r\n" +
 			"mime-version: 1.0\r\n" +
 			"DATE: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"Message-Id: <vectors-3@example.com>\r\n" +
@@ -224,13 +224,13 @@ var vectors = []vector{
 		note: "mixed-case header names under simple",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=simple/simple; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=QkXbZvuwXUwvQhivYi26RgnDc4LC1cPJOazb/v+8cnb4PbOME76kHgNcR4dsQuTXXw+fDF9y\r\n" +
-			" EtLwhffdx65IkItQUV9zmKqra+wx2AXVE5P3q+IidpMoZeY6+llR1NAUBNEMlfUn5pIyu6VRSIK\r\n" +
-			" hI+Xb0VB56Os4XbnzroqYL+S19pD75kWtgOlkuXHOZbRGX6I9o9ZS+Cn4lzBfUV6htFS+f2bxeI\r\n" +
-			" AouMlP+vfv/4ejDMCZYlXL1BhZvEmQR23W0JAoUWIT2N4bXBVbNWQ6DY+bSxKpEVxvOje9J+Fft\r\n" +
-			" vFv3Qaeb8m7wkoEZeY3X9EXQp/XHwZpGal3xHLYERx/Lg==\r\n" +
+			" b=pGQMZ2VT0xE6eSMvrjWw1nQgsbVwWA4vFBjVjDRPeiRQNDmHkXzFYN/3QmuAyZDZqGpwx2HW\r\n" +
+			" GCW4SpIIsQB55H8XdIQnBDfHt0YDDV0iuqZ3bgsoF9D1bs648ttc6BxWmOudJwFfrB4GuIWbRAP\r\n" +
+			" oSQgCOpgUBGj73RoutfrW0BMdBeDCToCu+3QGmUkndodJiUwbAOAsfH4wAdg0udOyN1Bta23tUq\r\n" +
+			" 2r0PAZ7PnaHlQ6x4lhoh37N6lWRa7nDcAqAs5JPoRgYWOtNDaLQ8LSZXzxTXFPZ6VOBgs7Rqcxy\r\n" +
+			" wkVwruZFWV1/zqWXNpBnRnWSm3wks2uM/wFHyj8lJVErg==\r\n" +
 			"mime-version: 1.0\r\n" +
 			"DATE: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"Message-Id: <vectors-3@example.com>\r\n" +
@@ -248,12 +248,12 @@ var vectors = []vector{
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
 			" h=From:From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048;\r\n" +
-			" t=1796726508; v=1;\r\n" +
-			" b=HXxzZ+WyI1YaJTD8ciIlgJdgBoK0NzzZu54lQsGpqB4tmGYITkFFeh0axi/o+zG+MOM+ANm+\r\n" +
-			" 5j0WZJV00DPX/HSAS1FzQt/RtD2TeAiIcqFpPheDrrwM9jthNVlHFYDmFbMvwuPRHnbL/Q72nad\r\n" +
-			" TE2jGnYP9Miacx8rIe/yj9Tndduap8vaBzrVIge53vBMkqYg6/YBu+V9ERXUIIrHmotD9p112Gw\r\n" +
-			" W8c6AiHYRyeaoSK39DP4RE3RCcSw88XqjJ1YYjRS7nORlqMYzAy3L34jSKY4dPfTEJr6XeJsJ22\r\n" +
-			" aLhS0mJ8XklI40rnNAWKxurhNDmW0lPbvLhHFAxBq6DIw==\r\n" +
+			" t=1796727484; v=1;\r\n" +
+			" b=DyJ7LHMAaetm2EGhaCVjQdrcTsVJVjcYLi9ljh32jw3Wg8r4EFn7m3QV6asBfw6KnfSpaWht\r\n" +
+			" AzLuSy8woK6i8BXvV3wJGujSPpyAdjGtfuFe3LlxcWIdMkIbja1du9aov1gYphObC2DJD/QR+nB\r\n" +
+			" i4jJ4LsH0pk0mr9B12th70MlwNp99ZnGjFiKqXU4E3fWv+Dja7A1bFeXAev+kfPY4uktYT9WvPE\r\n" +
+			" OYpVcRK0twbANGV+wViOeGz8OpZv0WtJXba4WW485i0thqOh/lfGwuliuszUN/vDtyo6payE2y8\r\n" +
+			" XP8noaggs/u+p+YkMWi2nILJMqeXVUKdYw6q/AQosuv+w==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -274,12 +274,12 @@ var vectors = []vector{
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
 			" h=From:To:Subject:Date:Message-ID:MIME-Version:Reply-To; s=rsa2048;\r\n" +
-			" t=1796726508; v=1;\r\n" +
-			" b=Ymns5pQuqS9EkUDXKTQH7lyCXXwSNwfh+CC28wz3ryRds4V2XetlW3qEKRbLVnTToREg140B\r\n" +
-			" etem0jHRQjCYF3DSqEQV2udVpIsm2FnGDI9nILRsuviM02JAKY/MTPbcLO6VEkzyr9qudCEpD7N\r\n" +
-			" 9lIGgsSeLjM0ux6jfytxU/FTgBx/Ss9lLxguWsqw9HQaNedl+27m7huh2M2HBnpvOq8j00EEBkv\r\n" +
-			" qrbctVWaB5CsAyL/xd8ed6oGZujUBreJWaKrlv37ZI7jTv/4GLbNo6Smyz+lBtkss6TPhj0aBl0\r\n" +
-			" 251Q8V3hZhk3wyTomn4QKkdzTEsJiXgjruAjd7MJscCyA==\r\n" +
+			" t=1796727484; v=1;\r\n" +
+			" b=bR6sInYIvdN0fRjFNn0O7aQw8BAiZ1hNH2ycktrLBwYKQAUjNoFtf+cYw5SdiOXMc+NFxc5z\r\n" +
+			" kllasyD90Dpsu7tZeoC7m12OeHvfDQqhe+p2N1+jN35Ki7JsoA6TT9Hya8qRKrMn39Q8tBe4Ea1\r\n" +
+			" lYv/5jlLFjAj8KBGSRSKdxglggFj0uLuMXqIO+G3PD3KW1cv6dT0anhO/pv2obVbOcCrT6TVwT3\r\n" +
+			" NOYOJCcmGavnRjerlAa65wQlAysPaC4taJ5UuLn5tuG7ilt8Zky3PvgBz9CVrcLULa0vuAuLTz4\r\n" +
+			" 7icjvrU+uFJ7V2S2iT+PMkcNKTeR2+yhpYQyq8smsS08w==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -299,13 +299,13 @@ var vectors = []vector{
 		note: "From is a subdomain of d=",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=h1pBsrSgBY0tJCSROCzaZfUaPpJA+VOfSvZz8t3WnXaxiAVeLfmklzRjjREnoVToZ8u6xuL6\r\n" +
-			" D02X3amxNgeNZH1/+XuEc0REZ+qKO50qlIljaGquf8c9dvgJU6IBjBC28VEL8mLF1S8NmGkGhp8\r\n" +
-			" F44RxqDlRYK8TPyXcHP/iLtHt/Cbr9EnjH97xWi0gkaNgilS4+Y5/dTS53ssIyd8qRqutIQB+IQ\r\n" +
-			" QOOOEN+V4WulLomhEVWWJ3dxTwZUZv16f+BiIVIM4NLoi3oxWjyVO+d8s6mFfpcAvq5ipjDzp4E\r\n" +
-			" z+OJINe0Dir3UThTNCRK/DshT6mF4e6ZABtX7lz/XeuEA==\r\n" +
+			" b=l1EfJyLthg1nATGoRSFNMkSqx/o2/O5YNR8bciPAvOzv7eVjg/jIbcAsloUBo9iLpBHlMfE+\r\n" +
+			" c/vGee0PWx3+1uqTwBFEwY0hf084OVsFE3TOmOXA+4I2NdbLD5fWNJk0rd4NJc0W4yWm1kQLqtb\r\n" +
+			" bb7Q3R2DYQYVHVrnis5L0T5CnTl9aP8pNXyltnowxJAfUhk/Lpj41QSqyCBtQ9a4iZ9tssLU3RM\r\n" +
+			" 2/OP1EWKWxB6q0s3hySAwKRhbEOfnpAhcABDg4xc15x279xpaYe5HhAJ612W+Zblfw1SKCv6S8E\r\n" +
+			" 7DOubtcF9GuE+bLU6z5805XqBYSLBzETuAQm/sZdR+IgQ==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -325,13 +325,13 @@ var vectors = []vector{
 		note: "the body is present and must be ignored",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=NIZWvMOVzRV4hya8PG8S6TPXTaxmdf15tnO3NOavp3kmhx+mpzHqkEv3Ky9Snnk0ZfAVSYTx\r\n" +
-			" nm+hJK+kvj4iCOaNgmL3Oqg8ZZR9CkGu/3W+JQ7YpVGQLnygSq1qZFKAW0dMXapJWfQ9620ZNVQ\r\n" +
-			" BSAe8/ROcI2AgIQPxi/+WuJbDCa/1tXe4to7gfxanKtgtgqGTjAFP9yr+V4CObLqAeSbQPY0a2I\r\n" +
-			" wqeTvWtnTgNKYcX3hnsuY1S+Au/KX30Vh/S1gXHqVZBcrXjocUvAUdA/3eNh9xiFAh7u/lcKnRm\r\n" +
-			" 5lr4RoBK+xLWdNsR0V6Tl7DbI9BBnrYS+xYjAUj0hpl2Q==\r\n" +
+			" b=iGJ9AyJ/6I//UZukKjrlfGEmAOoj4VbqslJrrd6gtzDYu7znUECo0AF9lRAuwC4JcUwS3hzi\r\n" +
+			" 2WdFFCZ3bvc/yVqZg79vwJ7QYTnYjekQhJpGYEWvMvCSWa8s//PwuL9nX7rHuQ5pb4fHjVttvaq\r\n" +
+			" 9HfgeaHqM+nmSmOFBz5BgsTBEaeNvgPhdG5eeJ9qACs8vUBemfrOdU8tV5c9x+RiXpcizs/pv+E\r\n" +
+			" j5c3/mRu17lkgyTruhhaFAGr5GS83artPVNjhNskaDVDjHvjznaz9Txk2erOf/xO8pM6SLSX7fl\r\n" +
+			" n6x7nu/bknIJmhiEo2szXL3AboF4LNELlHab/K6OhebLg==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -355,13 +355,13 @@ var vectors = []vector{
 		note: "bare LF line endings are normalized to CRLF",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\n" +
 			" c=relaxed/relaxed; d=example.com;\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796726508;\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796727484;\n" +
 			" v=1;\n" +
-			" b=NIZWvMOVzRV4hya8PG8S6TPXTaxmdf15tnO3NOavp3kmhx+mpzHqkEv3Ky9Snnk0ZfAVSYTx\n" +
-			" nm+hJK+kvj4iCOaNgmL3Oqg8ZZR9CkGu/3W+JQ7YpVGQLnygSq1qZFKAW0dMXapJWfQ9620ZNVQ\n" +
-			" BSAe8/ROcI2AgIQPxi/+WuJbDCa/1tXe4to7gfxanKtgtgqGTjAFP9yr+V4CObLqAeSbQPY0a2I\n" +
-			" wqeTvWtnTgNKYcX3hnsuY1S+Au/KX30Vh/S1gXHqVZBcrXjocUvAUdA/3eNh9xiFAh7u/lcKnRm\n" +
-			" 5lr4RoBK+xLWdNsR0V6Tl7DbI9BBnrYS+xYjAUj0hpl2Q==\n" +
+			" b=iGJ9AyJ/6I//UZukKjrlfGEmAOoj4VbqslJrrd6gtzDYu7znUECo0AF9lRAuwC4JcUwS3hzi\n" +
+			" 2WdFFCZ3bvc/yVqZg79vwJ7QYTnYjekQhJpGYEWvMvCSWa8s//PwuL9nX7rHuQ5pb4fHjVttvaq\n" +
+			" 9HfgeaHqM+nmSmOFBz5BgsTBEaeNvgPhdG5eeJ9qACs8vUBemfrOdU8tV5c9x+RiXpcizs/pv+E\n" +
+			" j5c3/mRu17lkgyTruhhaFAGr5GS83artPVNjhNskaDVDjHvjznaz9Txk2erOf/xO8pM6SLSX7fl\n" +
+			" n6x7nu/bknIJmhiEo2szXL3AboF4LNELlHab/K6OhebLg==\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\n" +
 			"MIME-Version: 1.0\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\n" +
@@ -381,13 +381,13 @@ var vectors = []vector{
 		note: "an UNSIGNED header changed: still valid",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=NIZWvMOVzRV4hya8PG8S6TPXTaxmdf15tnO3NOavp3kmhx+mpzHqkEv3Ky9Snnk0ZfAVSYTx\r\n" +
-			" nm+hJK+kvj4iCOaNgmL3Oqg8ZZR9CkGu/3W+JQ7YpVGQLnygSq1qZFKAW0dMXapJWfQ9620ZNVQ\r\n" +
-			" BSAe8/ROcI2AgIQPxi/+WuJbDCa/1tXe4to7gfxanKtgtgqGTjAFP9yr+V4CObLqAeSbQPY0a2I\r\n" +
-			" wqeTvWtnTgNKYcX3hnsuY1S+Au/KX30Vh/S1gXHqVZBcrXjocUvAUdA/3eNh9xiFAh7u/lcKnRm\r\n" +
-			" 5lr4RoBK+xLWdNsR0V6Tl7DbI9BBnrYS+xYjAUj0hpl2Q==\r\n" +
+			" b=iGJ9AyJ/6I//UZukKjrlfGEmAOoj4VbqslJrrd6gtzDYu7znUECo0AF9lRAuwC4JcUwS3hzi\r\n" +
+			" 2WdFFCZ3bvc/yVqZg79vwJ7QYTnYjekQhJpGYEWvMvCSWa8s//PwuL9nX7rHuQ5pb4fHjVttvaq\r\n" +
+			" 9HfgeaHqM+nmSmOFBz5BgsTBEaeNvgPhdG5eeJ9qACs8vUBemfrOdU8tV5c9x+RiXpcizs/pv+E\r\n" +
+			" j5c3/mRu17lkgyTruhhaFAGr5GS83artPVNjhNskaDVDjHvjznaz9Txk2erOf/xO8pM6SLSX7fl\r\n" +
+			" n6x7nu/bknIJmhiEo2szXL3AboF4LNELlHab/K6OhebLg==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -407,21 +407,21 @@ var vectors = []vector{
 		note: "two DKIM-Signatures plus ARC headers; the first has no known key",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=relay.example.net; h=From:Subject; s=rsa2048b;\r\n" +
-			" t=1796726508; v=1;\r\n" +
-			" b=UWVNukAm1oKH18bAJDu3jczRE4fHB7IuFHqR5JRm4c6Vcgc5CvbOfp3Th852eu3NcZHdmMPW\r\n" +
-			" Wb/+aXzXKSsEBccrHwn8/O23dQG6IO+Mpa6eJGur0SA7Edc3r1DakKvl8c+Ly6pepb4kXcE6Dnq\r\n" +
-			" Jh5WxRK1kTyY3On25PxTA5PHs1w4DPDBiqsuzrlDdu64kwoyOHqf1SnB+HmqeM016EIQHIV3ARS\r\n" +
-			" oMefEIDgBo8fr9Go4a2Ij+6RES0Nryjizc/lwh4bUSMug0lIxeoQkwCoqVbTrmNY6j9b9Yi4UOJ\r\n" +
-			" 3b38QZeW8sUApqWsPW98N4AWzemBSE/h2lvvcOXgxM6dw==\r\n" +
+			" t=1796727484; v=1;\r\n" +
+			" b=LOS93ZU0/yzgv4PVnPnAFs69vKaMkpU8xPL1W4h2Bu4KkzaE15f6YLJf94VsmFGxcJoDWD7F\r\n" +
+			" 1xsEzxcR47mAgtukkHFe5rSCVuLExv7LjtAXuldYA1RQAzEFruD/LoTwYejfI3AiMHZvdsM7BUk\r\n" +
+			" J3ZCjGxvwKhr2pt3YyGA1royCXz8eTmE1gF373xtTdRJg3iTFf3pPp+iLMOx4yMKr46UEQpP/ET\r\n" +
+			" aU00riGWD9od6WL7+MWE7KPrpHIjVAogaWCjlUzMNYU2Nyvqt63BPNO7w1Dc+KPQlwOL4PWw1R0\r\n" +
+			" Yb7Qa3Y21UlHRkGGG8gSCNS4GXuK4PDZJr0bhce5971Rg==\r\n" +
 			"DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=NIZWvMOVzRV4hya8PG8S6TPXTaxmdf15tnO3NOavp3kmhx+mpzHqkEv3Ky9Snnk0ZfAVSYTx\r\n" +
-			" nm+hJK+kvj4iCOaNgmL3Oqg8ZZR9CkGu/3W+JQ7YpVGQLnygSq1qZFKAW0dMXapJWfQ9620ZNVQ\r\n" +
-			" BSAe8/ROcI2AgIQPxi/+WuJbDCa/1tXe4to7gfxanKtgtgqGTjAFP9yr+V4CObLqAeSbQPY0a2I\r\n" +
-			" wqeTvWtnTgNKYcX3hnsuY1S+Au/KX30Vh/S1gXHqVZBcrXjocUvAUdA/3eNh9xiFAh7u/lcKnRm\r\n" +
-			" 5lr4RoBK+xLWdNsR0V6Tl7DbI9BBnrYS+xYjAUj0hpl2Q==\r\n" +
+			" b=iGJ9AyJ/6I//UZukKjrlfGEmAOoj4VbqslJrrd6gtzDYu7znUECo0AF9lRAuwC4JcUwS3hzi\r\n" +
+			" 2WdFFCZ3bvc/yVqZg79vwJ7QYTnYjekQhJpGYEWvMvCSWa8s//PwuL9nX7rHuQ5pb4fHjVttvaq\r\n" +
+			" 9HfgeaHqM+nmSmOFBz5BgsTBEaeNvgPhdG5eeJ9qACs8vUBemfrOdU8tV5c9x+RiXpcizs/pv+E\r\n" +
+			" j5c3/mRu17lkgyTruhhaFAGr5GS83artPVNjhNskaDVDjHvjznaz9Txk2erOf/xO8pM6SLSX7fl\r\n" +
+			" n6x7nu/bknIJmhiEo2szXL3AboF4LNELlHab/K6OhebLg==\r\n" +
 			"ARC-Seal: i=1; a=rsa-sha256; t=1765188000; cv=none; d=google.com; s=arc-20240605; b=AAAA\r\n" +
 			"ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605; h=from:subject; bh=AAAA; b=AAAA\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -443,13 +443,13 @@ var vectors = []vector{
 		note: "only the signed headers and the DKIM-Signature, as the web client sends them",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=NIZWvMOVzRV4hya8PG8S6TPXTaxmdf15tnO3NOavp3kmhx+mpzHqkEv3Ky9Snnk0ZfAVSYTx\r\n" +
-			" nm+hJK+kvj4iCOaNgmL3Oqg8ZZR9CkGu/3W+JQ7YpVGQLnygSq1qZFKAW0dMXapJWfQ9620ZNVQ\r\n" +
-			" BSAe8/ROcI2AgIQPxi/+WuJbDCa/1tXe4to7gfxanKtgtgqGTjAFP9yr+V4CObLqAeSbQPY0a2I\r\n" +
-			" wqeTvWtnTgNKYcX3hnsuY1S+Au/KX30Vh/S1gXHqVZBcrXjocUvAUdA/3eNh9xiFAh7u/lcKnRm\r\n" +
-			" 5lr4RoBK+xLWdNsR0V6Tl7DbI9BBnrYS+xYjAUj0hpl2Q==\r\n" +
+			" b=iGJ9AyJ/6I//UZukKjrlfGEmAOoj4VbqslJrrd6gtzDYu7znUECo0AF9lRAuwC4JcUwS3hzi\r\n" +
+			" 2WdFFCZ3bvc/yVqZg79vwJ7QYTnYjekQhJpGYEWvMvCSWa8s//PwuL9nX7rHuQ5pb4fHjVttvaq\r\n" +
+			" 9HfgeaHqM+nmSmOFBz5BgsTBEaeNvgPhdG5eeJ9qACs8vUBemfrOdU8tV5c9x+RiXpcizs/pv+E\r\n" +
+			" j5c3/mRu17lkgyTruhhaFAGr5GS83artPVNjhNskaDVDjHvjznaz9Txk2erOf/xO8pM6SLSX7fl\r\n" +
+			" n6x7nu/bknIJmhiEo2szXL3AboF4LNELlHab/K6OhebLg==\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"Message-ID: <vectors-1@example.com>\r\n" +
@@ -466,9 +466,9 @@ var vectors = []vector{
 		note: "only the signed headers and the DKIM-Signature, as the web client sends them",
 		headers: "DKIM-Signature: a=ed25519-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=ed; t=1796726508; v=1;\r\n" +
-			" b=GcbhAvuDoCIhnbkeDsNuATXGam/87GiTVNsGwT5rwzKBQ29d7DnMfJkhnsFRGjt3evaM1tAs\r\n" +
-			" BGI+hXRYyGvRDw==\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=ed; t=1796727484; v=1;\r\n" +
+			" b=4g0Ldp7DtmMM9tbIVz6j6G1yeRMQubMs4K4daNZJ0w1WUfWDpGqqBTAgr8fFhbtuDw9zGH7R\r\n" +
+			" qnwfqG8y6ZfXBQ==\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"Message-ID: <vectors-1@example.com>\r\n" +
@@ -486,12 +486,12 @@ var vectors = []vector{
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=simple/simple; d=example.com;\r\n" +
 			" h=From:Subject:From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048;\r\n" +
-			" t=1796726508; v=1;\r\n" +
-			" b=efR/sd04iXgNd0F2gm1j17MgtR3y9rW97Z8lmOFUZ8YGSrrZxvW8Np4w4HludT63iPtj45wQ\r\n" +
-			" 4+vc9J01SCtvj2WGoMvgqpMkT+ZX9IT7k1GxYgrm9gHMMRcKxWlboIWXhRO7oa9Y1YGM9J4YFSX\r\n" +
-			" 2HoNzCcWAA3IbWHid94Wz+r16IAiUI6MliAt5VO1L4DdkNuEXKDDaHuxftLcGBIUmd588f5VXj4\r\n" +
-			" bkm8T0CJrY0ApnPj1PUYVRNR45g3ctBsJLPOGTmj9FVR50gOBcACcytFu60i+F4BN92jgybUdhV\r\n" +
-			" JW2OcLeYHizDOwkknNP4ZwSHgQvvLyekpuA+lqXOjHtYg==\r\n" +
+			" t=1796727484; v=1;\r\n" +
+			" b=ZOfp65fGVXjcEvsZ5/CJss3pwyLdsuL6dVDRw79/mcIo7wgRlKTGdojMysiLpAI90Y4OfmvJ\r\n" +
+			" VPLhT1GZi0B6gLbA+2M/q/9mAZnNQ6O0ZHZe45TiDGmoPLeVc3J8C6T/vVFIhuydhiV56FjrUu1\r\n" +
+			" KryweAGIIXBMqRprHjZrcWCed21ti3YJrfNupNKeG6DHq3LozTG9tZ43jycL4s2sLDforOj8k94\r\n" +
+			" uVnhfDjOxJOR7YvEER3fxAKw0Ohl2bvfejTfhCbRKC2iYzOK8wmIPa2CyHbIT7au0uKzY8EtI8w\r\n" +
+			" tWBWIdHf7oveWKHNZ02LnlppyYbjTxKZX1chPKw9voH9w==\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"Message-ID: <vectors-1@example.com>\r\n" +
@@ -508,13 +508,13 @@ var vectors = []vector{
 		note: "one byte of the signed Subject changed",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=NIZWvMOVzRV4hya8PG8S6TPXTaxmdf15tnO3NOavp3kmhx+mpzHqkEv3Ky9Snnk0ZfAVSYTx\r\n" +
-			" nm+hJK+kvj4iCOaNgmL3Oqg8ZZR9CkGu/3W+JQ7YpVGQLnygSq1qZFKAW0dMXapJWfQ9620ZNVQ\r\n" +
-			" BSAe8/ROcI2AgIQPxi/+WuJbDCa/1tXe4to7gfxanKtgtgqGTjAFP9yr+V4CObLqAeSbQPY0a2I\r\n" +
-			" wqeTvWtnTgNKYcX3hnsuY1S+Au/KX30Vh/S1gXHqVZBcrXjocUvAUdA/3eNh9xiFAh7u/lcKnRm\r\n" +
-			" 5lr4RoBK+xLWdNsR0V6Tl7DbI9BBnrYS+xYjAUj0hpl2Q==\r\n" +
+			" b=iGJ9AyJ/6I//UZukKjrlfGEmAOoj4VbqslJrrd6gtzDYu7znUECo0AF9lRAuwC4JcUwS3hzi\r\n" +
+			" 2WdFFCZ3bvc/yVqZg79vwJ7QYTnYjekQhJpGYEWvMvCSWa8s//PwuL9nX7rHuQ5pb4fHjVttvaq\r\n" +
+			" 9HfgeaHqM+nmSmOFBz5BgsTBEaeNvgPhdG5eeJ9qACs8vUBemfrOdU8tV5c9x+RiXpcizs/pv+E\r\n" +
+			" j5c3/mRu17lkgyTruhhaFAGr5GS83artPVNjhNskaDVDjHvjznaz9Txk2erOf/xO8pM6SLSX7fl\r\n" +
+			" n6x7nu/bknIJmhiEo2szXL3AboF4LNELlHab/K6OhebLg==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -534,13 +534,13 @@ var vectors = []vector{
 		note: "one byte of the signed From changed",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=NIZWvMOVzRV4hya8PG8S6TPXTaxmdf15tnO3NOavp3kmhx+mpzHqkEv3Ky9Snnk0ZfAVSYTx\r\n" +
-			" nm+hJK+kvj4iCOaNgmL3Oqg8ZZR9CkGu/3W+JQ7YpVGQLnygSq1qZFKAW0dMXapJWfQ9620ZNVQ\r\n" +
-			" BSAe8/ROcI2AgIQPxi/+WuJbDCa/1tXe4to7gfxanKtgtgqGTjAFP9yr+V4CObLqAeSbQPY0a2I\r\n" +
-			" wqeTvWtnTgNKYcX3hnsuY1S+Au/KX30Vh/S1gXHqVZBcrXjocUvAUdA/3eNh9xiFAh7u/lcKnRm\r\n" +
-			" 5lr4RoBK+xLWdNsR0V6Tl7DbI9BBnrYS+xYjAUj0hpl2Q==\r\n" +
+			" b=iGJ9AyJ/6I//UZukKjrlfGEmAOoj4VbqslJrrd6gtzDYu7znUECo0AF9lRAuwC4JcUwS3hzi\r\n" +
+			" 2WdFFCZ3bvc/yVqZg79vwJ7QYTnYjekQhJpGYEWvMvCSWa8s//PwuL9nX7rHuQ5pb4fHjVttvaq\r\n" +
+			" 9HfgeaHqM+nmSmOFBz5BgsTBEaeNvgPhdG5eeJ9qACs8vUBemfrOdU8tV5c9x+RiXpcizs/pv+E\r\n" +
+			" j5c3/mRu17lkgyTruhhaFAGr5GS83artPVNjhNskaDVDjHvjznaz9Txk2erOf/xO8pM6SLSX7fl\r\n" +
+			" n6x7nu/bknIJmhiEo2szXL3AboF4LNELlHab/K6OhebLg==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -560,13 +560,13 @@ var vectors = []vector{
 		note: "one character of b= changed",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=NIZWvMOVzRA4hya8PG8S6TPXTaxmdf15tnO3NOavp3kmhx+mpzHqkEv3Ky9Snnk0ZfAVSYTx\r\n" +
-			" nm+hJK+kvj4iCOaNgmL3Oqg8ZZR9CkGu/3W+JQ7YpVGQLnygSq1qZFKAW0dMXapJWfQ9620ZNVQ\r\n" +
-			" BSAe8/ROcI2AgIQPxi/+WuJbDCa/1tXe4to7gfxanKtgtgqGTjAFP9yr+V4CObLqAeSbQPY0a2I\r\n" +
-			" wqeTvWtnTgNKYcX3hnsuY1S+Au/KX30Vh/S1gXHqVZBcrXjocUvAUdA/3eNh9xiFAh7u/lcKnRm\r\n" +
-			" 5lr4RoBK+xLWdNsR0V6Tl7DbI9BBnrYS+xYjAUj0hpl2Q==\r\n" +
+			" b=iGJ9AyJ/6IA/UZukKjrlfGEmAOoj4VbqslJrrd6gtzDYu7znUECo0AF9lRAuwC4JcUwS3hzi\r\n" +
+			" 2WdFFCZ3bvc/yVqZg79vwJ7QYTnYjekQhJpGYEWvMvCSWa8s//PwuL9nX7rHuQ5pb4fHjVttvaq\r\n" +
+			" 9HfgeaHqM+nmSmOFBz5BgsTBEaeNvgPhdG5eeJ9qACs8vUBemfrOdU8tV5c9x+RiXpcizs/pv+E\r\n" +
+			" j5c3/mRu17lkgyTruhhaFAGr5GS83artPVNjhNskaDVDjHvjznaz9Txk2erOf/xO8pM6SLSX7fl\r\n" +
+			" n6x7nu/bknIJmhiEo2szXL3AboF4LNELlHab/K6OhebLg==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -586,13 +586,13 @@ var vectors = []vector{
 		note: "extra space in a signed header under simple",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=simple/simple; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=GHvTuMUraMpmXPmOS7+3cUhYw26djoNxDaanYqSjJunYw04ucT/BndPKVKuiJXDcs5l0uLc5\r\n" +
-			" p2lMsd4laH7Is7fgimNB7vmIwRHcwUVUiDvgsET6UTl++XfFe5GYZvkv1W8/NXaP9bimrZxrBvd\r\n" +
-			" VYz905qrl7u2ppbTM4nYfNubKaNsrkDSb+6ArTgBZ80vFZO7Z8+NA48C37a6ZV3A8e1sWZZ2o8B\r\n" +
-			" 1DxUwX/bzYklpaIyIqLTDV38TC8SKb4aWS4I8+GrAPhen0LlZtDblDmNQE2zrBOVg0g/y2KIx7A\r\n" +
-			" h0fsUJh5lzzmh+XTAIyENbH4C4XvTYgPi4C5PHXEqy06Q==\r\n" +
+			" b=09uhymbYDqoKDEzSbpMQsuWYgkjR7mA7a+0W0JhjE3eu+eiplJjIC1gVYgGH333BxcwjYJqc\r\n" +
+			" RYH+3Cfo6/5GhZzSSHDM2XRgNIFEsnBQl8mEsOC+en/XiZND/wUqUukZNhfUpkeXUGIjieE96Pw\r\n" +
+			" tYjpeaCacOJd3JGmPm4+F8ZzF6e2Yrf8occc51WgqZFuIxv54DBlm3D/tPkFUGE4SMqj0xyukGa\r\n" +
+			" 9+ZPhAK+XdYFSDz8d5wio7xUwvAU517rxxMnpFe1cSKE5a6MRYZcpgmSl0jiTk+tbPXaXb75wWw\r\n" +
+			" RYHzO8xT+MtlvKEOGrUiLaRffF+1vGhmw4o25scGIGJxA==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -613,13 +613,13 @@ var vectors = []vector{
 		headers: "From: Mallory <mallory@example.com>\r\n" +
 			"DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=NIZWvMOVzRV4hya8PG8S6TPXTaxmdf15tnO3NOavp3kmhx+mpzHqkEv3Ky9Snnk0ZfAVSYTx\r\n" +
-			" nm+hJK+kvj4iCOaNgmL3Oqg8ZZR9CkGu/3W+JQ7YpVGQLnygSq1qZFKAW0dMXapJWfQ9620ZNVQ\r\n" +
-			" BSAe8/ROcI2AgIQPxi/+WuJbDCa/1tXe4to7gfxanKtgtgqGTjAFP9yr+V4CObLqAeSbQPY0a2I\r\n" +
-			" wqeTvWtnTgNKYcX3hnsuY1S+Au/KX30Vh/S1gXHqVZBcrXjocUvAUdA/3eNh9xiFAh7u/lcKnRm\r\n" +
-			" 5lr4RoBK+xLWdNsR0V6Tl7DbI9BBnrYS+xYjAUj0hpl2Q==\r\n" +
+			" b=iGJ9AyJ/6I//UZukKjrlfGEmAOoj4VbqslJrrd6gtzDYu7znUECo0AF9lRAuwC4JcUwS3hzi\r\n" +
+			" 2WdFFCZ3bvc/yVqZg79vwJ7QYTnYjekQhJpGYEWvMvCSWa8s//PwuL9nX7rHuQ5pb4fHjVttvaq\r\n" +
+			" 9HfgeaHqM+nmSmOFBz5BgsTBEaeNvgPhdG5eeJ9qACs8vUBemfrOdU8tV5c9x+RiXpcizs/pv+E\r\n" +
+			" j5c3/mRu17lkgyTruhhaFAGr5GS83artPVNjhNskaDVDjHvjznaz9Txk2erOf/xO8pM6SLSX7fl\r\n" +
+			" n6x7nu/bknIJmhiEo2szXL3AboF4LNELlHab/K6OhebLg==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -641,12 +641,12 @@ var vectors = []vector{
 			"DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
 			" h=From:From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048;\r\n" +
-			" t=1796726508; v=1;\r\n" +
-			" b=HXxzZ+WyI1YaJTD8ciIlgJdgBoK0NzzZu54lQsGpqB4tmGYITkFFeh0axi/o+zG+MOM+ANm+\r\n" +
-			" 5j0WZJV00DPX/HSAS1FzQt/RtD2TeAiIcqFpPheDrrwM9jthNVlHFYDmFbMvwuPRHnbL/Q72nad\r\n" +
-			" TE2jGnYP9Miacx8rIe/yj9Tndduap8vaBzrVIge53vBMkqYg6/YBu+V9ERXUIIrHmotD9p112Gw\r\n" +
-			" W8c6AiHYRyeaoSK39DP4RE3RCcSw88XqjJ1YYjRS7nORlqMYzAy3L34jSKY4dPfTEJr6XeJsJ22\r\n" +
-			" aLhS0mJ8XklI40rnNAWKxurhNDmW0lPbvLhHFAxBq6DIw==\r\n" +
+			" t=1796727484; v=1;\r\n" +
+			" b=DyJ7LHMAaetm2EGhaCVjQdrcTsVJVjcYLi9ljh32jw3Wg8r4EFn7m3QV6asBfw6KnfSpaWht\r\n" +
+			" AzLuSy8woK6i8BXvV3wJGujSPpyAdjGtfuFe3LlxcWIdMkIbja1du9aov1gYphObC2DJD/QR+nB\r\n" +
+			" i4jJ4LsH0pk0mr9B12th70MlwNp99ZnGjFiKqXU4E3fWv+Dja7A1bFeXAev+kfPY4uktYT9WvPE\r\n" +
+			" OYpVcRK0twbANGV+wViOeGz8OpZv0WtJXba4WW485i0thqOh/lfGwuliuszUN/vDtyo6payE2y8\r\n" +
+			" XP8noaggs/u+p+YkMWi2nILJMqeXVUKdYw6q/AQosuv+w==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -666,13 +666,13 @@ var vectors = []vector{
 		note: "From domain is not d= or below it",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=NOhqJQi6hkIId2jE9u/EwUE9mIxwkuQpVWyU0HECISo+pS5sovfuLT08EBOeg7hG+5z3VY12\r\n" +
-			" O/iIx+uM/tCG9ZgYqx/CUN7GT/VgshDkw61DzN3ZF3w9EgFX3T1/z46ba4DRBIwNurqw1fx52kk\r\n" +
-			" Ns/02IRqlCWEKXzr2Dkdei7G3hzgAJv/RJ0AQxo7FPc9gySN6IMq5UcYd+9J544h9ztz5EKahdx\r\n" +
-			" SfDPsAiYsJ0USwIbuo12QdKngiKKJ74YWJuDW1bRchuIOgPrTYO/Uk4kibB5G7BqrK7ztm75RQG\r\n" +
-			" Z3fnBqZcTntolCfIUG4W16YAqV9V1bkVY64RBWRBSoTIw==\r\n" +
+			" b=CVFLdGLs6rJxuZcN2YSaHsFBmCS09sYJ7s/1csD+/802s1+pJDVJjzFzjWzeCUb8c/hzCAkY\r\n" +
+			" RgY2HlwE2INvzxRnHtutBiKKxvc0WKepnk5LtBF/OUGuWRsfNV9NhnIYOvFrL9asd0h7hNWjGrw\r\n" +
+			" 2MB7kydbOVPXuUpCHkq8bk35+5g6SuHxg/lVrl4dlRZWec02v/FhvcMSGULlooCrigdy/n+791w\r\n" +
+			" 915eSs/+05j2elFIkgp4bCIsY+6BKeZqW/cTuO1wgYzp96ohFx6QK74xgCgeBmfDj8xTw/jclXa\r\n" +
+			" opaI3jmJqoz3i4fuTQ1IzdpolpI5y0McJ20jdOdsLRU2Q==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -692,13 +692,13 @@ var vectors = []vector{
 		note: "From domain only ends with d= as a string",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=q4cjQTXm7MvIK1Rra+AlWUaNSS8cNZl0wlnt62IjNRrwOzOr++BhvggTZOutQ74tV85/PWCN\r\n" +
-			" kbbHC7i+sd5krDp6uoT2hS1SSF3Xvvobvj/uNSODD0cer27Km2uroThEGbQlQoqsCQyP6uEl3+Y\r\n" +
-			" 2Yjdp3Xh9E5RFM0aiUi9XtmkdMhE23fzlIWRHdf5JKIj2octm5AU41Fl+BgzsQrD9I5p0NBdZeT\r\n" +
-			" 9iCdHKIa6p8ch4Z+tTwpfv1qcJxq2ds7nqe/4jAP8z+6oZeqA80D1YGWWWmkAAYYOnFTd6Rqj6h\r\n" +
-			" ZJSUF/mXxN/+4x9rwHqAjjjeOInfScNRRexdRwJZHtcng==\r\n" +
+			" b=vRn/KYRbAakPLajKLlfBU9PK2znknaLuNBSe5Q79OzZRtSr7zYixabP6b9zsqocdg8L8J0d4\r\n" +
+			" nQvWXOiow7ctXwNJtcam2cTFQVd6WtFwJTGepmVuSOQA6LUUAipxXKaA5CZIigln8EzkXQRz5tt\r\n" +
+			" yiS+HXcCv5MUdo3K7Eul37HthGcesHJ+2Dy8JoUk5z2VqL/k3ntX9TlGv0Adili9eUro5r1ARw6\r\n" +
+			" w65I2I5KHfgBtvuE2S6lB2A2eCJZvpPDAIf8hAZJcFLYATkaPZ1jMJN8nmAu4kdfhC6AA/1SeCV\r\n" +
+			" XFzXx6qRNJEnUYk1nM24bdCq7advJ/NbyKEj24RU+I5RQ==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -718,13 +718,13 @@ var vectors = []vector{
 		note: "the selector's key record has an empty p=",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=revoked; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=revoked; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=NIZWvMOVzRV4hya8PG8S6TPXTaxmdf15tnO3NOavp3kmhx+mpzHqkEv3Ky9Snnk0ZfAVSYTx\r\n" +
-			" nm+hJK+kvj4iCOaNgmL3Oqg8ZZR9CkGu/3W+JQ7YpVGQLnygSq1qZFKAW0dMXapJWfQ9620ZNVQ\r\n" +
-			" BSAe8/ROcI2AgIQPxi/+WuJbDCa/1tXe4to7gfxanKtgtgqGTjAFP9yr+V4CObLqAeSbQPY0a2I\r\n" +
-			" wqeTvWtnTgNKYcX3hnsuY1S+Au/KX30Vh/S1gXHqVZBcrXjocUvAUdA/3eNh9xiFAh7u/lcKnRm\r\n" +
-			" 5lr4RoBK+xLWdNsR0V6Tl7DbI9BBnrYS+xYjAUj0hpl2Q==\r\n" +
+			" b=iGJ9AyJ/6I//UZukKjrlfGEmAOoj4VbqslJrrd6gtzDYu7znUECo0AF9lRAuwC4JcUwS3hzi\r\n" +
+			" 2WdFFCZ3bvc/yVqZg79vwJ7QYTnYjekQhJpGYEWvMvCSWa8s//PwuL9nX7rHuQ5pb4fHjVttvaq\r\n" +
+			" 9HfgeaHqM+nmSmOFBz5BgsTBEaeNvgPhdG5eeJ9qACs8vUBemfrOdU8tV5c9x+RiXpcizs/pv+E\r\n" +
+			" j5c3/mRu17lkgyTruhhaFAGr5GS83artPVNjhNskaDVDjHvjznaz9Txk2erOf/xO8pM6SLSX7fl\r\n" +
+			" n6x7nu/bknIJmhiEo2szXL3AboF4LNELlHab/K6OhebLg==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -744,9 +744,9 @@ var vectors = []vector{
 		note: "512-bit RSA key (below the 1024-bit minimum)",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=weak; t=1796726508; v=1;\r\n" +
-			" b=mjvJpew8LTcu9uZpz9ab+167AnxgWIaX0Nb58kPle7MBba1jb7Z0d55EyuOhGdk1BZV2F2nd\r\n" +
-			" 5NGkrPJoNNSzUg==\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=weak; t=1796727484; v=1;\r\n" +
+			" b=t6Px4Iq2nCq9tNSZwAtuxH8rAwOpyrVd4Dk/0zxGauFmu/Gxs2zZ380ceRjrcRWpFKJfpqjD\r\n" +
+			" MkwBmwEaBylmaQ==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -766,13 +766,13 @@ var vectors = []vector{
 		note: "a=rsa-sha1 is refused (RFC 8301)",
 		headers: "DKIM-Signature: a=rsa-sha1; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=NIZWvMOVzRV4hya8PG8S6TPXTaxmdf15tnO3NOavp3kmhx+mpzHqkEv3Ky9Snnk0ZfAVSYTx\r\n" +
-			" nm+hJK+kvj4iCOaNgmL3Oqg8ZZR9CkGu/3W+JQ7YpVGQLnygSq1qZFKAW0dMXapJWfQ9620ZNVQ\r\n" +
-			" BSAe8/ROcI2AgIQPxi/+WuJbDCa/1tXe4to7gfxanKtgtgqGTjAFP9yr+V4CObLqAeSbQPY0a2I\r\n" +
-			" wqeTvWtnTgNKYcX3hnsuY1S+Au/KX30Vh/S1gXHqVZBcrXjocUvAUdA/3eNh9xiFAh7u/lcKnRm\r\n" +
-			" 5lr4RoBK+xLWdNsR0V6Tl7DbI9BBnrYS+xYjAUj0hpl2Q==\r\n" +
+			" b=iGJ9AyJ/6I//UZukKjrlfGEmAOoj4VbqslJrrd6gtzDYu7znUECo0AF9lRAuwC4JcUwS3hzi\r\n" +
+			" 2WdFFCZ3bvc/yVqZg79vwJ7QYTnYjekQhJpGYEWvMvCSWa8s//PwuL9nX7rHuQ5pb4fHjVttvaq\r\n" +
+			" 9HfgeaHqM+nmSmOFBz5BgsTBEaeNvgPhdG5eeJ9qACs8vUBemfrOdU8tV5c9x+RiXpcizs/pv+E\r\n" +
+			" j5c3/mRu17lkgyTruhhaFAGr5GS83artPVNjhNskaDVDjHvjznaz9Txk2erOf/xO8pM6SLSX7fl\r\n" +
+			" n6x7nu/bknIJmhiEo2szXL3AboF4LNELlHab/K6OhebLg==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -792,13 +792,13 @@ var vectors = []vector{
 		note: "no key for the selector",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=nosuchkey; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=nosuchkey; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=NIZWvMOVzRV4hya8PG8S6TPXTaxmdf15tnO3NOavp3kmhx+mpzHqkEv3Ky9Snnk0ZfAVSYTx\r\n" +
-			" nm+hJK+kvj4iCOaNgmL3Oqg8ZZR9CkGu/3W+JQ7YpVGQLnygSq1qZFKAW0dMXapJWfQ9620ZNVQ\r\n" +
-			" BSAe8/ROcI2AgIQPxi/+WuJbDCa/1tXe4to7gfxanKtgtgqGTjAFP9yr+V4CObLqAeSbQPY0a2I\r\n" +
-			" wqeTvWtnTgNKYcX3hnsuY1S+Au/KX30Vh/S1gXHqVZBcrXjocUvAUdA/3eNh9xiFAh7u/lcKnRm\r\n" +
-			" 5lr4RoBK+xLWdNsR0V6Tl7DbI9BBnrYS+xYjAUj0hpl2Q==\r\n" +
+			" b=iGJ9AyJ/6I//UZukKjrlfGEmAOoj4VbqslJrrd6gtzDYu7znUECo0AF9lRAuwC4JcUwS3hzi\r\n" +
+			" 2WdFFCZ3bvc/yVqZg79vwJ7QYTnYjekQhJpGYEWvMvCSWa8s//PwuL9nX7rHuQ5pb4fHjVttvaq\r\n" +
+			" 9HfgeaHqM+nmSmOFBz5BgsTBEaeNvgPhdG5eeJ9qACs8vUBemfrOdU8tV5c9x+RiXpcizs/pv+E\r\n" +
+			" j5c3/mRu17lkgyTruhhaFAGr5GS83artPVNjhNskaDVDjHvjznaz9Txk2erOf/xO8pM6SLSX7fl\r\n" +
+			" n6x7nu/bknIJmhiEo2szXL3AboF4LNELlHab/K6OhebLg==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -818,13 +818,13 @@ var vectors = []vector{
 		note: "key record belongs to a different key",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048b; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048b; t=1796727484;\r\n" +
 			" v=1;\r\n" +
-			" b=NIZWvMOVzRV4hya8PG8S6TPXTaxmdf15tnO3NOavp3kmhx+mpzHqkEv3Ky9Snnk0ZfAVSYTx\r\n" +
-			" nm+hJK+kvj4iCOaNgmL3Oqg8ZZR9CkGu/3W+JQ7YpVGQLnygSq1qZFKAW0dMXapJWfQ9620ZNVQ\r\n" +
-			" BSAe8/ROcI2AgIQPxi/+WuJbDCa/1tXe4to7gfxanKtgtgqGTjAFP9yr+V4CObLqAeSbQPY0a2I\r\n" +
-			" wqeTvWtnTgNKYcX3hnsuY1S+Au/KX30Vh/S1gXHqVZBcrXjocUvAUdA/3eNh9xiFAh7u/lcKnRm\r\n" +
-			" 5lr4RoBK+xLWdNsR0V6Tl7DbI9BBnrYS+xYjAUj0hpl2Q==\r\n" +
+			" b=iGJ9AyJ/6I//UZukKjrlfGEmAOoj4VbqslJrrd6gtzDYu7znUECo0AF9lRAuwC4JcUwS3hzi\r\n" +
+			" 2WdFFCZ3bvc/yVqZg79vwJ7QYTnYjekQhJpGYEWvMvCSWa8s//PwuL9nX7rHuQ5pb4fHjVttvaq\r\n" +
+			" 9HfgeaHqM+nmSmOFBz5BgsTBEaeNvgPhdG5eeJ9qACs8vUBemfrOdU8tV5c9x+RiXpcizs/pv+E\r\n" +
+			" j5c3/mRu17lkgyTruhhaFAGr5GS83artPVNjhNskaDVDjHvjznaz9Txk2erOf/xO8pM6SLSX7fl\r\n" +
+			" n6x7nu/bknIJmhiEo2szXL3AboF4LNELlHab/K6OhebLg==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -844,9 +844,9 @@ var vectors = []vector{
 		note: "Ed25519 signature over a changed Subject",
 		headers: "DKIM-Signature: a=ed25519-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=ed; t=1796726508; v=1;\r\n" +
-			" b=GcbhAvuDoCIhnbkeDsNuATXGam/87GiTVNsGwT5rwzKBQ29d7DnMfJkhnsFRGjt3evaM1tAs\r\n" +
-			" BGI+hXRYyGvRDw==\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=ed; t=1796727484; v=1;\r\n" +
+			" b=4g0Ldp7DtmMM9tbIVz6j6G1yeRMQubMs4K4daNZJ0w1WUfWDpGqqBTAgr8fFhbtuDw9zGH7R\r\n" +
+			" qnwfqG8y6ZfXBQ==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -866,13 +866,13 @@ var vectors = []vector{
 		note: "x= is earlier than t=",
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796726508;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796727484;\r\n" +
 			" v=1; x=1000000000;\r\n" +
-			" b=FpfJe/wcPMLyjUMehHam3s7Y/NbTdJi63KztQrE4di9yj1XAmJqWM0K2fDrBcV0YEEGggG4U\r\n" +
-			" E+4IUr38oS9QsvpUykqDC9IdLujQ/rzhEReQ78+37a4GGnvCXU0FBDWtEkdgDgz7aSXBvAaEbyC\r\n" +
-			" FeO5mn0QWAh2tZ+FW+WeL6ZX7PcV1ni6gV8K/9eiVlyytFB7aHtrNNApOjew8p0j/NTEzc4fLm8\r\n" +
-			" KUGP4Ej3ky9ZM2hzGspOJbPXc1aHDlzwOEo5qs+8UIXBv+mVBRA2RGfEG+g3eEsNr0rRV2l42mX\r\n" +
-			" nvmhrd7KRq7NVMy3FtDVl96PdXg/lj6zS3xpoJZrDFeZg==\r\n" +
+			" b=sFGDd0h2m3YtxfcrKWvrkEoI+OHA33117AyqCZj8762qoFISmt+za5O/to3roYUjvh2XvIa0\r\n" +
+			" +bofoqPuj9JuIqWwIaUm6MqC4GyZFZkRqrFEdbsNKNtsBlWPB2qBpkSCOKh9NrF7H5Njjne6+x/\r\n" +
+			" +75ufG0VSx2HgXQZbN32eFT4jI6/UhnzcHMFX/jV08cMPsAsONPezFb7ykl5cgpdw3MD6zkHe33\r\n" +
+			" fjQjLx7NDWW2UHojYLHgZ45Yd8dnnzGmJsLx+GkA/R/VyQ5SJ5cGXglBCLm2U303LxsrmA/4FQS\r\n" +
+			" eQbE+UREsyrAI5NDaGjvFbnXO0W6xWlPA5eoxHQmdR96Q==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
@@ -893,12 +893,12 @@ var vectors = []vector{
 		headers: "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
 			" h=From:To:Subject:Date:Message-ID:MIME-Version; i=alice@evil.test;\r\n" +
-			" s=rsa2048; t=1796726508; v=1;\r\n" +
-			" b=u5eg8Hkx95PkhuTE1r48EDynegUlii6BxK0HH01owxCxIbkZvovpDyH7ymY8PoifuJsmG/Ul\r\n" +
-			" IkmutpceDGgy4ak1XXSRNTQcpRorg6+nfR0a7QwwqgJkk8/8z0//7B4gSyJn+dqVHXhDzZyDToZ\r\n" +
-			" fbINZAeDozGR8b2ov3nFTr0YMjdRAzK2F3iLn65Wuhc+7N6DfAld4AzqMEQ+OjLdnYgHViqfbTu\r\n" +
-			" mAXthZd71o+DM8dUOo+8xeXm26pSCaOlOkgMOeofZ8RHI/JF7Lt0c6ee60vboNs85jNMQHERp8N\r\n" +
-			" DgVIuoqrIbW+QOZ2pwjPYWMR1lMpbWlhhpo5i/v7cGbCw==\r\n" +
+			" s=rsa2048; t=1796727484; v=1;\r\n" +
+			" b=fizO1vNQjd2L+aagmB6b3w2qDeaAJaq+++BjvRt7GS7WbtU0y9qZpK3Mm/dwTarB1uBn1A4u\r\n" +
+			" s2koRfp8uOPzoh3EmuaFwAILi3shu2M1GB5qFqxOK3mbalOTYuIPODul3pB/uO0NnyNVskPemXb\r\n" +
+			" tWU9gVYyYpmlm3pmrEzDm0/nGjs7y3ssOxWABKgF/mkz9ofdKUxDde6fSlQYNXVNf3J6Gq1KxHf\r\n" +
+			" iOV2umAg2b7xH6ZbBRvHJnvyRBGFtb3uut4vRP6C06CYqTf/0i7WhcngdqafMvoHUBGYXQzxHLL\r\n" +
+			" OPNe6FT/iHNcscnUKJRFJNIA+chEjwn/Bs9cp2H1Bwzmg==\r\n" +
 			"Received: from mx.example.com by mx.example.net; Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
