@@ -6,6 +6,7 @@ package edufaucet
 import (
 	"chain"
 	"chain/banker"
+	"chain/runtime/unsafe"
 	"strconv"
 	"strings"
 	"time"
@@ -26,6 +27,7 @@ var (
 	lastClaim avl.Tree // address -> int64 (unix seconds)
 	claims    int
 	paid      int64
+	donated   int64
 )
 
 // Eligible reports whether addr holds a Cachet badge at a university domain.
@@ -62,11 +64,21 @@ func Claim(cur realm) {
 	chain.Emit("FaucetClaim", "addr", caller.String(), "domain", cachet.DomainOf(caller))
 }
 
-// Donate refills the faucet with the ugnot sent along.
+// Donate refills the faucet with the ugnot sent along. The VM rejects a call
+// whose coins are never read, so the send is read (and checked) here.
 func Donate(cur realm) {
 	if !cur.IsCurrent() {
 		panic("spoofed realm")
 	}
+	if !cur.Previous().IsUserCall() {
+		panic("must be called directly by a user (maketx call)")
+	}
+	amt := unsafe.OriginSend().AmountOf("ugnot")
+	if amt <= 0 {
+		panic("send some ugnot to donate")
+	}
+	donated += amt
+	chain.Emit("FaucetDonation", "amount", strconv.FormatInt(amt, 10))
 }
 
 func Render(_ string) string {
@@ -75,7 +87,7 @@ func Render(_ string) string {
 		"1 GNOT a week for anyone with a verified university email (" + strings.Join(Suffixes, ", ") + "), " +
 		"proven by DKIM through [Cachet](/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/cachet).\n\n" +
 		"```go\nif !cachet.HasDomainSuffix(caller, \".edu\") { panic(\"students only\") }\n```\n\n" +
-		"| Balance | Claims | Paid |\n|---|---|---|\n" +
-		"| " + strconv.FormatInt(bal/1_000_000, 10) + " GNOT | " + strconv.Itoa(claims) + " | " + strconv.FormatInt(paid/1_000_000, 10) + " GNOT |\n\n" +
+		"| Balance | Claims | Paid | Donated |\n|---|---|---|---|\n" +
+		"| " + strconv.FormatInt(bal/1_000_000, 10) + " GNOT | " + strconv.Itoa(claims) + " | " + strconv.FormatInt(paid/1_000_000, 10) + " GNOT | " + strconv.FormatInt(donated/1_000_000, 10) + " GNOT |\n\n" +
 		"[Claim]($help&func=Claim) · [Donate]($help&func=Donate&.send=1000000ugnot) · [Get a badge](/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/cachet)\n"
 }

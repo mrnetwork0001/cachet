@@ -37,3 +37,13 @@ func TestFaucet(cur realm, t *testing.T) {
 	uassert.AbortsContains(t, cur, "already claimed", func() { Claim(cross(cur)) })
 	uassert.Equal(t, 1, claims)
 }
+
+func TestDonate(cur realm, t *testing.T) {
+	testing.SetRealm(testing.NewUserRealm(vecCarol))
+	testing.SetOriginSend(chain.Coins{{"ugnot", 2_000_000}})
+	Donate(cross(cur))
+	uassert.Equal(t, int64(2_000_000), donated)
+
+	testing.SetOriginSend(nil)
+	uassert.AbortsContains(t, cur, "send some ugnot", func() { Donate(cross(cur)) })
+}
