@@ -1,0 +1,17 @@
+# secrets: never commit
+.cachet/
+*.password
+*.backup.txt
+.env
+.env.*
+
+# real emails: commit only stripped headers
+tools/vectors/real/*.eml
+
+# node / next
+node_modules/
+web/.next/
+web/out/
+.vercel/
+
+.DS_Store
