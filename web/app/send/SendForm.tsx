@@ -13,8 +13,10 @@ import { useNow } from "@/lib/hooks";
 
 const MIN_GNOT = 0.01;
 
+const DEPOSIT = 400_000; // ugnot: measured storage deposit (~0.35) plus gas
+
 export function SendForm() {
-  const { address, connect, refresh } = useWallet();
+  const { address, balance, connect, refresh } = useWallet();
   const [email, setEmail] = useState("");
   const [amount, setAmount] = useState("1");
   const [days, setDays] = useState("30");
@@ -76,6 +78,14 @@ export function SendForm() {
         <Button onClick={submit} disabled={!valid || busy}>
           {busy ? <Spinner /> : null} {address ? `Seal ${ugnot > 0 ? formatGnot(ugnot) : ""}` : "Connect & seal"}
         </Button>
+        {address && balance !== null && ugnot > 0 && balance < ugnot + DEPOSIT && (
+          <Notice kind="warn">
+            You have {(balance / 1e6).toFixed(2)} GNOT. Sealing {formatGnot(ugnot)} also takes about 0.4 GNOT of storage deposit and gas.
+          </Notice>
+        )}
+        <p className="text-xs text-ink-soft">
+          Gno charges a storage deposit (about 0.35 GNOT per drop) on top of the amount and a small gas fee.
+        </p>
         {error && <Notice kind="error">{error}</Notice>}
       </Card>
       <div className="space-y-4 text-sm text-ink-soft">

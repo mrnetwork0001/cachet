@@ -29,7 +29,7 @@ export function ProofFlow({
   submit: (p: Proof) => Promise<void>;
   done?: React.ReactNode;
 }) {
-  const { address, connect, connecting, installed, error: walletError } = useWallet();
+  const { address, balance, connect, connecting, installed, error: walletError } = useWallet();
   const [registry, setRegistry] = useState<Registry | null>(null);
   const [regError, setRegError] = useState<string | null>(null);
   const [raw, setRaw] = useState<{ text: string; name: string } | null>(null);
@@ -150,6 +150,12 @@ export function ProofFlow({
 
       <Step n={4} title="Review what goes on chain" active={!!proof} done={finished}>
         {proof && <ProofPreview proof={proof} />}
+        {proof && balance !== null && balance < LOW_BALANCE && (
+          <Notice kind="warn">
+            Your wallet has {(balance / 1e6).toFixed(2)} GNOT. This transaction needs about 0.1 GNOT of gas plus a storage deposit of up
+            to 0.7 GNOT. Get free test GNOT from the <a className="underline" href={config.faucet}>faucet</a> first.
+          </Notice>
+        )}
         {proof && (
           <div className="flex flex-wrap items-center gap-3">
             <Button onClick={go} disabled={sending}>
@@ -163,6 +169,8 @@ export function ProofFlow({
     </div>
   );
 }
+
+const LOW_BALANCE = 1_000_000; // ugnot: gas (~0.05) + storage deposit (~0.65) with margin
 
 export function ProofPreview({ proof }: { proof: Proof }) {
   const { stripped, result } = proof;

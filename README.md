@@ -1,0 +1,220 @@
+# Cachet
+
+**Send GNOT to any email address. Gate any realm by email domain.**
+DKIM signatures, verified inside GnoVM: no oracle, no bot, no backend.
+
+| | |
+| --- | --- |
+| Web app | https://cachet.vercel.app |
+| Realm (gnoweb) | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/cachet |
+| DKIM library | https://onyx.testnets.gno.land/p/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/dkim |
+| Demo consumer | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/edufaucet |
+| Chain | Gno.land Onyx testnet (`onyx-1`) |
+
+## Why
+
+Your email is already a cryptographic identity. Gmail, Outlook, Proton, GitHub and
+every university mail server sign each message they send (DKIM, RFC 6376), and
+they publish the public key in DNS. Cachet checks that signature on chain. That
+means:
+
+- **An inbox becomes a wallet you can pay.** Send 5 GNOT to `friend@uni.edu`.
+  They don't need a wallet yet. They claim it by emailing themselves once.
+- **A domain becomes a credential any realm can check.** Prove you control an
+  `@mit.edu` mailbox once; afterwards any realm can call
+  `cachet.HasDomainSuffix(addr, ".edu")`.
+
+## Try it in 60 seconds
+
+1. Install [Adena](https://adena.app), switch to Onyx and get test GNOT from the
+   [faucet](https://faucet.gno.land).
+2. Open [/verify](https://cachet.vercel.app/verify) and drop in any `.eml` you
+   have (Gmail: ⋮ → *Download message*). The signature is checked twice: in
+   your browser, and on chain via a free query. Press **Flip one byte** and both
+   checks fail.
+3. Open [/badge](https://cachet.vercel.app/badge). Email yourself with the
+   subject it shows (`cachet:<your address>`), download that email, and drop it
+   in. You get a domain badge with an SVG seal on gnoweb.
+4. Open [/send](https://cachet.vercel.app/send) and send 1 GNOT to a friend's
+   email. Share the link and watch them claim it.
+
+## How it works
+
+```mermaid
+sequenceDiagram
+    participant S as Sender
+    participant R as r/cachet
+    participant C as Recipient
+    participant M as Mail provider
+    S->>R: CreateDrop(sha256("cachet-drop:v1:" + email + ":" + salt)) + GNOT
+    S-->>C: link /claim/<id>#<salt> (the salt never touches a server)
+    C->>M: email to self, Subject "cachet:<wallet address>"
+    M-->>C: message signed with DKIM
+    Note over C: browser strips the body and unsigned headers,<br/>checks the signature locally, shows what will be sent
+    C->>R: ClaimDrop(id, salt, signed headers)
+    R->>R: p/dkim verifies RSA/Ed25519 signature against registry key
+    R->>R: Subject names the caller, From hashes to the commitment
+    R-->>C: GNOT
+```
+
+**Email drops.** The sender locks GNOT behind a salted hash of the recipient's
+address. Only that hash goes on chain. The salt rides in the link fragment
+(after `#`), which browsers never send to a server. To claim, the recipient
+submits DKIM-signed headers whose From address hashes to the commitment. If
+nobody claims before the expiry, the sender takes the GNOT back.
+
+**Domain badges.** The same kind of proof, minus the drop, records
+`address → domain` (one badge per mailbox, re-claimable with a fresh email
+within 30 days). The realm stores the domain only, never the full address.
+
+**Key registry.** DKIM keys live in DNS, which a chain cannot read, so keys are
+registered on chain with a visible trust tier:
+
+| Tier | How the key got there | Who can add it |
+| --- | --- | --- |
+| `seeded` | Copied from public DNS by the admin; anyone can re-check it with one `dig` | admin |
+| `witnessed` | Proposed with a 1 GNOT bond, active after a 24 h dispute window | anyone |
+| `dnssec` | Proven from the DNSSEC chain of trust (roadmap) | anyone |
+
+Every badge records which key and tier it used, so a consumer can require, for
+example, `BadgeTier(addr) != "witnessed"`.
+
+**The edu faucet** (`r/edufaucet`) is a working consumer: 1 GNOT a week to any
+address with a `.edu`, `.ac.uk`, `.edu.au` or `.ac.jp` badge.
+
+## Integrate in two lines
+
+```go
+import "gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/cachet"
+
+func Join(cur realm) {
+    if !cachet.HasDomainSuffix(cur.Previous().Address(), ".edu") {
+        panic("students only")
+    }
+    // ...
+}
+```
+
+Also available: `HasDomain(addr, "mit.edu")`, `DomainOf(addr)`,
+`BadgeTier(addr)`, `BadgeSince(addr)`, `DomainCount(domain)`, and
+`VerifyHeaders(headers)` for a free read-only check. Use `p/dkim` directly to
+verify anything else that is DKIM-signed.
+
+## Technical deep dive
+
+`p/dkim` is a from-scratch DKIM verifier in Gno (≈1,250 lines):
+
+- **Canonicalization:** RFC 6376 *simple* and *relaxed* for headers. Signed
+  header instances are picked bottom-up from `h=`. The verified signature is
+  excluded, and its own `b=` value is blanked for the signing input.
+- **RSA-SHA256:** PKCS#1 v1.5 using GnoVM's native `crypto/modexp`. The whole
+  encoded block (`00 01 FF… 00 DigestInfo hash`) is compared, not just the hash.
+  Keys of 1024 to 4096 bits are accepted. `rsa-sha1` is rejected.
+- **Ed25519-SHA256** (RFC 8463): `crypto/ed25519` over the SHA-256 of the
+  signing input.
+- **DER:** a small parser for SubjectPublicKeyInfo and bare PKCS#1 RSA keys.
+- **Policy checks:** `from` must be signed, and there must be exactly one From
+  header. The From domain must equal `d=` or sit under it. `i=` must sit within
+  `d=` (exactly `d=` when the key has `t=s`). Expired signatures (`x=`) are
+  rejected, as are revoked keys (`p=`).
+- **Body hash is deliberately not checked.** The body never leaves the user's
+  browser. Everything Cachet relies on (From, Subject, Date) is in the signed
+  headers, and `l=` body-length tricks have nothing to attack.
+
+The same algorithm is ported to TypeScript with WebCrypto (`web/lib/dkim.ts`).
+The app therefore shows exactly what the realm will decide before anyone signs
+a transaction.
+
+### Gas
+
+Verification gas is from the `p/dkim` benchmarks. The rest was measured on a
+local gno 1.8.1 node, whose stdlibs are byte-identical to Onyx's.
+
+| Operation | Gas | Storage deposit |
+| --- | --- | --- |
+| Verify RSA-2048 (stripped headers) | ≈ 9.4 M | — |
+| Verify Ed25519 | ≈ 6.3 M | — |
+| `ClaimBadge` | ≈ 26 M | ≈ 0.64 GNOT |
+| `ClaimDrop` | ≈ 27 M | ≈ 0.02 GNOT |
+| `CreateDrop` | ≈ 13 M | ≈ 0.35 GNOT |
+| `ProposeKey` | ≈ 17 M | ≈ 0.46 GNOT |
+| Deploy `p/dkim` / `r/cachet` | 50 M / 107 M | 7.4 / 11.3 GNOT |
+
+Getting verification from ~52 M down to ~9 M meant working around the
+interpreter's costs. Bytes are sliced, not appended one at a time. Base64 is
+decoded in a single pass with a lookup table. Headers are parsed in one scan.
+Registry keys are stored pre-parsed, so a claim never re-parses DER.
+
+## Threat model
+
+| Threat | Defense |
+| --- | --- |
+| A copied email or transaction is replayed by another address | The signed Subject must contain `cachet:<caller address>` |
+| Front-running a claim from the mempool | Same: the proof only works for the address it names |
+| Header injection (an extra From above the signed one) | Bottom-up instance selection; exactly one From header allowed |
+| Altering an unsigned header | Only signed header values are ever read |
+| `l=` body-length tricks | The body is never used |
+| A fake key in the registry | Tiers (seeded / witnessed with bond and dispute / dnssec), shown on every badge |
+| Weak crypto | No `rsa-sha1`, no keys under 1024 bits, exact PKCS#1 v1.5 padding |
+| Guessing who a drop is for | Only `sha256(prefix + email + 128-bit salt)` is stored |
+| Key rotation | Keys are indexed by (domain, selector); badges remember which key they used |
+
+**Honest limitations**
+
+- **Claiming reveals your address.** The From header is part of the
+  transaction data. The app says this before you sign. A zk-email mode is on
+  the roadmap.
+- **Gmail, GitHub and Outlook keys can't be proven trustlessly yet.** `.com` is
+  signed with ECDSA P-256, which GnoVM lacks natively, and `gmail.com` has no DS
+  record at all. Those keys are therefore `seeded` (checkable with `dig`, but
+  admin-added) or `witnessed`.
+- **Compromised email accounts** are out of scope, just as with Web2 email
+  recovery.
+- **DKIM keys rotate.** An email signed with a retired selector fails until the
+  new key is registered (anyone can propose it).
+
+## Tests
+
+```sh
+cd gno && gno test ./p/dkim ./r/cachet ./r/edufaucet   # 38 tests, incl. 36 DKIM vectors
+cd web && npm test                                      # browser port vs the same vectors
+cd tools/vectorgen && go run .                          # regenerate vectors
+```
+
+- **Vectors are generated, not hand-written.** `tools/vectorgen` signs messages
+  with fixed test keys and checks each expected result with
+  [go-msgauth](https://github.com/emersion/go-msgauth), a widely used Go DKIM
+  library. The suite covers relaxed and simple canonicalization, Ed25519,
+  multiple signatures, folded headers, tampered headers and signatures,
+  expiry, wrong `i=`, unsigned From, and header injection. In three cases
+  Cachet is deliberately stricter than go-msgauth (prepended From, misaligned
+  From, look-alike domain); each is documented.
+- **The browser port must match.** The TypeScript port is tested against the
+  same vectors. Its header stripping is checked byte-for-byte against the Go
+  implementation.
+- **End to end.** `web/e2e/flow.mjs` drives the real UI in headless Chrome
+  against a local `gnodev` chain. It covers send, claim, refused double claim,
+  wrong recipient, verify and tamper, and badge.
+
+## Repository
+
+```
+gno/p/dkim         DKIM verifier library
+gno/r/cachet       drops, badges, key registry, gnoweb pages and SVG seals
+gno/r/edufaucet    demo consumer
+web/               Next.js app (no backend; Adena + JSON-RPC)
+tools/vectorgen    test-vector generator (Go, go-msgauth)
+scripts/deploy.sh  idempotent deploy to onyx-1
+```
+
+## Roadmap
+
+1. **DNSSEC tier.** `proton.me` is RSA (algorithm 8) from the root down, so it
+   can be proven today with `crypto/modexp`.
+2. **P-256 in pure Gno.** This would make `.com` DNSSEC chains trustless.
+3. **zk-email privacy mode.** Claim without revealing the address.
+4. **Email recovery for multisigs**, and a mainnet release.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Not affiliated with Gno.land or NewTendermint.
