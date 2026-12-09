@@ -14,12 +14,12 @@ var vecMail = map[string][2]string{
 	"merged": {"DKIM-Signature: a=rsa-sha256; bh=ddvBMR8UCilw+TqARia7kyqIcRPC00oqATa4c1kWGB4=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
 			" h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type; s=rsa2048;\r\n" +
-			" t=1796836442; v=1;\r\n" +
-			" b=chRsh40BPP8qrd+5fKIqVjE89rDLpFwNLlyMYAGt9NbdM/j8gBtfog8wyN78lDo3QK8iV/4t\r\n" +
-			" 5OqY28XMQGulfhKcZ9bJifyBRgejFqh2G52ja48jrFJSUjKy5r3cbDWGxvIGShwEZbP7mXpiqIL\r\n" +
-			" b6bfbk5x9+cZ8txNYcaijKNoowH5IfGGeivIClKUaj0/XysELTv9vfRHwsBZqmRx8tF//MRBV/d\r\n" +
-			" Dju/sdjefkFk9DUhxmNWAg6b203Ffy/BEJg8T9gD5mUjV0uqSwE+0UKGSj2/g3jefUTcXpgC/9Q\r\n" +
-			" ++pVJmubmxwK7O604PY/N7KCcmni2sXqaTCTC6fgdAyTg==\r\n" +
+			" t=1796837027; v=1;\r\n" +
+			" b=U0CrzNZ2ZkY4ApqoW1qvHi7xUh3X6ujTZqBQpLB8o/wqgf4+VL9PNlx8B++jaETVHpp9f+/Y\r\n" +
+			" /4BNh7rVBZbwH+0p04BQQkX81bmbr4VLtkxUT3+/fd2E/eN5dif47qb9t3sBN7qfGXRo92bDPHh\r\n" +
+			" r78Sf7vOrWV0VKhX3Tr+Pfrg0D5DnsILfx+Q/dTOBu6FidLR9pi+ANtBW7/n2P6DcrGJGJGrP4H\r\n" +
+			" mzeYhau9Ig8C9xMRuyzeVBb/rkNBCRLgRx+rCZg5H81+VWuH9rq/JaGRRE7j+P4snmRJvHvNyRY\r\n" +
+			" /p5Q1sGlovsow+Jb6BHBeRAFxjlEjh296crJWA6oQt1Mw==\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"Message-ID: <acme/widgets/pull/7/issue_event/123456@example.com>\r\n" +
@@ -35,12 +35,12 @@ var vecMail = map[string][2]string{
 	"merged_simple": {"DKIM-Signature: a=rsa-sha256; bh=ddvBMR8UCilw+TqARia7kyqIcRPC00oqATa4c1kWGB4=;\r\n" +
 			" c=simple/simple; d=example.com;\r\n" +
 			" h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type; s=rsa2048;\r\n" +
-			" t=1796836442; v=1;\r\n" +
-			" b=skcuESw0RQrWmDghpMXouKr5UlpP4yRm9TjT/qdArbZ6b/KLVHAvrgwC8bN1yCi8EtWzGk+P\r\n" +
-			" NlzOaFZmXkkSImanVAxEMaVSOz78ZbJqfRLLh1mcuqCk2bZ5AcPn0v70SIMsn76uJkcKvsN0b/R\r\n" +
-			" fOcntMdG7tcWVhqAtcqkhmmz5+kPoUgl7MoTX6heZc+gzUYV2XW23nWZiI1mACYzmmbbex/6G8o\r\n" +
-			" SKB7AeTo/ocjrFbTPgNKcoQxgKW3bVO/0HaVr68Yxbj5pEbGMzFTy5ProsDkXg37cbKFYx2MdCd\r\n" +
-			" eds56RyyL+HaTOpm6Iuz29Fj8G6IcCZ8sQpN1VgdPIUTA==\r\n" +
+			" t=1796837027; v=1;\r\n" +
+			" b=r5ve1l4IoQqRUbu+XXrzd8BPzSc49pjTtir532a6VupC1lPmD7KoHCWdBn8Lxt/gw1HwJ1A5\r\n" +
+			" VnttQCKF9a6b0xEb/CPdwXkL3SJPg1pXxHQ/HjKFbKbeI1SHMJIy4RxjcqMamB2RWlaLloHLEOm\r\n" +
+			" NVm2Y1cSjoqIZW3S3Jo3pSrTQ939wUz/VvsOqb3XfuSmkGuv3+1wmEooMECa9QZj2Vt9Rt1dwGH\r\n" +
+			" q9SsHVaDA7bAiiLKyhQMjKv+euYUAe41/1PUz5LU5DFxVS9jbveyxSvtErEx39GDqkA3rii2EkD\r\n" +
+			" Vey4fQl/uEX3Z//uvGvnIv+nGUeuKhSgx2tociNCJUFQA==\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"Message-ID: <acme/widgets/pull/7/issue_event/123456@example.com>\r\n" +
@@ -58,12 +58,12 @@ var vecMail = map[string][2]string{
 	"merged_qp": {"DKIM-Signature: a=rsa-sha256; bh=W0/pKXPVMWnAhkr9bMUPLAQo54BxlxkEhIfbUJdrki8=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
 			" h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type; s=rsa2048;\r\n" +
-			" t=1796836442; v=1;\r\n" +
-			" b=i5LkgNoh+qUmgkM69j3UGCdfjmIOgMb6QDQfmNOKcGHNpg5htjrBf2qvmvmkNbIv/IRmR9Sq\r\n" +
-			" 6vlqWGwGU5kTe65O6ZaQccFR+ajSW4/7+EHUHpgYlmUVuWVui28m/k94Nix+wbcNtDwSDtuNyT6\r\n" +
-			" viNQEy7JYUbes69m9l7A8gSCAX79m8Jc5veLfyMximfQkXy60SmBDjVXnrtJVKdFG+zd9L2xbWZ\r\n" +
-			" t177RVI68vTtU1CZmI/LqAiyPJP1B1s3V4KIzOVSjl5PlTiHy7MchTwZFtrjYLiXgr8RVsqC60Z\r\n" +
-			" vA54U1anCX51Wv0dEtfXlRsfqePyn7XNrP34Vjb++boPQ==\r\n" +
+			" t=1796837027; v=1;\r\n" +
+			" b=vlE10SWCv8NgD7dKjYvTrPd+6OIZH/vJ7UScf+y3+1dZJ0RW/Qnw4I0EFSn1ITYrAZIMOCc5\r\n" +
+			" BtaiGUX0bMN/l6M+aIXDqGFrCKhaGNyi/pjjt8u5yHTEbdqZBX9EMfGuMjKBuJor9gSzrVDQuTw\r\n" +
+			" zUWytJgCoYLNwgWa8G5aIfE/qS+VYwS6EY5zMpI0j5JiIhUbbzvvpiaba/jR/7CcbG8HyVR2yx5\r\n" +
+			" w7YSKD27jLKjMuCfUsCrzM+XY2Fp9qyna8esgGNZvOlKnqZATgeNFgXY0VXCgOruRqdu/ehL3q2\r\n" +
+			" feQ7U9Ua+/KCD6E31Vy/ztBEgeC6Pl1woqTbeTWwyweHA==\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"Message-ID: <acme/widgets/pull/7/issue_event/123456@example.com>\r\n" +
@@ -80,12 +80,12 @@ var vecMail = map[string][2]string{
 	"merged_spaces": {"DKIM-Signature: a=rsa-sha256; bh=ddvBMR8UCilw+TqARia7kyqIcRPC00oqATa4c1kWGB4=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
 			" h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type; s=rsa2048;\r\n" +
-			" t=1796836442; v=1;\r\n" +
-			" b=chRsh40BPP8qrd+5fKIqVjE89rDLpFwNLlyMYAGt9NbdM/j8gBtfog8wyN78lDo3QK8iV/4t\r\n" +
-			" 5OqY28XMQGulfhKcZ9bJifyBRgejFqh2G52ja48jrFJSUjKy5r3cbDWGxvIGShwEZbP7mXpiqIL\r\n" +
-			" b6bfbk5x9+cZ8txNYcaijKNoowH5IfGGeivIClKUaj0/XysELTv9vfRHwsBZqmRx8tF//MRBV/d\r\n" +
-			" Dju/sdjefkFk9DUhxmNWAg6b203Ffy/BEJg8T9gD5mUjV0uqSwE+0UKGSj2/g3jefUTcXpgC/9Q\r\n" +
-			" ++pVJmubmxwK7O604PY/N7KCcmni2sXqaTCTC6fgdAyTg==\r\n" +
+			" t=1796837027; v=1;\r\n" +
+			" b=U0CrzNZ2ZkY4ApqoW1qvHi7xUh3X6ujTZqBQpLB8o/wqgf4+VL9PNlx8B++jaETVHpp9f+/Y\r\n" +
+			" /4BNh7rVBZbwH+0p04BQQkX81bmbr4VLtkxUT3+/fd2E/eN5dif47qb9t3sBN7qfGXRo92bDPHh\r\n" +
+			" r78Sf7vOrWV0VKhX3Tr+Pfrg0D5DnsILfx+Q/dTOBu6FidLR9pi+ANtBW7/n2P6DcrGJGJGrP4H\r\n" +
+			" mzeYhau9Ig8C9xMRuyzeVBb/rkNBCRLgRx+rCZg5H81+VWuH9rq/JaGRRE7j+P4snmRJvHvNyRY\r\n" +
+			" /p5Q1sGlovsow+Jb6BHBeRAFxjlEjh296crJWA6oQt1Mw==\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"Message-ID: <acme/widgets/pull/7/issue_event/123456@example.com>\r\n" +
@@ -101,12 +101,12 @@ var vecMail = map[string][2]string{
 	"comment": {"DKIM-Signature: a=rsa-sha256; bh=ddvBMR8UCilw+TqARia7kyqIcRPC00oqATa4c1kWGB4=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
 			" h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type; s=rsa2048;\r\n" +
-			" t=1796836442; v=1;\r\n" +
-			" b=1qROhsXWHv0JB/pfS3Syw/Rx1HBou1Y8Vc1sufRmx0anLKy+MGvyftc6VKOx7NwjsgGdlv6I\r\n" +
-			" kwVDQogB9yo+eQnw67V1Wyo6u/j/lyLtMPd+/WbWBbFA41nvH0LWLZ8zXNj8JCj1xnyFSYUNcQh\r\n" +
-			" G/aZEYD3tyo1Fl9YTUsK3e+prx4bfHpoZPVooLjsNjWZOPPgNgEBZt8hDcDuwIX4uBC6XlYSmbA\r\n" +
-			" iQDf6YCu6LvJt8Nhjom8sIjTOTF3fcCC2qb2rci7OsN0d8OESAwNQ00R41P2p4I5gvFsQ+vL+7H\r\n" +
-			" w5y2T2xKXqaw4a7gcj/fHCmqJ1gxavCn0mOiiKdKfkOVg==\r\n" +
+			" t=1796837027; v=1;\r\n" +
+			" b=xUoZ0Z88fknPlglBCzkroAW3XMCAYEC9oYPgvbsFWnzXt5WxfKk5WN999ycUIM0X7CSVyyLk\r\n" +
+			" lRmUOxmaok2vYcJY5rF63mLBjrY+7Q7gRshoL9UbKdbFbeEBA48WSWgSUosG1V0+q9i/8X6DKiB\r\n" +
+			" BiRvQ70AcGQjJ2wpqZnSZsiGGVkJGRClzFeSS009Y7G3yBtefNlL2WHMqd/ZwWpZ3yAPKYHcTPE\r\n" +
+			" dIfmPYFg13QOlRQijB1HopnkAH5yTDlQcSTr7Gp5688wGmdCWZiOn6FyT6uVl9OCkL3zL9z+3Mv\r\n" +
+			" 5css5W3rQ4/pYK2jtUA4op82yw1z+Pr5WsLFcDvk+8CeQ==\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"Message-ID: <acme/widgets/pull/7/c789@example.com>\r\n" +
@@ -122,12 +122,12 @@ var vecMail = map[string][2]string{
 	"closed": {"DKIM-Signature: a=rsa-sha256; bh=xktuaNDxVUJJWUn9e31Jal4fXKLnclJDathcUqSTv+g=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
 			" h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type; s=rsa2048;\r\n" +
-			" t=1796836442; v=1;\r\n" +
-			" b=i6FoCMkSHDLMFMJcDl7ge2V0X67gRUmJF5GbZZ2CmqwCZ94bkXzVflohvLKqfAlmLmmwtyPR\r\n" +
-			" 0o9HS96WUL+KHDNhSwuEcEjdZGByuxXSopw8YcuF7q89Nhi9U/hKmLCNYxfvtyqb2dBSMMAsUF0\r\n" +
-			" OjxMO/LAJ8qOCDlI3g+zEMxyor5LbrWhZRhO4NhsuHw8E+sCBQjvhdat+1UfDlZkRJ7y+ybCAjo\r\n" +
-			" Et/wNZsmLY3d0JuhBijk25XFRO+0zTzqgquVuRYlDGsPLf7NQQVUN8y19SmNNiTzJrwZO0WdTVp\r\n" +
-			" V/eUHcWYSPpA2/PzjyEVZYzL7Xs8FKiao7KrOoIaDqx4A==\r\n" +
+			" t=1796837027; v=1;\r\n" +
+			" b=FWNL7RjxVdixaBhlGDsWQ7Tapk8GQbP/+wiE7F6LZR4Pqt021i/yvQgVooZYO2D6a9ovQHMT\r\n" +
+			" TOautaOm9W2ZdejYMrRzVitbEKUiHNnRufOYDzNHp3+ngNfo3jUiH9WAnoMnzIBqUOjTyU8TLtf\r\n" +
+			" n+OxRPXBkACs8qhhmXXUt8g2SI11wZu3oCbgODMhvMud0yDPiZzsnMWoCX7+KIYPFHaB8243WAz\r\n" +
+			" Q/1oRFfblq34JmO2MvUeCOuo3SYQQCqLtM7xD4j4Jmtq1FlljhspAakaDihLX8FcYxg6TYvk848\r\n" +
+			" vgmAgRA4F6SSMaZU4FgjWJORd96qP0TlnWO6P0Mqh0/GA==\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"Message-ID: <acme/widgets/pull/7/issue_event/123456@example.com>\r\n" +
@@ -143,12 +143,12 @@ var vecMail = map[string][2]string{
 	"other_pr": {"DKIM-Signature: a=rsa-sha256; bh=4wpy3xKO0ytURjFfaRGAu/jsf34tKNX3sk4QGjOkklI=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
 			" h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type; s=rsa2048;\r\n" +
-			" t=1796836442; v=1;\r\n" +
-			" b=AP+MeKwMVIyZRFVS4KD+/yYWgAFDlaMzNpNntvDkh6/wJ1TnRHKpUO5rqzejrNokAf3D2l0J\r\n" +
-			" 689FetFQq7H9fDhGx0csvA7MLlj4h164i4cmuzgjWfe+Pi1OC3EfoIB7RtViQB/WXEAiyawInW3\r\n" +
-			" SwfJCBC58acNwigaSlzfudKYEeR88SDnrc6TA9hYSexGWenz1TaRq9tmxmYkVHlKkpMynKD5kCu\r\n" +
-			" NkzNr44g2TbjvzzI9jah5mG9KSFEOEamm3okvvddaK0u0xLj/ifYP2EuTKnrWd3JjJp+lJVYNkC\r\n" +
-			" Fo5WVs8Byw7pgrBjqK6tU+DgzjcKsc9dg8cwDjlexOrIA==\r\n" +
+			" t=1796837027; v=1;\r\n" +
+			" b=AaVun24Moy/PxEKEgnci6JDlSdP4zwfynqITdOgiEN/8Dv/P68igFQ1e7KA3CuIb07vI05aL\r\n" +
+			" L1DE9NToxt7xoD1VPG27K6uPJA0KUlr2dmrc3VYPZEql/ZDjVz8QYPFOEd0Vv5mpJtmVcLTpKEG\r\n" +
+			" tmbwgWTrkFSeHz0h0aBkknEm4Fntm7qda37+CZ8BTi35olU+VFY33zmZRkdzwZLB51rSaoNAlLU\r\n" +
+			" qDzQb/ljRBTwh4jbcZqco8cxB/u4Ml+DVFzzWdpxxgoAGmJFRxy1fb9BZ5tqoyKF6bHGASIsG8L\r\n" +
+			" R2pi5mH/0TjdTQQ81kiVCj1ocH8nsIDfno8/TCRYAjqhg==\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"Message-ID: <acme/widgets/pull/8/issue_event/9@example.com>\r\n" +
@@ -164,12 +164,12 @@ var vecMail = map[string][2]string{
 	"tampered_body": {"DKIM-Signature: a=rsa-sha256; bh=ddvBMR8UCilw+TqARia7kyqIcRPC00oqATa4c1kWGB4=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
 			" h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type; s=rsa2048;\r\n" +
-			" t=1796836442; v=1;\r\n" +
-			" b=chRsh40BPP8qrd+5fKIqVjE89rDLpFwNLlyMYAGt9NbdM/j8gBtfog8wyN78lDo3QK8iV/4t\r\n" +
-			" 5OqY28XMQGulfhKcZ9bJifyBRgejFqh2G52ja48jrFJSUjKy5r3cbDWGxvIGShwEZbP7mXpiqIL\r\n" +
-			" b6bfbk5x9+cZ8txNYcaijKNoowH5IfGGeivIClKUaj0/XysELTv9vfRHwsBZqmRx8tF//MRBV/d\r\n" +
-			" Dju/sdjefkFk9DUhxmNWAg6b203Ffy/BEJg8T9gD5mUjV0uqSwE+0UKGSj2/g3jefUTcXpgC/9Q\r\n" +
-			" ++pVJmubmxwK7O604PY/N7KCcmni2sXqaTCTC6fgdAyTg==\r\n" +
+			" t=1796837027; v=1;\r\n" +
+			" b=U0CrzNZ2ZkY4ApqoW1qvHi7xUh3X6ujTZqBQpLB8o/wqgf4+VL9PNlx8B++jaETVHpp9f+/Y\r\n" +
+			" /4BNh7rVBZbwH+0p04BQQkX81bmbr4VLtkxUT3+/fd2E/eN5dif47qb9t3sBN7qfGXRo92bDPHh\r\n" +
+			" r78Sf7vOrWV0VKhX3Tr+Pfrg0D5DnsILfx+Q/dTOBu6FidLR9pi+ANtBW7/n2P6DcrGJGJGrP4H\r\n" +
+			" mzeYhau9Ig8C9xMRuyzeVBb/rkNBCRLgRx+rCZg5H81+VWuH9rq/JaGRRE7j+P4snmRJvHvNyRY\r\n" +
+			" /p5Q1sGlovsow+Jb6BHBeRAFxjlEjh296crJWA6oQt1Mw==\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"Message-ID: <acme/widgets/pull/7/issue_event/123456@example.com>\r\n" +
@@ -184,12 +184,12 @@ var vecMail = map[string][2]string{
 			"You are receiving this because you Authored the thread.\r\n"},
 	"msgid_unsigned": {"DKIM-Signature: a=rsa-sha256; bh=ddvBMR8UCilw+TqARia7kyqIcRPC00oqATa4c1kWGB4=;\r\n" +
 			" c=relaxed/relaxed; d=example.com; h=From:To:Subject:Date; s=rsa2048;\r\n" +
-			" t=1796836442; v=1;\r\n" +
-			" b=RfZ0t4ZQfzqpLRRS53L/nT+X/HPYW7AC3RlPZ/idKAGA6tMH6QRqyCxedwlflTIEaeOuflrB\r\n" +
-			" SGH8AuVztQMJzssQ8af0qJ7mhX/TMs0kiUAiri0zjQct8nfbr590rJHOH9FOf/wH6X9zudXHt9C\r\n" +
-			" XVCwk3nX5tPpJ3K2YmEyXo7Y7fbUQFXjEbCGxzOa8fZjhLeeizN9dwCn6vSrCPDrhorVBt+TpEm\r\n" +
-			" egPrXWRMFHj9Z19UTLWCXPOmwDMWOj/bgdqF25HnbRAiZVbR8gyXLKgbgFKgVVRfj7lYeHowTPC\r\n" +
-			" NhCbPVLUXgEbmRWByQWryxvawYLN3lEos2ywitoF+xYhA==\r\n" +
+			" t=1796837027; v=1;\r\n" +
+			" b=EMWEVF8QjpeIjYULFlHQDjhTAUwfpDSYKBoRju7Kp46nWvWDzh76zeNvRtkkY48Ryr+Dg0Rj\r\n" +
+			" 7JXSUf6VMLK0IZ2I96mcuFJdusq1RCqsu+Hi1p5ft+Dn85hZKihXfKDcT1POlBAGQMkFqfmfrml\r\n" +
+			" 66/jtmHeaCl9etw5nl4y6V6040dC/Hrrb3hEwlhtpUtTdizzE0pov8dqagOouaGgueMLS1616Tq\r\n" +
+			" YEhq3xNPhsT6Bk3rgYk6/PLGzjvrRBnO6e/OSutTkyhMl9+g9ZT5NPIUIoaHh97Q4nZgPVk6ctn\r\n" +
+			" FyD9hxRSqUsxy81vCvOEEQQA+Cuk2sE+HlsI7W50ll90w==\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"Subject: Re: [acme/widgets] Add widgets (PR #7)\r\n" +
 			"From: Acme Widgets <notifications@example.com>\r\n" +

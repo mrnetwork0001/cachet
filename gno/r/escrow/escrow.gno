@@ -12,6 +12,12 @@
 // phrase really is part of what the domain signed. If no matching email
 // arrives before the deadline, the funder takes the GNOT back.
 //
+// The body is submitted already canonicalized (RFC 6376 §3.4, the way the
+// signature's c= says), together with the offset of the phrase in it. The
+// realm then only hashes it (natively) and compares the phrase's bytes: if the
+// hash equals bh=, the bytes are exactly what the domain signed, so nothing is
+// lost, and a GitHub-sized body costs a few million gas instead of hundreds.
+//
 // The submitted email (headers and body) becomes public in the release
 // transaction. That suits notifications about public events.
 package escrow
@@ -54,7 +60,7 @@ type Condition struct {
 	From      string   // the signed From address, exactly; "" accepts any sender the domain signs for
 	Subject   []string // each must appear in the signed Subject
 	MessageID string   // must appear in the signed Message-ID
-	Body      string   // must appear in the signed body (whitespace runs and quoted-printable soft breaks ignored)
+	Body      string   // must appear verbatim in the canonicalized signed body
 }
 
 // Proof records the email that released an escrow.
@@ -146,8 +152,10 @@ func CreateEscrow(cur realm, payee address, title, domain, from, subject, messag
 }
 
 // Release pays escrow id to its payee. headers are the DKIM-signed headers
-// of the email and body its body, exactly as received. Anyone may call it.
-func Release(cur realm, id uint64, headers, body string) {
+// of the email; body is its body in the signature's canonical form, and at is
+// where the escrow's body phrase starts in it (ignored when there is none).
+// Anyone may call it.
+func Release(cur realm, id uint64, headers, body string, at int) {
 	if !cur.IsCurrent() {
 		panic("spoofed realm")
 	}
@@ -155,7 +163,7 @@ func Release(cur realm, id uint64, headers, body string) {
 	if e.Status != StatusOpen {
 		panic("this escrow is already " + e.Status)
 	}
-	p, err := match(e, headers, body)
+	p, err := match(e, headers, body, at)
 	if err != "" {
 		panic(err)
 	}
@@ -194,8 +202,9 @@ func Refund(cur realm, id uint64) {
 }
 
 // Check reports whether an email would release escrow id: "" if it would,
-// otherwise the reason it would not. Read-only, for previews.
-func Check(id uint64, headers, body string) string {
+// otherwise the reason it would not. Read-only, for previews. The arguments
+// are those of Release.
+func Check(id uint64, headers, body string, at int) string {
 	e := getEscrow(id)
 	if e == nil {
 		return "no such escrow"
@@ -203,12 +212,12 @@ func Check(id uint64, headers, body string) string {
 	if e.Status != StatusOpen {
 		return "this escrow is already " + e.Status
 	}
-	_, err := match(e, headers, body)
+	_, err := match(e, headers, body, at)
 	return err
 }
 
 // match verifies the email and checks it against the escrow's condition.
-func match(e *Escrow, headers, body string) (*Proof, string) {
+func match(e *Escrow, headers, body string, at int) (*Proof, string) {
 	from, keyID, errMsg := cachet.VerifyHeaders(headers)
 	if errMsg != "" {
 		return nil, "email rejected: " + errMsg
@@ -244,7 +253,7 @@ func match(e *Escrow, headers, body string) (*Proof, string) {
 		return nil, "signatures with l= are refused: they let text be appended to the signed body"
 	}
 	if !bodyHashMatches(body, sig) {
-		return nil, "the body does not match the signature's body hash (bh=)"
+		return nil, "the body does not match the signature's body hash (bh=); submit it canonicalized as c=" + sig.BodyCanon
 	}
 
 	c := e.Cond
@@ -274,8 +283,8 @@ func match(e *Escrow, headers, body string) (*Proof, string) {
 			return nil, "the Message-ID does not contain " + strconv.Quote(c.MessageID)
 		}
 	}
-	if c.Body != "" && !strings.Contains(bodyText(body), collapse(c.Body)) {
-		return nil, "the body does not contain " + strconv.Quote(c.Body)
+	if c.Body != "" && (at < 0 || at > len(body)-len(c.Body) || body[at:at+len(c.Body)] != c.Body) {
+		return nil, "the body does not contain " + strconv.Quote(c.Body) + " at the given offset"
 	}
 	if sig.Timestamp == 0 {
 		return nil, "the signature has no timestamp"
@@ -296,7 +305,7 @@ func bodyHashMatches(body string, sig *dkim.Signature) bool {
 	if sig.Algorithm != "rsa-sha256" && sig.Algorithm != "ed25519-sha256" {
 		return false
 	}
-	h := sha256.Sum256([]byte(canonBody(body, sig.BodyCanon)))
+	h := sha256.Sum256([]byte(body))
 	if len(sig.BodyHash) != len(h) {
 		return false
 	}

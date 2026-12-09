@@ -65,18 +65,24 @@ var (
 	outE   = flag.String("out-faucet", "../../gno/r/edufaucet/vectors_test.gno", "edufaucet test vectors")
 	outV   = flag.String("out-vault", "../../gno/r/vault/vectors_test.gno", "vault test vectors")
 	outX   = flag.String("out-escrow", "../../gno/r/escrow/vectors_test.gno", "escrow test vectors")
+	outXW  = flag.String("out-escrow-web", "../../web/lib/fixtures/escrow.json", "escrow web test fixtures")
 	keys   = map[string]*key{}
 	extra  = map[string]string{} // selectors with no signer (revoked etc.)
 )
 
 var (
 	signFor  = flag.String("sign-for", "", "print a signed, stripped header block whose Subject names this address, and exit")
+	notify   = flag.String("notification", "", "print a signed GitHub-shaped notification .eml (merged, merged-html, comment) for the e2e tests, and exit")
 	signFull = flag.Bool("full", false, "with -sign-for: print the whole signed message (an .eml) instead")
 )
 
 func main() {
 	flag.Parse()
 	loadKeys()
+	if *notify != "" {
+		fmt.Print(notificationEml(*notify))
+		return
+	}
 	if *signFor != "" {
 		msg := mail("Dev <dev@example.com>", "cachet:"+*signFor)
 		signed := sign(msg, opts("rsa2048", dkim.CanonicalizationRelaxed, []string{"From", "To", "Subject", "Date", "Message-ID", "MIME-Version"}))
@@ -826,4 +832,53 @@ func writeEscrowVectors() {
 		log.Fatal(err)
 	}
 	log.Printf("wrote %d escrow vectors to %s", len(vs), *outX)
+
+	// The browser canonicalizes bodies before Release; check it against the same mail.
+	type webEv struct {
+		Name    string `json:"name"`
+		Headers string `json:"headers"`
+		Body    string `json:"body"`
+	}
+	var web []webEv
+	for _, v := range vs {
+		web = append(web, webEv{v.name, v.headers, v.body})
+	}
+	j, err := json.MarshalIndent(web, "", "  ")
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := os.WriteFile(*outXW, append(j, '\n'), 0o644); err != nil {
+		log.Fatal(err)
+	}
+}
+
+// notificationEml is a full signed message for the escrow e2e test: PR #7 of
+// acme/widgets merged (optionally with a GitHub-sized HTML part), or a
+// comment imitating it.
+func notificationEml(kind string) string {
+	std := []string{"From", "To", "Subject", "Date", "Message-ID", "MIME-Version", "Content-Type"}
+	o := opts("rsa2048", dkim.CanonicalizationRelaxed, std)
+	const subj = "Re: [acme/widgets] Add widgets (PR #7)"
+	event := "<acme/widgets/pull/7/issue_event/123456@example.com>"
+	text := "Merged #7 into main.\r\n\r\n\u2014\r\nReply to this email directly, view it on GitHub:\r\n" +
+		"https://example.com/acme/widgets/pull/7#event-123456\r\nYou are receiving this because you authored the thread.\r\n"
+	switch kind {
+	case "merged":
+		return sign(notification(subj, event, text), o)
+	case "comment":
+		return sign(notification(subj, "<acme/widgets/pull/7/c789@example.com>", text), o)
+	case "merged-html":
+		var html strings.Builder
+		html.WriteString("<p></p>\r\n<p>Merged <a class=3D\"issue-link js-issue-link\" href=3D\"https://example.com/acme/widget=\r\ns/pull/7\">#7</a> into main.</p>\r\n")
+		for html.Len() < 9000 {
+			html.WriteString("<p style=3D\"font-size:small;-webkit-text-size-adjust:none;color:#666;\">&mda=\r\nsh;<br />Reply to this email directly, <a href=3D\"https://example.com/acme/=\r\nwidgets/pull/7#event-123456\">view it on GitHub</a>.</p>\r\n")
+		}
+		body := "--b1\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 7bit\r\n\r\n" + text +
+			"\r\n--b1\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\n" + html.String() +
+			"\r\n--b1--\r\n"
+		msg := strings.Replace(notification(subj, event, body), "Content-Type: text/plain; charset=UTF-8", "Content-Type: multipart/alternative; boundary=b1", 1)
+		return sign(msg, o)
+	}
+	log.Fatalf("unknown notification %q", kind)
+	return ""
 }

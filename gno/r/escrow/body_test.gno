@@ -2,6 +2,9 @@ package escrow
 
 import "strings"
 
+// Test helpers: the body canonicalization a submitter performs before calling
+// Release (web/lib/escrowBody.ts is the browser's copy).
+
 // canonBody is the body canonicalization of RFC 6376 §3.4.3 (simple) and
 // §3.4.4 (relaxed). Line endings are normalized to CRLF first, as a mail
 // client saving the message may have written bare LFs.
@@ -46,17 +49,4 @@ func collapseWSP(s string) string {
 		b.WriteByte(c)
 	}
 	return b.String()
-}
-
-// bodyText is the body as the Body condition sees it: quoted-printable soft
-// line breaks joined, and every run of whitespace (line breaks included) one space.
-func bodyText(body string) string {
-	body = strings.ReplaceAll(body, "=\r\n", "")
-	body = strings.ReplaceAll(body, "=\n", "")
-	return collapse(body)
-}
-
-// collapse turns every run of whitespace into one space.
-func collapse(s string) string {
-	return strings.Join(strings.Fields(s), " ")
 }

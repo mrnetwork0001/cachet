@@ -97,6 +97,11 @@ export const GAS = {
   CancelRecovery: 15_000_000,
   StartRecovery: 60_000_000,
   FinishRecovery: 15_000_000,
+  // r/escrow, measured by web/e2e/escrow.mjs: CreateEscrow ~9M; Release ~34M with a 10 KB
+  // GitHub-shaped body (the body is hashed natively, so size barely matters).
+  CreateEscrow: 20_000_000,
+  Release: 70_000_000,
+  Refund: 15_000_000,
 } as const;
 
 export type CallMsg = {

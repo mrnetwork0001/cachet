@@ -52,6 +52,29 @@ func setup(cur realm) {
 	setTime(mailTime("merged") - 3600)
 }
 
+const phrase = "Merged #7 into"
+
+// canon does what a submitter does before calling Release: canonicalize the
+// raw body as the signature's c= says, and find the phrase in it.
+func canon(headers, raw string) (string, int) {
+	c := "relaxed"
+	if strings.Contains(headers, "c=simple/simple") {
+		c = "simple"
+	}
+	b := canonBody(raw, c)
+	return b, strings.Index(b, phrase)
+}
+
+func check(id uint64, headers, raw string) string {
+	b, at := canon(headers, raw)
+	return Check(id, headers, b, at)
+}
+
+func release(cur realm, id uint64, headers, raw string) {
+	b, at := canon(headers, raw)
+	Release(cross(cur), id, headers, b, at)
+}
+
 // bounty: Alice pays Bob when PR #7 of acme/widgets is merged.
 func bounty(cur realm, days int) uint64 {
 	testing.SetRealm(testing.NewUserRealm(vecAlice))
@@ -70,12 +93,12 @@ func TestReleaseOnMerge(cur realm, t *testing.T) {
 
 	setTime(mailTime("merged") + 60)
 	m := vecMail["merged"]
-	uassert.Equal(t, "", Check(id, m[0], m[1]))
+	uassert.Equal(t, "", check(id, m[0], m[1]))
 
 	// Anyone can submit; the money goes to Bob.
 	testing.SetRealm(testing.NewUserRealm(vecCarol))
 	before := balance(vecBob)
-	Release(cross(cur), id, m[0], m[1])
+	release(cur, id, m[0], m[1])
 	uassert.Equal(t, before+5_000_000, balance(vecBob))
 	e := getEscrow(id)
 	uassert.Equal(t, StatusReleased, e.Status)
@@ -86,11 +109,11 @@ func TestReleaseOnMerge(cur realm, t *testing.T) {
 	uassert.Equal(t, int64(0), stats.Locked)
 	uassert.Equal(t, int64(5_000_000), stats.Paid)
 
-	uassert.AbortsContains(t, cur, "already released", func() { Release(cross(cur), id, m[0], m[1]) })
+	uassert.AbortsContains(t, cur, "already released", func() { release(cur, id, m[0], m[1]) })
 	testing.SetRealm(testing.NewUserRealm(vecAlice))
 	setTime(mailTime("merged") + 31*day)
 	uassert.AbortsContains(t, cur, "already released", func() { Refund(cross(cur), id) })
-	uassert.Equal(t, "this escrow is already released", Check(id, m[0], m[1]))
+	uassert.Equal(t, "this escrow is already released", check(id, m[0], m[1]))
 
 	uassert.True(t, strings.HasPrefix(EscrowJSON(id), `{"id":1,"funder":"`+vecAlice.String()))
 	uassert.True(t, strings.Contains(EscrowsJSON(vecBob), `"status":"released"`))
@@ -106,9 +129,9 @@ func TestCanonicalizationVariants(cur realm, t *testing.T) {
 	setTime(mailTime("merged") + 60)
 	for _, name := range []string{"merged", "merged_simple", "merged_qp", "merged_spaces"} {
 		m := vecMail[name]
-		uassert.Equal(t, "", Check(id, m[0], m[1]), name)
+		uassert.Equal(t, "", check(id, m[0], m[1]), name)
 		// A client that saved the message with bare LF line endings.
-		uassert.Equal(t, "", Check(id, m[0], strings.ReplaceAll(m[1], "\r\n", "\n")), name+" (LF)")
+		uassert.Equal(t, "", check(id, m[0], strings.ReplaceAll(m[1], "\r\n", "\n")), name+" (LF)")
 	}
 }
 
@@ -131,29 +154,37 @@ func TestImpostors(cur realm, t *testing.T) {
 		{"injected second Subject", "Subject: (PR #7) [acme/widgets]\r\n" + vecMail["other_pr"][0], vecMail["other_pr"][1], "exactly one Subject"},
 	}
 	for _, c := range cases {
-		got := Check(id, c.headers, c.body)
+		got := check(id, c.headers, c.body)
 		uassert.True(t, strings.Contains(got, c.want), c.name+": got "+got)
 	}
+	// The body must be submitted canonicalized, and the phrase found where claimed.
+	raw := vecMail["merged_spaces"]
+	uassert.True(t, strings.Contains(Check(id, raw[0], raw[1], 0), "body hash"), "raw body")
+	b, at := canon(m[0], m[1])
+	uassert.Equal(t, "", Check(id, m[0], b, at))
+	uassert.True(t, strings.Contains(Check(id, m[0], b, at+1), "at the given offset"), "wrong offset")
+	uassert.True(t, strings.Contains(Check(id, m[0], b, -1), "at the given offset"), "negative offset")
+	uassert.True(t, strings.Contains(Check(id, m[0], b, len(b)), "at the given offset"), "offset past the end")
 
 	// Emails signed before the escrow existed, or after its deadline, don't count.
 	setTime(mailTime("merged") + ClockSkew + 1)
 	early := bounty(cur, 30)
-	uassert.Equal(t, "this email was signed before the escrow was created", Check(early, m[0], m[1]))
+	uassert.Equal(t, "this email was signed before the escrow was created", check(early, m[0], m[1]))
 	setTime(mailTime("merged") - 2*day)
 	late := bounty(cur, 1)
 	setTime(mailTime("merged") + 60)
-	uassert.Equal(t, "this email was signed after the escrow's deadline", Check(late, m[0], m[1]))
+	uassert.Equal(t, "this email was signed after the escrow's deadline", check(late, m[0], m[1]))
 
 	// A different domain's condition is not met by example.com's signature.
 	testing.SetRealm(testing.NewUserRealm(vecAlice))
 	fund(1_000_000)
 	other := CreateEscrow(cross(cur), vecBob, "", "github.com", "", "(PR #7)", "", "", 30)
 	testing.SetOriginSend(nil)
-	uassert.Equal(t, "signed by example.com, not github.com", Check(other, m[0], m[1]))
+	uassert.Equal(t, "signed by example.com, not github.com", check(other, m[0], m[1]))
 
 	testing.SetRealm(testing.NewUserRealm(vecCarol))
 	uassert.AbortsContains(t, cur, "Message-ID does not contain", func() {
-		Release(cross(cur), id, vecMail["comment"][0], vecMail["comment"][1])
+		release(cur, id, vecMail["comment"][0], vecMail["comment"][1])
 	})
 	uassert.Equal(t, StatusOpen, getEscrow(id).Status)
 }
@@ -173,7 +204,7 @@ func TestRefundAfterDeadline(cur realm, t *testing.T) {
 	uassert.Equal(t, StatusRefunded, getEscrow(id).Status)
 	uassert.Equal(t, 1, stats.Refunded)
 	m := vecMail["merged"]
-	uassert.AbortsContains(t, cur, "already refunded", func() { Release(cross(cur), id, m[0], m[1]) })
+	uassert.AbortsContains(t, cur, "already refunded", func() { release(cur, id, m[0], m[1]) })
 }
 
 func TestCreateValidation(cur realm, t *testing.T) {
@@ -211,5 +242,4 @@ func TestCanonBody(t *testing.T) {
 	uassert.Equal(t, "a  b \r\n", canonBody("a  b \r\n\r\n", "simple"))
 	uassert.Equal(t, "a b\r\n", canonBody("a \t b \t\r\n \r\n", "relaxed"))
 	uassert.Equal(t, "a\r\n\r\nb\r\n", canonBody("a\n\nb", "relaxed"))
-	uassert.Equal(t, "Merged #7 into main.", bodyText("Merged =\r\n#7  into\r\n main."))
 }

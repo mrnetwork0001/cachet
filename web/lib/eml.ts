@@ -93,3 +93,9 @@ export function addressOf(from: string): string {
   const m = from.match(/<([^<>]+)>\s*$/);
   return (m ? m[1] : from).trim().toLowerCase();
 }
+
+/** The message body: everything after the first empty line, bytes as saved. */
+export function bodyOf(msg: string): string {
+  const m = /\r?\n\r?\n/.exec(msg);
+  return m ? msg.slice(m.index + m[0].length) : "";
+}

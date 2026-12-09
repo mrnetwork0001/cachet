@@ -19,6 +19,7 @@ const links = [
   { href: "/send", label: "Send" },
   { href: "/badge", label: "Badge" },
   { href: "/vault", label: "Vault" },
+  { href: "/escrow", label: "Escrow" },
   { href: "/id", label: "Profiles" },
   { href: "/verify", label: "Verify" },
   { href: "/keys", label: "Keys" },
