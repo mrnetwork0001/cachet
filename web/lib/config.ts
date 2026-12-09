@@ -12,6 +12,7 @@ export const config = {
   pkg: process.env.NEXT_PUBLIC_CACHET_PKG ?? `gno.land/r/${ADDR}/cachet`,
   dkimPkg: `gno.land/p/${ADDR}/dkim`,
   faucetPkg: process.env.NEXT_PUBLIC_FAUCET_PKG ?? `gno.land/r/${ADDR}/edufaucet`,
+  vaultPkg: process.env.NEXT_PUBLIC_VAULT_PKG ?? `gno.land/r/${ADDR}/vault`,
   github: "https://github.com/mrnetwork0001/cachet",
 };
 

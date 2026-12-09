@@ -17,6 +17,7 @@ export const metadata: Metadata = {
 const links = [
   { href: "/send", label: "Send" },
   { href: "/badge", label: "Badge" },
+  { href: "/vault", label: "Vault" },
   { href: "/verify", label: "Verify" },
   { href: "/keys", label: "Keys" },
   { href: "/integrate", label: "Integrate" },

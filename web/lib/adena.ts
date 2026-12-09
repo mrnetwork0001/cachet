@@ -88,6 +88,15 @@ export const GAS = {
   DisputeKey: 25_000_000,
   ActivateKey: 25_000_000,
   Claim: 25_000_000,
+  // r/vault, measured by web/e2e/vault.mjs on a local chain: CreateVault 7-10M (grows slowly with
+  // the tree), StartRecovery ~31M, the rest 5-6M. Kept at 2x or more until measured on Onyx.
+  CreateVault: 25_000_000,
+  Deposit: 15_000_000,
+  Withdraw: 15_000_000,
+  SetEmail: 15_000_000,
+  CancelRecovery: 15_000_000,
+  StartRecovery: 60_000_000,
+  FinishRecovery: 15_000_000,
 } as const;
 
 export async function call(opts: {
