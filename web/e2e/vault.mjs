@@ -9,136 +9,16 @@
 // Two browser pages, each with a stand-in window.adena that signs with its own
 // local gnokey key: the deployer key owns the vault, a throwaway key recovers it.
 
-import puppeteer from "puppeteer-core";
-import { execFile } from "node:child_process";
-import { readFileSync } from "node:fs";
-import { homedir } from "node:os";
+import { APP, OWNER, TESTER, launch, report, stepper, walletPage } from "./harness.mjs";
 
 const [emlPath, shots = "/tmp"] = process.argv.slice(2);
-const APP = process.env.APP ?? "http://127.0.0.1:3123";
-const RPC = "tcp://127.0.0.1:26677";
-const OWNER = {
-  addr: "g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m",
-  key: "cachet-deployer",
-  home: null,
-  password: readFileSync(`${homedir()}/.cachet/deployer.password`, "utf8"),
-};
-const TESTER = {
-  addr: "g1q3xv8kdjl47arry0tgn9uwyqksxuhvs70xc7lc",
-  key: "vault-tester",
-  home: process.env.TESTER_HOME,
-  password: process.env.TESTER_PASSWORD ?? "testpass",
-};
 if (!TESTER.home) throw new Error("set TESTER_HOME");
 
-const gas = {};
-function gnokeyCall(who, msg) {
-  const v = msg.value;
-  const args = ["maketx", "call", "-pkgpath", v.pkg_path, "-func", v.func];
-  for (const a of v.args) args.push("-args", a);
-  if (v.send) args.push("-send", v.send);
-  if (who.home) args.push("-home", who.home);
-  args.push("-gas-fee", "1000000ugnot", "-gas-wanted", "200000000", "-chainid", "dev", "-remote", RPC, "-broadcast", "-insecure-password-stdin", who.key);
-  return new Promise((resolve) => {
-    const p = execFile(`${homedir()}/go/bin/gnokey`, args, { maxBuffer: 1 << 22 }, (err, stdout, stderr) => {
-      const out = stdout + stderr;
-      const g = Number(out.match(/GAS USED:\s+(\d+)/)?.[1] ?? 0);
-      if (g) gas[v.func] = Math.max(gas[v.func] ?? 0, g);
-      console.log(`    tx ${v.func} by ${who.key}: ${err ? "FAILED" : "ok"}${g ? ` (${(g / 1e6).toFixed(1)}M gas)` : ""}`);
-      if (err) console.log("      " + (out.match(/Data: (.*)/)?.[1] ?? out.split("\n").slice(-6).join(" | ")).slice(0, 300));
-      resolve(err ? { status: "failure", type: "TRANSACTION_FAILED", code: 4001, message: "failed", data: { log: out } } : { status: "success", code: 0, data: { hash: "local", height: "1" } });
-    });
-    p.stdin.end(who.password.endsWith("\n") ? who.password : who.password + "\n");
-  });
-}
-
-const browser = await puppeteer.launch({
-  executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-  headless: true,
-  defaultViewport: { width: 1280, height: 900 },
-});
-
-async function walletPage(who) {
-  const ctx = await browser.createBrowserContext(); // separate localStorage per wallet
-  const page = await ctx.newPage();
-  page.on("pageerror", (e) => console.log(`  PAGE ERROR (${who.key}):`, e.message));
-  await page.exposeFunction("__gnokey", (json) => gnokeyCall(who, JSON.parse(json)));
-  await page.evaluateOnNewDocument((addr) => {
-    window.adena = {
-      AddEstablish: async () => ({ status: "success", type: "CONNECTION_SUCCESS" }),
-      GetAccount: async () => ({ status: "success", data: { address: addr, chainId: "dev", coins: "" } }),
-      SwitchNetwork: async () => ({ status: "success" }),
-      AddNetwork: async () => ({ status: "success" }),
-      On: () => {},
-      DoContract: async (req) => window.__gnokey(JSON.stringify(req.messages[0])),
-    };
-  }, who.addr);
-  const h = {
-    page,
-    text: () => page.evaluate(() => document.body.innerText),
-    waitText: (s, timeout = 60000) => page.waitForFunction((s) => document.body.innerText.includes(s), { timeout }, s),
-    waitGone: (s, timeout = 60000) => page.waitForFunction((s) => !document.body.innerText.includes(s), { timeout }, s),
-    async clickText(s, timeout = 10000) {
-      // Wait for an enabled match: buttons re-enable a render after the input that validates them.
-      const ok = await page
-        .waitForFunction(
-          (s) => {
-            const b = [...document.querySelectorAll("button,a")].find((e) => e.textContent.trim().includes(s) && !e.disabled);
-            if (b) b.click();
-            return !!b;
-          },
-          { timeout },
-          s,
-        )
-        .then(() => true, () => false);
-      if (!ok) throw new Error(`no clickable "${s}"`);
-    },
-    async clickIn(scope, s) {
-      const ok = await page
-        .waitForFunction(
-          (scope, s) => {
-            const b = [...document.querySelectorAll(`${scope} button`)].find((e) => e.textContent.trim() === s && !e.disabled);
-            if (b) b.click();
-            return !!b;
-          },
-          { timeout: 10000 },
-          scope,
-          s,
-        )
-        .then(() => true, () => false);
-      if (!ok) throw new Error(`no clickable "${s}" in ${scope}`);
-    },
-    async type(selector, value) {
-      const el = await page.waitForSelector(selector);
-      await el.focus();
-      const n = await el.evaluate((e) => e.value.length); // select-all doesn't work in number inputs
-      await page.keyboard.press("End");
-      for (let i = 0; i < n; i++) await page.keyboard.press("Backspace");
-      await el.type(value);
-    },
-    async open(url) {
-      await page.goto("about:blank");
-      await page.goto(url);
-    },
-    shot: (n) => new Promise((r) => setTimeout(r, 300)).then(() => page.screenshot({ path: `${shots}/${n}.png`, fullPage: true })),
-  };
-  return h;
-}
-
-const owner = await walletPage(OWNER);
-const tester = await walletPage(TESTER);
-
-let failed = 0;
-async function step(name, f, on = owner) {
-  try {
-    await f();
-    console.log(`✔ ${name}`);
-  } catch (e) {
-    failed++;
-    console.log(`✘ ${name}: ${e.message}`);
-    await on.shot(`fail-${name.replace(/\W+/g, "-")}`);
-  }
-}
+const browser = await launch();
+const owner = await walletPage(browser, OWNER, shots);
+const tester = await walletPage(browser, TESTER, shots);
+const run = stepper(owner);
+const step = run.step;
 
 const kitOf = (h) => h.page.evaluate(() => [...document.querySelectorAll("code")].map((c) => c.textContent).find((t) => t.startsWith("cachet-vault:")));
 const vaultId = (kit) => kit.split(":")[1];
@@ -287,6 +167,4 @@ await step("gnoweb renders the vault page", async () => {
 });
 
 await browser.close();
-console.log("max gas:", Object.fromEntries(Object.entries(gas).map(([k, v]) => [k, `${(v / 1e6).toFixed(2)}M`])));
-console.log(failed ? `${failed} step(s) failed` : "all steps passed");
-process.exit(failed ? 1 : 0);
+report(run);
