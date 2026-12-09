@@ -379,7 +379,7 @@ func Join(cur realm) {
         <SectionTitle kicker="FAQ" title="Questions people ask" />
         <div className="mt-6 divide-y divide-line rounded-2xl border border-line bg-white/60">
           {FAQ.map(([q, a]) => (
-            <details key={q} className="group px-6 py-4">
+            <details key={q} name="faq" className="group px-6 py-4">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">
                 {q}
                 <span className="text-wax transition group-open:rotate-45">+</span>
