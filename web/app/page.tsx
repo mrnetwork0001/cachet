@@ -116,8 +116,8 @@ const FAQ: [string, React.ReactNode][] = [
   [
     "Which email providers work?",
     <>
-      Keys for Gmail, Outlook.com and Proton Mail are registered. Any other domain, such as a university or a company, works once its key
-      is in the <Link className="underline" href="/keys">registry</Link>. Anyone can propose a key, and the app fills in the DNS lookup
+      Keys for Gmail, Outlook.com, Hotmail, Live, Yahoo, Proton Mail (including pm.me and protonmail.com) and GitHub are registered. Any
+      other domain, such as a university or a company, works once its key is in the <Link className="underline" href="/keys">registry</Link>. Anyone can propose a key, and the app fills in the DNS lookup
       for you.
     </>,
   ],

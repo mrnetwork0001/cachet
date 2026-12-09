@@ -9,6 +9,8 @@ DKIM signatures, verified inside GnoVM: no oracle, no bot, no backend.
 | Realm (gnoweb) | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/cachet |
 | DKIM library | https://onyx.testnets.gno.land/p/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/dkim |
 | Demo consumer | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/edufaucet |
+| Recovery vault | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/vault (deploy pending) |
+| Email-oracle escrow | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/escrow (deploy pending) |
 | Chain | Gno.land Onyx testnet (`onyx-1`) |
 
 ## Why
@@ -23,6 +25,17 @@ means:
 - **A domain becomes a credential any realm can check.** Prove you control an
   `@mit.edu` mailbox once; afterwards any realm can call
   `cachet.HasDomainSuffix(addr, ".edu")`.
+
+## What you can build on a signed email
+
+| Feature | Page | What it does |
+| --- | --- | --- |
+| **Email drops** | `/send` | Pay any inbox. The recipient claims by emailing themselves once. |
+| **Email airdrop** | `/send/airdrop` | Paste a list of emails and amounts; up to 20 drops per Adena approval, one claim link each. |
+| **Domain badges** | `/badge` | Prove `@company.com` once; any realm checks `cachet.HasDomain(addr, "company.com")`. |
+| **Verification pages** | `/id/<addr>` | A public page per address with a share image and an embeddable seal (`/id/<addr>/seal.svg`) drawn live from the chain. |
+| **Recovery vault** | `/vault` | GNOT you can recover with your inbox: from a new wallet, email yourself and the vault moves after a delay you chose, unless the old wallet cancels. |
+| **Email-oracle escrow** | `/escrow` | Lock a bounty that pays out when a DKIM-signed email proves the event, e.g. GitHub's "Merged #42 into main". The body hash is verified too. |
 
 ## Try it in 60 seconds
 
@@ -138,12 +151,19 @@ local gno 1.8.1 node, whose stdlibs are byte-identical to Onyx's.
 | `ClaimDrop` | ≈ 27 M | ≈ 0.02 GNOT |
 | `CreateDrop` | ≈ 13 M | ≈ 0.35 GNOT |
 | `ProposeKey` | ≈ 17 M | ≈ 0.46 GNOT |
+| Airdrop, 20 `CreateDrop` in one tx | ≈ 50–64 M | ≈ 0.35 GNOT each |
+| `CreateVault` / `StartRecovery` | ≈ 7–10 M / ≈ 31 M | — |
+| `CreateEscrow` / `Release` (10 KB body) | ≈ 9 M / ≈ 34 M | — |
 | Deploy `p/dkim` / `r/cachet` (Onyx) | 116 M / 90 M | 7.4 / 11.3 GNOT |
 
 Getting verification from ~52 M down to ~9 M meant working around the
 interpreter's costs. Bytes are sliced, not appended one at a time. Base64 is
 decoded in a single pass with a lookup table. Headers are parsed in one scan.
 Registry keys are stored pre-parsed, so a claim never re-parses DER.
+The escrow takes the body already canonicalized plus the byte offset of its
+phrase: the chain hashes it natively and compares a few bytes. If the hash
+equals `bh=`, the bytes are exactly what the domain signed, so nothing is lost,
+and a GitHub-sized body costs ≈ 34 M gas instead of 600 M+.
 
 ## Threat model
 
@@ -153,7 +173,9 @@ Registry keys are stored pre-parsed, so a claim never re-parses DER.
 | Front-running a claim from the mempool | Same: the proof only works for the address it names |
 | Header injection (an extra From above the signed one) | Bottom-up instance selection; exactly one From header allowed |
 | Altering an unsigned header | Only signed header values are ever read |
-| `l=` body-length tricks | The body is never used |
+| `l=` body-length tricks | Drops, badges and the vault never use the body; the escrow refuses `l=` signatures and checks `bh=` |
+| A comment imitating a GitHub merge notification | Escrow conditions can require the signed Message-ID (`/issue_event/`), which comments don't have |
+| A hacked inbox draining a vault | Recovery waits out a 1–30 day delay during which the owner can cancel |
 | A fake key in the registry | Tiers (seeded / witnessed with bond and dispute / dnssec), shown on every badge |
 | Weak crypto | No `rsa-sha1`, no keys under 1024 bits, exact PKCS#1 v1.5 padding |
 | Guessing who a drop is for | Only `sha256(prefix + email + 128-bit salt)` is stored |
@@ -176,7 +198,7 @@ Registry keys are stored pre-parsed, so a claim never re-parses DER.
 ## Tests
 
 ```sh
-cd gno && gno test ./p/dkim ./r/cachet ./r/edufaucet   # 38 tests, incl. 36 DKIM vectors
+cd gno && gno test ./p/dkim ./r/cachet ./r/edufaucet ./r/vault ./r/escrow
 cd web && npm test                                      # browser port vs the same vectors
 cd tools/vectorgen && go run .                          # regenerate vectors
 ```
@@ -192,9 +214,15 @@ cd tools/vectorgen && go run .                          # regenerate vectors
 - **The browser port must match.** The TypeScript port is tested against the
   same vectors. Its header stripping is checked byte-for-byte against the Go
   implementation.
-- **End to end.** `web/e2e/flow.mjs` drives the real UI in headless Chrome
-  against a local `gnodev` chain. It covers send, claim, refused double claim,
-  wrong recipient, verify and tamper, and badge.
+- **End to end.** The scripts in `web/e2e/` drive the real UI in headless
+  Chrome against a local `gnodev` chain, with two wallets signing through
+  local gnokey keys (`harness.mjs`). `flow.mjs` covers send, claim, refused
+  double claim, wrong recipient, verify and tamper, and badge. `vault.mjs`
+  covers a recovery started from a second wallet and cancelled by the owner.
+  `airdrop.mjs` sends 23 drops in two transactions and claims one.
+  `profile.mjs` covers verification pages and embeds. `escrow.mjs` checks that
+  a comment imitating a merge is refused and that the real notification pays
+  the bounty.
 
 ## Repository
 
@@ -202,6 +230,8 @@ cd tools/vectorgen && go run .                          # regenerate vectors
 gno/p/dkim         DKIM verifier library
 gno/r/cachet       drops, badges, key registry, gnoweb pages and SVG seals
 gno/r/edufaucet    demo consumer
+gno/r/vault        email recovery vault
+gno/r/escrow       email-oracle escrow (verifies the body hash)
 web/               Next.js app (no backend; Adena + JSON-RPC)
 tools/vectorgen    test-vector generator (Go, go-msgauth)
 scripts/deploy.sh  idempotent deploy to onyx-1
