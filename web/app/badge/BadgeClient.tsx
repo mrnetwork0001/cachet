@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { ProofFlow, type Proof } from "@/components/ProofFlow";
 import { Seal } from "@/components/Seal";
@@ -8,7 +9,7 @@ import { useWallet } from "@/components/wallet";
 import { call } from "@/lib/adena";
 import { getBadge, type Badge } from "@/lib/gno";
 import { loadRegistry } from "@/lib/registry";
-import { realmUrl } from "@/lib/config";
+import { config, realmUrl } from "@/lib/config";
 
 const MAX_AGE = 30 * 86400;
 
@@ -80,12 +81,15 @@ export function BadgeClient() {
             <div className="flex flex-wrap gap-3 pt-2">
               <a
                 className="rounded-xl bg-ink px-4 py-2 text-sm font-medium text-paper"
-                href={`https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(realmUrl(`badge/${badge.addr}`))}`}
+                href={`https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(`${config.site}/id/${badge.addr}`)}`}
                 target="_blank"
                 rel="noreferrer"
               >
                 Share on X
               </a>
+              <Link className="rounded-xl border border-line bg-white px-4 py-2 text-sm" href={`/id/${badge.addr}`}>
+                Public page and embed
+              </Link>
               <a className="rounded-xl border border-line bg-white px-4 py-2 text-sm" href={realmUrl(`badge/${badge.addr}`)}>
                 View on chain
               </a>

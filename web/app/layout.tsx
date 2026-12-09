@@ -9,6 +9,7 @@ const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], axe
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(config.site),
   title: "Cachet: send GNOT to any email, gate realms by domain",
   description:
     "Send GNOT to any email address and let any Gno realm gate access by a real internet domain, proven with DKIM signatures checked inside GnoVM.",
@@ -18,6 +19,7 @@ const links = [
   { href: "/send", label: "Send" },
   { href: "/badge", label: "Badge" },
   { href: "/vault", label: "Vault" },
+  { href: "/id", label: "Profiles" },
   { href: "/verify", label: "Verify" },
   { href: "/keys", label: "Keys" },
   { href: "/integrate", label: "Integrate" },

@@ -14,6 +14,12 @@ export const config = {
   faucetPkg: process.env.NEXT_PUBLIC_FAUCET_PKG ?? `gno.land/r/${ADDR}/edufaucet`,
   vaultPkg: process.env.NEXT_PUBLIC_VAULT_PKG ?? `gno.land/r/${ADDR}/vault`,
   github: "https://github.com/mrnetwork0001/cachet",
+  // Public origin, for share images and embed snippets rendered on the server.
+  site:
+    process.env.NEXT_PUBLIC_SITE ??
+    (process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://cachet-dkim.vercel.app"),
 };
 
 export const realmUrl = (sub = "") => `${config.gnoweb}/${config.pkg.replace(/^gno\.land\//, "")}${sub ? ":" + sub : ""}`;
