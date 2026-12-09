@@ -99,30 +99,35 @@ export const GAS = {
   FinishRecovery: 15_000_000,
 } as const;
 
-export async function call(opts: {
+export type CallMsg = {
   func: keyof typeof GAS | string;
   args: string[];
   send?: number; // ugnot
   pkg?: string;
   gasWanted?: number;
-}): Promise<{ hash: string; height?: string }> {
+};
+
+export function call(opts: CallMsg): Promise<{ hash: string; height?: string }> {
+  return callMany([opts]);
+}
+
+/** Sends several realm calls as one transaction: one approval in Adena, all or nothing on chain. */
+export async function callMany(msgs: CallMsg[]): Promise<{ hash: string; height?: string }> {
   const caller = await ensureNetwork();
-  const gasWanted = opts.gasWanted ?? GAS[opts.func as keyof typeof GAS] ?? 20_000_000;
+  const gasWanted = msgs.reduce((n, m) => n + (m.gasWanted ?? GAS[m.func as keyof typeof GAS] ?? 20_000_000), 0);
   const price = await gasPrice();
   const gasFee = Math.ceil(gasWanted * price * 1.5) + 1;
   const res = await adena().DoContract({
-    messages: [
-      {
-        type: "/vm.m_call",
-        value: {
-          caller,
-          send: opts.send ? `${opts.send}ugnot` : "",
-          pkg_path: opts.pkg ?? config.pkg,
-          func: opts.func,
-          args: opts.args,
-        },
+    messages: msgs.map((m) => ({
+      type: "/vm.m_call",
+      value: {
+        caller,
+        send: m.send ? `${m.send}ugnot` : "",
+        pkg_path: m.pkg ?? config.pkg,
+        func: m.func,
+        args: m.args,
       },
-    ],
+    })),
     // gasFee/gasWanted are not in Adena's current docs, which estimate gas;
     // older versions read them, so they are passed as a hint.
     gasFee,

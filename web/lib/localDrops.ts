@@ -17,7 +17,7 @@ export function loadLocalDrops(): LocalDrop[] {
 export function saveLocalDrop(d: LocalDrop) {
   const all = loadLocalDrops().filter((x) => x.id !== d.id);
   all.unshift(d);
-  localStorage.setItem(KEY, JSON.stringify(all.slice(0, 200)));
+  localStorage.setItem(KEY, JSON.stringify(all.slice(0, 500)));
 }
 
 export function claimLink(origin: string, id: number, salt: string) {
