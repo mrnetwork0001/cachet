@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getFeed, getStats, getDomains, formatGnot, type Activity, type Stats } from "@/lib/gno";
+import { BadgeIcon, DotIcon, EnvelopeIcon, EnvelopeOpenIcon, KeyIcon, RefundIcon } from "@/components/Icons";
 
 export function LiveStats() {
   const [s, setS] = useState<Stats | null>(null);
@@ -33,7 +34,13 @@ export function LiveStats() {
   );
 }
 
-const icon: Record<string, string> = { drop: "✉️", claim: "🔓", refund: "↩️", badge: "🔏", key: "🔑" };
+const icon: Record<string, React.ReactNode> = {
+  drop: <EnvelopeIcon size={18} />,
+  claim: <EnvelopeOpenIcon size={18} />,
+  refund: <RefundIcon size={18} />,
+  badge: <BadgeIcon size={18} />,
+  key: <KeyIcon size={18} />,
+};
 
 function ago(t: number) {
   const d = Date.now() / 1000 - t;
@@ -63,7 +70,7 @@ export function LiveFeed() {
           {feed?.length === 0 && <li className="text-ink-soft">Nothing yet. Be the first.</li>}
           {feed?.slice(0, 8).map((a, i) => (
             <li key={i} className="flex gap-2">
-              <span>{icon[a.kind] ?? "•"}</span>
+              <span className="flex w-5 justify-center text-ink">{icon[a.kind] ?? <DotIcon size={18} />}</span>
               <span className="flex-1">{a.text}</span>
               <span className="text-ink-soft">{ago(a.time)}</span>
             </li>

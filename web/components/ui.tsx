@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CheckIcon } from "@/components/Icons";
 
 export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <div className={`paper-card p-6 ${className}`}>{children}</div>;
@@ -50,7 +51,13 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
       }}
       className="rounded-lg border border-line bg-white px-3 py-1.5 text-sm hover:bg-paper-2"
     >
-      {done ? "Copied ✓" : label}
+      {done ? (
+        <span className="inline-flex items-center gap-1">
+          Copied <CheckIcon size={14} className="text-ok" />
+        </span>
+      ) : (
+        label
+      )}
     </button>
   );
 }
@@ -89,7 +96,7 @@ export function Step({
           done ? "bg-ok text-white" : active ? "bg-wax text-white" : "border border-line bg-white text-ink-soft"
         }`}
       >
-        {done ? "✓" : n}
+        {done ? <CheckIcon size={16} /> : n}
       </span>
       <h3 className="font-serif text-lg font-semibold leading-8">{title}</h3>
       {(active || done) && children && <div className="mt-2 space-y-3">{children}</div>}

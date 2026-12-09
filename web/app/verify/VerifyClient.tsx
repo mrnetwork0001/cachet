@@ -8,6 +8,7 @@ import { verify } from "@/lib/dkim";
 import { stripEml, type Stripped } from "@/lib/eml";
 import { verifyOnChain } from "@/lib/gno";
 import { loadRegistry, type Registry } from "@/lib/registry";
+import { SealCheckIcon, SealCrossIcon } from "@/components/Icons";
 
 type Outcome = { ok: boolean; detail: string } | null;
 
@@ -153,9 +154,13 @@ function ResultCard({ title, outcome, busy }: { title: string; outcome: Outcome;
             <Spinner /> checking…
           </span>
         ) : outcome.ok ? (
-          "✓ valid"
+          <span className="inline-flex items-center gap-2">
+            <SealCheckIcon size={26} /> valid
+          </span>
         ) : (
-          "✗ rejected"
+          <span className="inline-flex items-center gap-2">
+            <SealCrossIcon size={26} /> rejected
+          </span>
         )}
       </p>
       {outcome && !busy && <p className="mt-1 break-words text-sm">{outcome.detail}</p>}

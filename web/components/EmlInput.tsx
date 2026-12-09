@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { readEml } from "@/lib/eml";
+import { EnvelopeIcon } from "@/components/Icons";
 
 /** Accepts an .eml by drag-and-drop, file picker, or pasted raw source. */
 export function EmlInput({ onLoad }: { onLoad: (raw: string, name: string) => void }) {
@@ -33,7 +34,7 @@ export function EmlInput({ onLoad }: { onLoad: (raw: string, name: string) => vo
           over ? "border-wax bg-red-50/50" : "border-line bg-white/60 hover:bg-white"
         }`}
       >
-        <span className="text-3xl">✉️</span>
+        <EnvelopeIcon size={40} className="text-ink" />
         <span className="mt-2 font-medium">Drop your .eml here, or click to choose</span>
         <span className="mt-1 text-xs text-ink-soft">Read in your browser. Only signed headers are ever sent.</span>
         <input

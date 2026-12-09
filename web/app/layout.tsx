@@ -28,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <WalletProvider>
           <header className="sticky top-0 z-20 border-b border-line/70 bg-paper/85 backdrop-blur">
-            <nav className="mx-auto flex max-w-[calc(75%+16rem)] items-center gap-6 px-5 py-3">
+            <nav className="mx-auto flex max-w-[calc(87.5%+8rem)] items-center gap-6 px-5 py-3">
               <Link href="/" className="flex items-center gap-2 font-serif text-xl font-semibold tracking-tight">
                 <span className="inline-block h-6 w-6 rounded-full bg-wax shadow-[inset_0_-3px_0_#6f1111,0_1px_2px_rgba(0,0,0,.3)]" />
                 Cachet

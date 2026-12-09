@@ -8,6 +8,7 @@ import { stripEml, type Stripped } from "@/lib/eml";
 import { verify, type Result } from "@/lib/dkim";
 import { loadRegistry, type Registry } from "@/lib/registry";
 import { SUBJECT_PREFIX, config } from "@/lib/config";
+import { SealCheckIcon } from "@/components/Icons";
 
 export type Proof = { stripped: Stripped; result: Result; address: string };
 
@@ -176,15 +177,15 @@ export function ProofPreview({ proof }: { proof: Proof }) {
   const { stripped, result } = proof;
   return (
     <div className="space-y-3">
-      <ul className="space-y-1 text-sm">
-        <li>
-          ✅ DKIM signature valid: <b>{result.sig.algorithm}</b> by <code>{stripped.keyId}</code>
+      <ul className="space-y-1.5 text-sm">
+        <li className="flex items-center gap-2">
+          <SealCheckIcon size={18} /> <span>DKIM signature valid: <b>{result.sig.algorithm}</b> by <code>{stripped.keyId}</code></span>
         </li>
-        <li>
-          ✅ Signed From: <b>{result.from}</b>
+        <li className="flex items-center gap-2">
+          <SealCheckIcon size={18} /> <span>Signed From: <b>{result.from}</b></span>
         </li>
-        <li>
-          ✅ Signed Subject names your address
+        <li className="flex items-center gap-2">
+          <SealCheckIcon size={18} /> <span>Signed Subject names your address</span>
         </li>
       </ul>
       <Notice kind="warn">
