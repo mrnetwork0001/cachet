@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Deploy Cachet to a Gno.land chain (default: the Onyx testnet).
 #
-#   scripts/deploy.sh                 # p/dkim, r/cachet, r/edufaucet on onyx-1
+#   scripts/deploy.sh                 # p/dkim, r/cachet, r/edufaucet, r/vault on onyx-1
 #   FUND_FAUCET=5000000 scripts/deploy.sh   # also donate 5 GNOT to edufaucet
 #
 # Packages are immutable once added, so every step first checks whether the
@@ -11,6 +11,7 @@
 #   p/dkim       ~116M gas,  74 KB storage  ->  ~7.4 GNOT deposit
 #   r/cachet      ~90M gas, 112 KB storage  -> ~11.3 GNOT deposit
 #   r/edufaucet   ~10M gas,   8 KB storage  ->  ~0.8 GNOT deposit
+# and r/vault simulates at ~41M gas (deposit capped at 5 GNOT below).
 # so the deployer needs roughly 20 GNOT plus fees and any faucet donation.
 set -euo pipefail
 
@@ -27,6 +28,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DKIM="gno.land/p/$ADDR/dkim"
 CACHET="gno.land/r/$ADDR/cachet"
 FAUCET="gno.land/r/$ADDR/edufaucet"
+VAULT="gno.land/r/$ADDR/vault"
 
 query() { # path, data (raw) -> decoded response data or "ERR:<msg>"
   local data
@@ -84,11 +86,12 @@ if (( bal < 22000000 + FUND_FAUCET )); then
 fi
 
 echo "Running Gno tests…"
-(cd "$ROOT/gno" && "$GNO" test ./p/dkim ./r/cachet ./r/edufaucet)
+(cd "$ROOT/gno" && "$GNO" test ./p/dkim ./r/cachet ./r/edufaucet ./r/vault)
 
 addpkg "$ROOT/gno/p/dkim" "$DKIM" 9000000
 addpkg "$ROOT/gno/r/cachet" "$CACHET" 14000000
 addpkg "$ROOT/gno/r/edufaucet" "$FAUCET" 1500000
+addpkg "$ROOT/gno/r/vault" "$VAULT" 5000000
 
 if (( FUND_FAUCET > 0 )); then
   echo "• donating ${FUND_FAUCET}ugnot to edufaucet"
@@ -97,4 +100,5 @@ fi
 
 echo
 echo "Stats: $(query vm/qeval "$CACHET.StatsJSON()")"
+echo "Vault: $(query vm/qeval "$VAULT.StatsJSON()")"
 echo "Done. Realm: https://onyx.testnets.gno.land/r/$ADDR/cachet"
