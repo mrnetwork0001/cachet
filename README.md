@@ -1,18 +1,21 @@
 # Cachet
 
+[![Cachet: watch the demo](docs/images/banner.png)](https://www.youtube.com/watch?v=eWJ44zzz8Dg)
+
 **Send GNOT to any email address. Gate any realm by email domain.**
 DKIM signatures, verified inside GnoVM: no oracle, no bot, no backend.
 
 | | |
 | --- | --- |
 | Web app | https://cachet-dkim.vercel.app |
+| Demo video (2:51) | https://www.youtube.com/watch?v=eWJ44zzz8Dg |
 | Realm (gnoweb) | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/cachet |
 | DKIM library | https://onyx.testnets.gno.land/p/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/dkim |
 | Demo consumer | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/edufaucet |
 | Recovery vault | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/vault |
 | Email-oracle escrow | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/escrow |
 | Chain | Gno.land Onyx testnet (`onyx-1`) |
-| Mainnet (`gnoland-1`) | `gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/cachet`, deployed with the same key once mainnet GNOT arrives |
+| Mainnet (`gnoland-1`) | `gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/cachet`, deployed with the same key after the hackathon review, as soon as mainnet GNOT arrives |
 
 **Status.** Deployed code can't be changed, so the Onyx realms run the code from
 before the final audit. Mainnet is deployed from this repository's current code,
@@ -42,6 +45,17 @@ means:
 | **Verification pages** | `/id/<addr>` | A public page per address with a share image and an embeddable seal (`/id/<addr>/seal.svg`) drawn live from the chain. |
 | **Recovery vault** | `/vault` | GNOT you can recover with your inbox: from a new wallet, send one email from your recovery address and the vault moves after a delay you chose, unless the old wallet cancels. |
 | **Email-oracle escrow** | `/escrow` | Lock a bounty that pays out when a DKIM-signed email proves the event, e.g. GitHub's "Merged #42 into main". The body hash is verified too. |
+
+## Screenshots
+
+Recorded on the live app on Onyx, with a real Gmail proof. The sender's address is blurred.
+
+| | |
+| --- | --- |
+| ![Claiming a drop: the signed email is checked in the browser before the claim](docs/images/claim.jpg) | ![A domain badge, verified @gmail.com](docs/images/badge.jpg) |
+| **Claim with one email.** Drop in the `.eml`; the signature is checked in your browser, then by the realm. | **Domain badge.** Any realm can check it with `cachet.HasDomain` or `cachet.HasDomainSuffix`. |
+| ![Edit one byte of a signed email and it is rejected](docs/images/forge.jpg) | ![The public DKIM key registry](docs/images/keys.jpg) |
+| **Edit one byte, it's rejected.** The landing page's forge uses the same rules as the realm. | **Public key registry.** Every key can be checked against DNS with one `dig`. |
 
 ## Try it in 60 seconds
 
