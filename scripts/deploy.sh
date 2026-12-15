@@ -3,6 +3,7 @@
 #
 #   scripts/deploy.sh                 # p/dkim, r/cachet, r/edufaucet, r/vault, r/escrow on onyx-1
 #   FUND_FAUCET=5000000 scripts/deploy.sh   # also donate 5 GNOT to edufaucet
+#   NETWORK=mainnet scripts/deploy.sh # the same packages on gnoland-1, same key and paths
 #
 # Packages are immutable once added, so every step first checks whether the
 # path already exists and skips it. Run the Gno tests before anything is sent.
@@ -18,8 +19,14 @@
 # so the deployer needs roughly 30 GNOT plus fees and any faucet donation.
 set -euo pipefail
 
-CHAIN_ID="${CHAIN_ID:-onyx-1}"
-RPC="${RPC:-https://rpc.onyx.testnets.gno.land:443}"
+case "${NETWORK:-testnet}" in
+  testnet) DEF_CHAIN=onyx-1 DEF_RPC=https://rpc.onyx.testnets.gno.land:443 DEF_WEB=https://onyx.testnets.gno.land ;;
+  mainnet) DEF_CHAIN=gnoland-1 DEF_RPC=https://rpc.gno.land:443 DEF_WEB=https://gno.land ;;
+  *) echo "NETWORK must be testnet or mainnet" >&2; exit 2 ;;
+esac
+CHAIN_ID="${CHAIN_ID:-$DEF_CHAIN}"
+RPC="${RPC:-$DEF_RPC}"
+GNOWEB="${GNOWEB:-$DEF_WEB}"
 KEY="${KEY:-cachet-deployer}"
 ADDR="${ADDR:-g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m}"
 PASSWORD_FILE="${PASSWORD_FILE:-$HOME/.cachet/deployer.password}"
@@ -107,4 +114,4 @@ echo
 echo "Stats: $(query vm/qeval "$CACHET.StatsJSON()")"
 echo "Vault: $(query vm/qeval "$VAULT.StatsJSON()")"
 echo "Escrow: $(query vm/qeval "$ESCROW.StatsJSON()")"
-echo "Done. Realm: https://onyx.testnets.gno.land/r/$ADDR/cachet"
+echo "Done. Realm: $GNOWEB/r/$ADDR/cachet"
