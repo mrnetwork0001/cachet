@@ -13,7 +13,7 @@ import { SealCheckIcon } from "@/components/Icons";
 export type Proof = { stripped: Stripped; result: Result; address: string };
 
 /**
- * The shared "prove a mailbox" wizard: connect, email yourself, drop the .eml,
+ * The shared "prove a mailbox" wizard: connect, send the proof email, drop the .eml,
  * preview what goes on chain, submit. `check` adds flow-specific rules (drop
  * recipient, badge freshness); `submit` sends the transaction.
  */
@@ -67,8 +67,10 @@ export function ProofFlow({
         const result = await verify(stripped.headers, registry.lookup);
         const subj = result.signed.subject;
         if (subj === undefined) throw new Error("The DKIM signature does not cover the Subject, so it cannot bind the proof to you.");
-        if (!subj.includes(subject)) {
-          throw new Error(`The signed Subject is “${subj}”. It must contain ${subject} (your connected address).`);
+        // The realm requires exactly this Subject: a reply or auto-reply to someone else's message
+        // ("Re: cachet:g1…") is not a proof.
+        if (subj.trim().toLowerCase() !== subject) {
+          throw new Error(`The signed Subject is “${subj}”. It must be exactly ${subject} (your connected address), in a new email you write.`);
         }
         const p = { stripped, result, address };
         const extra = check ? await check(p) : null;
@@ -130,17 +132,19 @@ export function ProofFlow({
         {walletError && <Notice kind="error">{walletError}</Notice>}
       </Step>
 
-      <Step n={2} title="Email yourself the proof" active={!!address && !proof} done={!!proof}>
+      <Step n={2} title="Send the proof email" active={!!address && !proof} done={!!proof}>
         <p className="text-ink-soft">{emailHint}</p>
         <div className="flex flex-wrap items-center gap-2">
-          <code className="rounded-lg border border-line bg-white px-3 py-2 font-mono text-sm break-all">{subject}</code>
+          <code className="rounded-lg border border-line bg-paper-2 px-3 py-2 font-mono text-sm break-all">{subject}</code>
           <CopyButton text={subject} label="Copy subject" />
-          <a href={mailto} className="rounded-lg border border-line bg-white px-3 py-1.5 text-sm hover:bg-paper-2">
+          <a href={mailto} className="rounded-lg border border-line bg-paper-2 px-3 py-1.5 text-sm hover:bg-paper-2">
             Open in mail app
           </a>
         </div>
         <p className="text-sm text-ink-soft">
-          Send it to <b>yourself</b>, with that exact text in the Subject. Your provider signs it with DKIM. The body can say anything.
+          Use that exact Subject; the body can say anything. Send it to <b>another inbox you can open</b>, in <b>Bcc</b> so that inbox stays
+          off chain, and download it from there. Mail you send to your own address may never leave your provider, so it carries no
+          signature.
         </p>
       </Step>
 
@@ -210,11 +214,11 @@ export function ProofPreview({ proof }: { proof: Proof }) {
           Exactly what is sent ({stripped.headers.length.toLocaleString()} bytes). The body and {stripped.droppedCount} other headers (
           {(stripped.originalBytes - stripped.headers.length).toLocaleString()} bytes) never leave your browser.
         </p>
-        <pre className="mono-block max-h-72 overflow-auto rounded-xl border border-line bg-white p-3">
+        <pre className="mono-block max-h-72 overflow-auto rounded-xl border border-line bg-paper-2 p-3">
           {stripped.headers.split(/(\r\n)(?=[^ \t])/).filter((x) => x !== "\r\n").map((line, i) => {
             const isFrom = /^from:/i.test(line);
             return (
-              <span key={i} className={isFrom ? "bg-amber-100" : /^dkim-signature:/i.test(line) ? "text-ink-soft" : ""}>
+              <span key={i} className={isFrom ? "bg-amber-400/20" : /^dkim-signature:/i.test(line) ? "text-ink-soft" : ""}>
                 {line.replace(/\r\n/g, "\n")}
                 {"\n"}
               </span>

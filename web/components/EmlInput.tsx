@@ -37,7 +37,7 @@ export function EmlInput({
         }}
         onClick={() => input.current?.click()}
         className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 text-center transition ${
-          over ? "border-wax bg-red-50/50" : "border-line bg-white/60 hover:bg-white"
+          over ? "border-wax bg-wax/5" : "border-line bg-paper-2/60 hover:bg-line/60"
         }`}
       >
         <EnvelopeIcon size={40} className="text-ink" />
@@ -48,7 +48,10 @@ export function EmlInput({
           type="file"
           accept=".eml,message/rfc822,text/plain"
           className="hidden"
-          onChange={(e) => take(e.target.files?.[0])}
+          onChange={(e) => {
+            take(e.target.files?.[0]);
+            e.target.value = ""; // so choosing the same file again (after a fix elsewhere) reloads it
+          }}
         />
       </div>
       <button type="button" className="text-sm text-ink-soft underline" onClick={() => setPaste(!paste)}>
@@ -61,7 +64,7 @@ export function EmlInput({
             onChange={(e) => setText(e.target.value)}
             rows={8}
             placeholder="Delivered-To: …&#10;DKIM-Signature: v=1; a=rsa-sha256; …"
-            className="mono-block w-full rounded-xl border border-line bg-white p-3"
+            className="mono-block w-full rounded-xl border border-line bg-paper-2 p-3"
           />
           <button
             type="button"
@@ -79,7 +82,7 @@ export function EmlInput({
 
 export function HowToDownload() {
   return (
-    <details className="rounded-xl border border-line bg-white/60 px-4 py-3 text-sm">
+    <details className="rounded-xl border border-line bg-paper-2/60 px-4 py-3 text-sm">
       <summary className="cursor-pointer font-medium">How do I get the .eml file?</summary>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-ink-soft">
         <li>

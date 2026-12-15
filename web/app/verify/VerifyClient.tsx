@@ -66,7 +66,7 @@ export function VerifyClient() {
       run(s.headers);
     } catch (e) {
       setStripped(null);
-      setError((e as Error).message);
+      setError((e as Error).message.replace(/^dkim: /, "Not a signed email: "));
     }
   };
 
@@ -134,7 +134,7 @@ export function VerifyClient() {
               Checked: {headers.length.toLocaleString()} bytes of signed headers. Removed in your browser: the body and{" "}
               {stripped.droppedCount} unsigned headers.
             </p>
-            <pre className="mono-block max-h-80 overflow-auto rounded-xl border border-line bg-white p-3">{headers.replace(/\r\n/g, "\n")}</pre>
+            <pre className="mono-block max-h-80 overflow-auto rounded-xl border border-line bg-paper-2 p-3">{headers.replace(/\r\n/g, "\n")}</pre>
           </Card>
         </>
       )}
@@ -145,7 +145,7 @@ export function VerifyClient() {
 function ResultCard({ title, outcome, busy }: { title: string; outcome: Outcome; busy: boolean }) {
   return (
     <div
-      className={`paper-card p-5 ${outcome ? (outcome.ok ? "!border-green-300 !bg-green-50" : "!border-red-300 !bg-red-50") : ""}`}
+      className={`paper-card p-5 ${outcome ? (outcome.ok ? "!border-wax/40 !bg-wax/[.06]" : "!border-red-400/40 !bg-red-500/[.08]") : ""}`}
     >
       <p className="text-sm text-ink-soft">{title}</p>
       <p className="mt-1 font-serif text-2xl font-semibold">

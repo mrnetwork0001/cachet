@@ -55,11 +55,11 @@ export function BadgeClient() {
   return (
     <div className="space-y-8">
       <header>
-        <h1 className="font-serif text-4xl font-semibold">Get a domain badge</h1>
+        <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">Get a domain badge</h1>
         <p className="mt-2 max-w-2xl text-ink-soft">
           Prove you can send mail from <code className="font-mono">@yourcompany.com</code> or <code className="font-mono">@yourschool.edu</code>.
-          Any realm can then check it with <code className="font-mono">cachet.HasDomain(addr, &quot;mit.edu&quot;)</code>. Only the
-          domain is stored; your address appears once, in the claim transaction.
+          Any realm can then check it with <code className="font-mono">cachet.HasDomain(addr, &quot;mit.edu&quot;)</code>. The badge
+          stores the domain and a one-way hash of the mailbox, never the address; the address appears once, in the claim transaction.
         </p>
       </header>
 
@@ -69,7 +69,7 @@ export function BadgeClient() {
         <Card className="grid items-center gap-8 md:grid-cols-[auto_1fr]">
           <Seal label={`@${badge.domain}`} tier={badge.tier} size={220} className="seal-press mx-auto" />
           <div className="space-y-3">
-            <h2 className="font-serif text-3xl font-semibold">Verified @{badge.domain}</h2>
+            <h2 className="font-serif text-3xl font-semibold tracking-tight">Verified @{badge.domain}</h2>
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
               <dt className="text-ink-soft">Key</dt>
               <dd>
@@ -87,10 +87,10 @@ export function BadgeClient() {
               >
                 Share on X
               </a>
-              <Link className="rounded-xl border border-line bg-white px-4 py-2 text-sm" href={`/id/${badge.addr}`}>
+              <Link className="rounded-xl border border-line bg-paper-2 px-4 py-2 text-sm" href={`/id/${badge.addr}`}>
                 Public page and embed
               </Link>
-              <a className="rounded-xl border border-line bg-white px-4 py-2 text-sm" href={realmUrl(`badge/${badge.addr}`)}>
+              <a className="rounded-xl border border-line bg-paper-2 px-4 py-2 text-sm" href={realmUrl(`badge/${badge.addr}`)}>
                 View on chain
               </a>
               <Button variant="ghost" className="!px-4 !py-2 text-sm" onClick={() => setAgain(true)}>
