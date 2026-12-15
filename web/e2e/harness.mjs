@@ -60,7 +60,8 @@ export async function doContract(who, req) {
   const label = msgs.length === 1 ? msgs[0].func : `${msgs.length}x ${[...new Set(msgs.map((m) => m.func))].join("+")}`;
   let res;
   if (msgs.length === 1) {
-    res = await gnokey(who, [...callArgs(msgs[0]), "-gas-fee", "1000000ugnot", "-gas-wanted", "200000000", "-chainid", CHAIN_ID, "-remote", RPC, "-broadcast", "-insecure-password-stdin", who.key]);
+    // Fee and gas are the ones the app computed, as Adena would use them.
+    res = await gnokey(who, [...callArgs(msgs[0]), "-gas-fee", `${req.gasFee}ugnot`, "-gas-wanted", String(req.gasWanted), "-chainid", CHAIN_ID, "-remote", RPC, "-broadcast", "-insecure-password-stdin", who.key]);
   } else {
     // gnokey builds one message per command: build each unsigned, merge, sign, broadcast.
     // Fee and gas are the ones the app computed, as Adena would use them.
