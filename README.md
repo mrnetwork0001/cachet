@@ -9,8 +9,8 @@ DKIM signatures, verified inside GnoVM: no oracle, no bot, no backend.
 | Realm (gnoweb) | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/cachet |
 | DKIM library | https://onyx.testnets.gno.land/p/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/dkim |
 | Demo consumer | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/edufaucet |
-| Recovery vault | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/vault (deploy pending) |
-| Email-oracle escrow | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/escrow (deploy pending) |
+| Recovery vault | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/vault |
+| Email-oracle escrow | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/escrow |
 | Chain | Gno.land Onyx testnet (`onyx-1`) |
 
 ## Why
