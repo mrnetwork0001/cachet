@@ -99,11 +99,17 @@ const FAQ: [string, React.ReactNode][] = [
       <a className="underline" href="https://adena.app">
         Adena
       </a>
-      , get free test GNOT for gas from the{" "}
-      <a className="underline" href={config.faucet}>
-        faucet
-      </a>
-      , and follow the link.
+      {config.testnet ? (
+        <>
+          , get free test GNOT for gas from the{" "}
+          <a className="underline" href={config.faucet}>
+            faucet
+          </a>
+          , and follow the link.
+        </>
+      ) : (
+        <>, add a little GNOT for gas, and follow the link.</>
+      )}
     </>,
   ],
   [

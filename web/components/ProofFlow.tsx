@@ -112,8 +112,15 @@ export function ProofFlow({
           </p>
         ) : !installed ? (
           <Notice kind="warn">
-            Adena isn&apos;t detected. <a className="underline" href="https://adena.app">Install Adena</a>, create a wallet, get test GNOT from
-            the <a className="underline" href={config.faucet}>faucet</a>, then reload.
+            Adena isn&apos;t detected. <a className="underline" href="https://adena.app">Install Adena</a>, create a wallet,{" "}
+            {config.testnet ? (
+              <>
+                get test GNOT from the <a className="underline" href={config.faucet}>faucet</a>,
+              </>
+            ) : (
+              "add a little GNOT for gas,"
+            )}{" "}
+            then reload.
           </Notice>
         ) : (
           <Button onClick={connect} disabled={connecting}>
@@ -154,7 +161,14 @@ export function ProofFlow({
         {proof && balance !== null && balance < LOW_BALANCE && (
           <Notice kind="warn">
             Your wallet has {(balance / 1e6).toFixed(2)} GNOT. This transaction needs about 0.1 GNOT of gas plus a storage deposit of up
-            to 0.7 GNOT. Get free test GNOT from the <a className="underline" href={config.faucet}>faucet</a> first.
+            to 0.7 GNOT.{" "}
+            {config.testnet ? (
+              <>
+                Get free test GNOT from the <a className="underline" href={config.faucet}>faucet</a> first.
+              </>
+            ) : (
+              "Top up the wallet first."
+            )}
           </Notice>
         )}
         {proof && (
