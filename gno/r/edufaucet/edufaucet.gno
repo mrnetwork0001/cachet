@@ -1,6 +1,7 @@
 // Package edufaucet is a demo consumer of Cachet: a faucet that pays only
-// addresses with a verified university email domain. The whole gate is one
-// call to cachet.HasDomainSuffix.
+// addresses with a verified university email domain. The gate is a call to
+// cachet.HasDomainSuffix, plus cachet.BadgeMailbox to limit each inbox to one
+// claim a week.
 package edufaucet
 
 import (
@@ -24,14 +25,18 @@ const (
 var Suffixes = []string{".edu", ".ac.uk", ".edu.au", ".ac.jp"}
 
 var (
-	lastClaim avl.Tree // address -> int64 (unix seconds)
+	lastClaim avl.Tree // mailbox ID (cachet.BadgeMailbox) -> int64 (unix seconds)
 	claims    int
 	paid      int64
 	donated   int64
 )
 
-// Eligible reports whether addr holds a Cachet badge at a university domain.
+// Eligible reports whether addr holds a Cachet badge at a university domain,
+// proven with a key taken from DNS (not a witnessed one anyone could propose).
 func Eligible(addr address) bool {
+	if t := cachet.BadgeTier(addr); t != "seeded" && t != "dnssec" {
+		return false
+	}
 	for _, s := range Suffixes {
 		if cachet.HasDomainSuffix(addr, s) {
 			return true
@@ -50,14 +55,17 @@ func Claim(cur realm) {
 		panic("get a Cachet badge for your university email first")
 	}
 	now := time.Now().Unix()
-	if v := lastClaim.Get(caller.String()); v != nil && now-v.(int64) < Period {
-		panic("already claimed this week")
+	// One claim per mailbox per week: a badge can be moved to a fresh address by
+	// emailing again, so limiting per address would let one inbox drain the faucet.
+	mbox := cachet.BadgeMailbox(caller)
+	if v := lastClaim.Get(mbox); v != nil && now-v.(int64) < Period {
+		panic("this email address already claimed this week")
 	}
 	b := banker.NewBanker(banker.BankerTypeRealmSend, cur)
 	if b.GetCoins(cur.Address()).AmountOf("ugnot") < Amount {
 		panic("faucet is empty: donate with Donate")
 	}
-	lastClaim.Set(caller.String(), now)
+	lastClaim.Set(mbox, now)
 	claims++
 	paid += Amount
 	b.SendCoins(cur.Address(), caller, chain.NewCoins(chain.NewCoin("ugnot", Amount)))

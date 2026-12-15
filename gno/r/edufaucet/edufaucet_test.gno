@@ -36,6 +36,16 @@ func TestFaucet(cur realm, t *testing.T) {
 	uassert.Equal(t, before+Amount, banker.NewReadonlyBanker().GetCoins(vecCarol).AmountOf("ugnot"))
 	uassert.AbortsContains(t, cur, "already claimed", func() { Claim(cross(cur)) })
 	uassert.Equal(t, 1, claims)
+
+	// Carol moves her badge to a second wallet: the weekly limit follows the mailbox.
+	testing.SetRealm(testing.NewUserRealm(vecBob))
+	cachet.ClaimBadge(cross(cur), carolMailForBob)
+	uassert.True(t, Eligible(vecBob))
+	uassert.False(t, Eligible(vecCarol))
+	uassert.AbortsContains(t, cur, "already claimed this week", func() { Claim(cross(cur)) })
+	testing.SetContext(testing.Context{Time: time.Unix(sig.Timestamp+60+Period, 0), Height: 20})
+	Claim(cross(cur))
+	uassert.Equal(t, 2, claims)
 }
 
 func TestDonate(cur realm, t *testing.T) {
