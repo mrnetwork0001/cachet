@@ -27,7 +27,7 @@ await step("the GitHub template spells out its conditions", async () => {
   await owner.waitText("Pay when the email arrives");
   await owner.page.type(field("Repository"), "gnolang/gno");
   await owner.page.type(field("Pull request number"), "42");
-  await owner.waitText("“gnolang/gno/pull/42/issue_event/” in the Message-ID");
+  await owner.waitText("“<gnolang/gno/pull/42/issue_event/” in the Message-ID");
   await owner.waitText("“Merged #42 into” in the body");
   await owner.waitText("DKIM-signed by github.com, from notifications@github.com");
   const title = await owner.page.$eval(field("Title (public)"), (e) => e.value);
@@ -40,7 +40,7 @@ await step("lock a bounty with a custom condition", async () => {
   await owner.page.type(field("Signing domain"), "example.com");
   await owner.page.type(field("From address (optional)"), "notifications@example.com");
   await owner.page.type(field("Subject contains"), "[acme/widgets]\n(PR #7)");
-  await owner.page.type(field("Message-ID contains (optional)"), "acme/widgets/pull/7/issue_event/");
+  await owner.page.type(field("Message-ID contains (optional)"), "<acme/widgets/pull/7/issue_event/");
   await owner.page.type(field("Body contains (optional)"), "Merged #7 into");
   await owner.page.type(field("Pay to"), TESTER.addr);
   await owner.type(field("Amount (GNOT)"), "3");

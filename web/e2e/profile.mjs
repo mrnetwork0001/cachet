@@ -19,7 +19,7 @@ const step = run.step;
 await step("the tester claims a badge", async () => {
   await tester.page.goto(APP + "/badge");
   await tester.waitText(TESTER.addr.slice(0, 8)); // connected: the header shows the address
-  await tester.page.waitForFunction(() => /Verified @|Email yourself/.test(document.body.innerText) && !document.body.innerText.includes("Looking up your badge"), { timeout: 30000 });
+  await tester.page.waitForFunction(() => /Verified @|Send the proof email/.test(document.body.innerText) && !document.body.innerText.includes("Looking up your badge"), { timeout: 30000 });
   if (!(await tester.text()).includes("Verified @")) {
     const input = await tester.page.waitForSelector('input[type="file"]');
     await input.uploadFile(emlPath);
@@ -40,7 +40,10 @@ await step("the public page shows the badge", async () => {
   if (!t.includes(`cachet.HasDomain(addr, "example.com")`)) throw new Error("realm check missing");
   const snippet = await tester.page.evaluate(() => [...document.querySelectorAll("code")].map((c) => c.textContent).find((x) => x.startsWith("[![")));
   if (!snippet?.includes(`/id/${TESTER.addr}/seal.svg`)) throw new Error("markdown snippet " + snippet);
-  const loaded = await tester.page.$eval('img[src$="seal.svg"]', (i) => i.complete && i.naturalWidth > 0);
+  // The first request compiles the route on a dev server, so give the image time to arrive.
+  const loaded = await tester.page
+    .waitForFunction(() => document.querySelector('img[src$="seal.svg"]')?.naturalWidth > 0, { timeout: 30000 })
+    .then(() => true, () => false);
   if (!loaded) throw new Error("seal image did not load");
   const og = await tester.page.$eval('meta[property="og:title"]', (m) => m.content);
   if (!og.includes("verified @example.com")) throw new Error("og:title " + og);

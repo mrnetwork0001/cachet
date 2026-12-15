@@ -153,10 +153,10 @@ await step("wrong drop recipient is caught before any tx", async () => {
 await step("verify playground: valid, then tampered", async () => {
   await page.goto(APP + "/verify");
   await upload();
-  await page.waitForFunction(() => (document.body.innerText.match(/✓ valid/g) || []).length === 2, { timeout: 30000 });
+  await page.waitForFunction(() => (document.body.innerText.match(/^\s*valid\s*$/gm) || []).length === 2, { timeout: 30000 });
   await shot("verify-valid");
   await clickText("Flip one byte");
-  await page.waitForFunction(() => (document.body.innerText.match(/✗ rejected/g) || []).length === 2, { timeout: 30000 });
+  await page.waitForFunction(() => (document.body.innerText.match(/^\s*rejected\s*$/gm) || []).length === 2, { timeout: 30000 });
   if (!(await text()).includes("verification failed")) throw new Error("no failure reason");
   await shot("verify-tampered");
 });
@@ -164,7 +164,7 @@ await step("verify playground: valid, then tampered", async () => {
 await step("badge", async () => {
   await page.goto(APP + "/badge");
   await clickText("Connect Adena").catch(() => {});
-  await page.waitForFunction(() => /Verified @|Email yourself/.test(document.body.innerText) && !document.body.innerText.includes("Looking up your badge"), { timeout: 20000 });
+  await page.waitForFunction(() => /Verified @|Send the proof email/.test(document.body.innerText) && !document.body.innerText.includes("Looking up your badge"), { timeout: 20000 });
   if ((await text()).includes("Verified @")) await clickText("Use another email");
   await upload();
   await waitText("DKIM signature valid");
