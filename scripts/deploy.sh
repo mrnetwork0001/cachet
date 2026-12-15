@@ -11,8 +11,11 @@
 #   p/dkim       ~116M gas,  74 KB storage  ->  ~7.4 GNOT deposit
 #   r/cachet      ~90M gas, 112 KB storage  -> ~11.3 GNOT deposit
 #   r/edufaucet   ~10M gas,   8 KB storage  ->  ~0.8 GNOT deposit
-# r/vault simulates at ~41M gas; r/escrow is simulated at deploy time. Deposits are capped at 5 GNOT each.
-# so the deployer needs roughly 20 GNOT plus fees and any faucet donation.
+# Deployed to onyx-1 on 2026-12-15:
+#   r/vault       ~41M gas  ->  together with r/escrow about 7.2 GNOT in deposits and fees
+#   r/escrow      ~59M gas
+# Deposits are capped at 5 GNOT each for r/vault and r/escrow,
+# so the deployer needs roughly 30 GNOT plus fees and any faucet donation.
 set -euo pipefail
 
 CHAIN_ID="${CHAIN_ID:-onyx-1}"
