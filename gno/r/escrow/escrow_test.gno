@@ -80,7 +80,7 @@ func bounty(cur realm, days int) uint64 {
 	testing.SetRealm(testing.NewUserRealm(vecAlice))
 	fund(5_000_000)
 	id := CreateEscrow(cross(cur), vecBob, "Widgets PR #7", "example.com", "notifications@example.com",
-		"[acme/widgets]\n(PR #7)", "acme/widgets/pull/7/issue_event/", "Merged #7 into", days)
+		"[acme/widgets]\n(PR #7)", "<acme/widgets/pull/7/issue_event/", "Merged #7 into", days)
 	testing.SetOriginSend(nil)
 	return id
 }
@@ -127,7 +127,7 @@ func TestCanonicalizationVariants(cur realm, t *testing.T) {
 	setup(cur)
 	id := bounty(cur, 30)
 	setTime(mailTime("merged") + 60)
-	for _, name := range []string{"merged", "merged_simple", "merged_qp", "merged_spaces"} {
+	for _, name := range []string{"merged", "merged_simple", "merged_qp", "merged_spaces", "merged_folded"} {
 		m := vecMail[name]
 		uassert.Equal(t, "", check(id, m[0], m[1]), name)
 		// A client that saved the message with bare LF line endings.
@@ -143,6 +143,9 @@ func TestImpostors(cur realm, t *testing.T) {
 	cases := []struct{ name, headers, body, want string }{
 		// A comment whose text copies the merge notification: right thread, wrong Message-ID.
 		{"comment", vecMail["comment"][0], vecMail["comment"][1], "Message-ID does not contain"},
+		// User "xacme" merges PR #7 of xacme/widgets, titled "[acme/widgets] fix": the Subject
+		// and body match, but the Message-ID condition starts with "<acme/", so it does not.
+		{"look-alike repository", vecMail["lookalike"][0], vecMail["lookalike"][1], "Message-ID does not contain"},
 		{"closed without merging", vecMail["closed"][0], vecMail["closed"][1], "body does not contain"},
 		{"another PR", vecMail["other_pr"][0], vecMail["other_pr"][1], "Subject does not contain"},
 		{"body edited after signing", vecMail["tampered_body"][0], vecMail["tampered_body"][1], "body hash"},

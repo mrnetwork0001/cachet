@@ -6,6 +6,8 @@ import (
 	"time"
 
 	"gno.land/p/nt/avl/v0"
+
+	"gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/cachet"
 )
 
 const self = "/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/escrow"
@@ -74,7 +76,7 @@ func RecentJSON() string {
 func escrowJSON(e *Escrow) string {
 	subj := make([]string, len(e.Cond.Subject))
 	for i, s := range e.Cond.Subject {
-		subj[i] = strconv.Quote(s)
+		subj[i] = jquote(s)
 	}
 	proof := "null"
 	if p := e.Proof; p != nil {
@@ -89,9 +91,38 @@ func escrowJSON(e *Escrow) string {
 		jint("settledAt", e.SettledAt) + `,"proof":` + proof + "}"
 }
 
-func jstr(k, v string) string { return strconv.Quote(k) + ":" + strconv.Quote(v) }
+func jstr(k, v string) string { return jquote(k) + ":" + jquote(v) }
 func jint(k string, v int64) string {
-	return strconv.Quote(k) + ":" + strconv.FormatInt(v, 10)
+	return jquote(k) + ":" + strconv.FormatInt(v, 10)
+}
+
+// jquote quotes s as a JSON string. strconv.Quote is not JSON: it writes
+// \U0001xxxx and \xNN escapes that would break every feed containing them.
+func jquote(s string) string {
+	var b strings.Builder
+	b.WriteByte('"')
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		switch {
+		case c == '"' || c == '\\':
+			b.WriteByte('\\')
+			b.WriteByte(c)
+		case c == '\n':
+			b.WriteString(`\n`)
+		case c == '\r':
+			b.WriteString(`\r`)
+		case c == '\t':
+			b.WriteString(`\t`)
+		case c < 0x20:
+			b.WriteString(`\u00`)
+			b.WriteByte("0123456789abcdef"[c>>4])
+			b.WriteByte("0123456789abcdef"[c&0xf])
+		default:
+			b.WriteByte(c)
+		}
+	}
+	b.WriteByte('"')
+	return b.String()
 }
 
 // ---------------------------------------------------------------- gnoweb
@@ -129,7 +160,7 @@ func renderHome() string {
 	if n == 0 {
 		b.WriteString("No escrows yet.\n")
 	}
-	b.WriteString("\n[Open the app](https://cachet-dkim.vercel.app/escrow)\n")
+	b.WriteString("\n[Open the app](" + cachet.WebApp + "/escrow)\n")
 	return b.String()
 }
 

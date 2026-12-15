@@ -222,6 +222,11 @@ func match(e *Escrow, headers, body string, at int) (*Proof, string) {
 	if errMsg != "" {
 		return nil, "email rejected: " + errMsg
 	}
+	// Money moves on this proof, so only keys taken from DNS count: a witnessed
+	// key could be proposed by anyone and slip through unwatched.
+	if tier := cachet.KeyTier(keyID); tier != "seeded" && tier != "dnssec" {
+		return nil, "the signing key " + keyID + " is " + tier + ", not seeded from DNS"
+	}
 	hs, err := dkim.ParseHeaders(headers)
 	if err != nil {
 		return nil, "email rejected: " + err.Error()
@@ -246,7 +251,7 @@ func match(e *Escrow, headers, body string, at int) (*Proof, string) {
 	if err != nil {
 		return nil, "email rejected: " + err.Error()
 	}
-	if sig.Domain+"/"+sig.Selector != keyID {
+	if strings.ToLower(sig.Domain+"/"+sig.Selector) != keyID { // registry key IDs are lowercase
 		return nil, "signature mismatch"
 	}
 	if sig.BodyLength >= 0 {
@@ -268,7 +273,7 @@ func match(e *Escrow, headers, body string, at int) (*Proof, string) {
 		if nSubj != 1 || !signs(sig, "subject") {
 			return nil, "the email needs exactly one Subject, covered by the signature"
 		}
-		subject = strings.TrimSpace(subjH.Value())
+		subject = dkim.RelaxedValue(subjH.Value()) // unfolded: a long Subject wraps across lines
 		for _, s := range c.Subject {
 			if !strings.Contains(subject, s) {
 				return nil, "the Subject does not contain " + strconv.Quote(s)
@@ -353,8 +358,11 @@ func checkText(field, s string, max int) {
 		panic(field + " is too long (max " + strconv.Itoa(max) + " bytes)")
 	}
 	for _, r := range s {
-		if r < 0x20 || r == 0x7f {
+		if r < 0x20 || r == 0x7f || (r >= 0x80 && r < 0xa0) {
 			panic(field + " must not contain control characters")
+		}
+		if r == 0xfffd || (r >= 0xe0000 && r <= 0xe007f) {
+			panic(field + " must be valid UTF-8 text without invisible tag characters")
 		}
 	}
 }
