@@ -1,5 +1,6 @@
 // Shared e2e harness: browser pages whose window.adena signs with a local gnokey
-// key against a local gnodev chain. Never used outside the e2e scripts.
+// key, against local gnodev by default or the chain set by CHAIN_ID and RPC_HTTP.
+// Never used outside the e2e scripts.
 
 import puppeteer from "puppeteer-core";
 import { execFile } from "node:child_process";
@@ -8,8 +9,9 @@ import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 
 export const APP = process.env.APP ?? "http://127.0.0.1:3123";
-export const RPC = "tcp://127.0.0.1:26677";
-const HTTP_RPC = "http://127.0.0.1:26677";
+export const CHAIN_ID = process.env.CHAIN_ID ?? "dev";
+const HTTP_RPC = process.env.RPC_HTTP ?? "http://127.0.0.1:26677";
+export const RPC = HTTP_RPC.replace(/^http:/, "tcp:");
 const GNOKEY = `${homedir()}/go/bin/gnokey`;
 
 export const OWNER = {
@@ -58,7 +60,7 @@ export async function doContract(who, req) {
   const label = msgs.length === 1 ? msgs[0].func : `${msgs.length}x ${[...new Set(msgs.map((m) => m.func))].join("+")}`;
   let res;
   if (msgs.length === 1) {
-    res = await gnokey(who, [...callArgs(msgs[0]), "-gas-fee", "1000000ugnot", "-gas-wanted", "200000000", "-chainid", "dev", "-remote", RPC, "-broadcast", "-insecure-password-stdin", who.key]);
+    res = await gnokey(who, [...callArgs(msgs[0]), "-gas-fee", "1000000ugnot", "-gas-wanted", "200000000", "-chainid", CHAIN_ID, "-remote", RPC, "-broadcast", "-insecure-password-stdin", who.key]);
   } else {
     // gnokey builds one message per command: build each unsigned, merge, sign, broadcast.
     // Fee and gas are the ones the app computed, as Adena would use them.
@@ -73,7 +75,7 @@ export async function doContract(who, req) {
     const f = join(dir, "tx.json");
     writeFileSync(f, JSON.stringify(tx));
     const acc = await account(who.addr);
-    const s = await gnokey(who, ["sign", "-tx-path", f, "-chainid", "dev", "-account-number", String(acc.number), "-account-sequence", String(acc.sequence), "-insecure-password-stdin", who.key]);
+    const s = await gnokey(who, ["sign", "-tx-path", f, "-chainid", CHAIN_ID, "-account-number", String(acc.number), "-account-sequence", String(acc.sequence), "-insecure-password-stdin", who.key]);
     res = s.err ? s : await gnokey(who, ["broadcast", "-remote", RPC, f]);
   }
   const g = Number(res.out.match(/GAS USED:\s+(\d+)/)?.[1] ?? 0);
@@ -98,16 +100,16 @@ export async function walletPage(browser, who, shots) {
   const page = await ctx.newPage();
   page.on("pageerror", (e) => console.log(`  PAGE ERROR (${who.key}):`, e.message));
   await page.exposeFunction("__gnokey", (json) => doContract(who, JSON.parse(json)));
-  await page.evaluateOnNewDocument((addr) => {
+  await page.evaluateOnNewDocument((addr, chainId) => {
     window.adena = {
       AddEstablish: async () => ({ status: "success", type: "CONNECTION_SUCCESS" }),
-      GetAccount: async () => ({ status: "success", data: { address: addr, chainId: "dev", coins: "" } }),
+      GetAccount: async () => ({ status: "success", data: { address: addr, chainId, coins: "" } }),
       SwitchNetwork: async () => ({ status: "success" }),
       AddNetwork: async () => ({ status: "success" }),
       On: () => {},
       DoContract: async (req) => window.__gnokey(JSON.stringify(req)),
     };
-  }, who.addr);
+  }, who.addr, CHAIN_ID);
   const clickWhere = (scope, s, exact, timeout = 10000) =>
     page
       .waitForFunction(
