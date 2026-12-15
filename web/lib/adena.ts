@@ -78,7 +78,8 @@ export async function currentAddress(): Promise<string | null> {
 /** Gas each call needs, with headroom over what we measured on a local chain. */
 export const GAS = {
   // Measured on a local chain: ClaimDrop ~26M, ClaimBadge ~26M, CreateDrop ~13M
-  // once the 20-entry activity feed is full. Limits keep ~1.7x headroom.
+  // once the 20-entry activity feed is full. Limits keep ~1.7x headroom. On Onyx CreateDrop
+  // measured 8.1M alone and 5M each in a two-drop airdrop.
   ClaimBadge: 45_000_000,
   ClaimDrop: 45_000_000,
   CreateDrop: 25_000_000,
@@ -89,7 +90,8 @@ export const GAS = {
   ActivateKey: 25_000_000,
   Claim: 25_000_000,
   // r/vault, measured by web/e2e/vault.mjs on a local chain: CreateVault 7-10M (grows slowly with
-  // the tree), StartRecovery ~31M, the rest 5-6M. Kept at 2x or more until measured on Onyx.
+  // the tree), StartRecovery ~31M, the rest 5-6M. On Onyx (web/e2e/onyx.mjs, 2026-12-15):
+  // CreateVault 6.6M, Deposit 5.4M, Withdraw 5.2M, the same as locally. Limits stay at 2x or more.
   CreateVault: 25_000_000,
   Deposit: 15_000_000,
   Withdraw: 15_000_000,
@@ -98,7 +100,7 @@ export const GAS = {
   StartRecovery: 60_000_000,
   FinishRecovery: 15_000_000,
   // r/escrow, measured by web/e2e/escrow.mjs: CreateEscrow ~9M; Release ~34M with a 10 KB
-  // GitHub-shaped body (the body is hashed natively, so size barely matters).
+  // GitHub-shaped body (the body is hashed natively, so size barely matters). Onyx: CreateEscrow 9.1M.
   CreateEscrow: 20_000_000,
   Release: 70_000_000,
   Refund: 15_000_000,
