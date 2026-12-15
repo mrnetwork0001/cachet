@@ -78,20 +78,37 @@ export function ConnectButton() {
   const { address, balance, connect, connecting, error } = useWallet();
   if (address) {
     return (
-      <span className="rounded-full border border-line bg-white/70 px-3 py-1.5 text-sm" title={address}>
+      <span className="rounded-full border border-line bg-paper-2/70 px-3 py-1.5 text-sm" title={address}>
         {short(address)}
         {balance !== null && <span className="ml-2 text-ink-soft">{(balance / 1e6).toFixed(2)} GNOT</span>}
       </span>
     );
   }
   return (
-    <button
-      onClick={connect}
-      disabled={connecting}
-      title={error ?? undefined}
-      className="rounded-full bg-ink px-4 py-1.5 text-sm font-medium text-paper hover:bg-black disabled:opacity-60"
-    >
-      {connecting ? "Connecting…" : "Connect Adena"}
-    </button>
+    <span className="relative">
+      <button
+        onClick={connect}
+        disabled={connecting}
+        className="rounded-full bg-ink px-4 py-1.5 text-sm font-medium text-paper hover:bg-white disabled:opacity-60"
+      >
+        {connecting ? "Connecting…" : "Connect Adena"}
+      </button>
+      {error && (
+        <span
+          role="alert"
+          className="absolute top-full right-0 z-50 mt-2 w-64 rounded-lg border border-amber-400/40 bg-paper-2 px-3 py-2 text-xs leading-relaxed text-amber-100 shadow-lg"
+        >
+          {error}
+          {/not found|install/i.test(error) && (
+            <>
+              {" "}
+              <a href="https://adena.app" target="_blank" rel="noreferrer" className="underline">
+                Get Adena
+              </a>
+            </>
+          )}
+        </span>
+      )}
+    </span>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getFeed, getStats, getDomains, formatGnot, type Activity, type Stats } from "@/lib/gno";
+import { config } from "@/lib/config";
 import { BadgeIcon, DotIcon, EnvelopeIcon, EnvelopeOpenIcon, KeyIcon, RefundIcon } from "@/components/Icons";
 
 export function LiveStats() {
@@ -23,10 +24,10 @@ export function LiveStats() {
     : [];
   if (err) return <p className="text-sm text-ink-soft">Live stats are unavailable right now.</p>;
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 [&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1">
       {(s ? cells : Array.from({ length: 5 }, () => ["…", "…"])).map(([label, v], i) => (
         <div key={i} className="paper-card px-4 py-3">
-          <div className="font-serif text-2xl font-semibold">{v}</div>
+          <div className="font-mono text-3xl font-medium tracking-tight">{v}</div>
           <div className="text-xs text-ink-soft">{label}</div>
         </div>
       ))}
@@ -82,12 +83,44 @@ export function LiveFeed() {
         <div className="mt-3 flex flex-wrap gap-2">
           {domains.length === 0 && <span className="text-sm text-ink-soft">No badges yet.</span>}
           {domains.map((d) => (
-            <span key={d.domain} className="rounded-full border border-line bg-white px-3 py-1 text-sm">
+            <span key={d.domain} className="rounded-full border border-line bg-paper-2 px-3 py-1 text-sm">
               @{d.domain} <span className="text-ink-soft">{d.count}</span>
             </span>
           ))}
         </div>
       </div>
     </div>
+  );
+}
+
+/** The latest block height, polled every few seconds: proof the page is talking to the chain. */
+export function useBlock(): number | null {
+  const [h, setH] = useState<number | null>(null);
+  useEffect(() => {
+    let live = true;
+    const tick = () =>
+      fetch(config.rpc.replace(/:443$/, "") + "/status")
+        .then((r) => r.json())
+        .then((j) => live && setH(Number(j.result.sync_info.latest_block_height)))
+        .catch(() => {});
+    tick();
+    const t = setInterval(tick, 5000);
+    return () => {
+      live = false;
+      clearInterval(t);
+    };
+  }, []);
+  return h;
+}
+
+export function BlockChip() {
+  const h = useBlock();
+  return (
+    <span
+      className="hidden items-center gap-2 rounded-full border border-line bg-paper-2/60 px-3 py-1.5 font-mono text-xs text-ink-soft md:inline-flex"
+      title={`Latest block on ${config.chainId}`}
+    >
+      <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-wax" />#{h ? h.toLocaleString("en-US") : "……"}
+    </span>
   );
 }
