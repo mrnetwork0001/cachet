@@ -9,6 +9,7 @@
 set -euo pipefail
 
 exec "$(dirname "$0")/seed-key.sh" \
+  gmail.com 20260707 \
   gmail.com 20251104 \
   github.com pf2023 \
   outlook.com selector1 \
