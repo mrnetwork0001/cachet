@@ -195,6 +195,10 @@ func lowerASCII(s string) string {
 // single space and trims both ends. This is the value part of RFC 6376
 // "relaxed" header canonicalization, and also the form in which a Result
 // exposes header values.
+// RelaxedValue returns a header value as relaxed canonicalization sees it:
+// unfolded, runs of whitespace collapsed to one space, trimmed.
+func RelaxedValue(v string) string { return relaxedValue(v) }
+
 func relaxedValue(v string) string {
 	out := ""
 	run := -1      // start of the current run of other bytes, or -1
