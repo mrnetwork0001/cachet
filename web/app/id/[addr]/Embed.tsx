@@ -35,7 +35,7 @@ export function Embed({ addr, domain }: { addr: string; domain: string }) {
           {snippets.map((s) => (
             <div key={s.label} className="flex items-center gap-2">
               <span className="w-20 shrink-0 text-sm font-medium">{s.label}</span>
-              <code className="min-w-0 flex-1 truncate rounded-lg border border-line bg-white px-3 py-1.5 font-mono text-xs">{s.code}</code>
+              <code className="min-w-0 flex-1 truncate rounded-lg border border-line bg-paper-2 px-3 py-1.5 font-mono text-xs">{s.code}</code>
               <CopyButton text={s.code} />
             </div>
           ))}

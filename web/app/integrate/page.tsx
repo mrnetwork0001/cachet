@@ -4,14 +4,14 @@ import { config, pkgUrl, realmUrl } from "@/lib/config";
 export const metadata: Metadata = { title: "Use Cachet in your realm · Cachet" };
 
 const Code = ({ children }: { children: string }) => (
-  <pre className="mono-block overflow-auto rounded-2xl bg-ink p-5 !text-[13px] text-paper">{children}</pre>
+  <pre className="mono-block overflow-auto rounded-2xl border border-line bg-paper-2 p-5 !text-[13px] text-ink">{children}</pre>
 );
 
 export default function Integrate() {
   return (
     <div className="max-w-3xl space-y-10">
       <header>
-        <h1 className="font-serif text-4xl font-semibold">Use Cachet in your realm</h1>
+        <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">Use Cachet in your realm</h1>
         <p className="mt-2 text-ink-soft">
           Gate a DAO seat, a bounty board, an airdrop or a faucet by real email domain. Reads are plain function calls: no crossing, no
           fees beyond your own transaction.
@@ -41,6 +41,8 @@ func Join(cur realm) {
               ["DomainOf(addr) string", "the verified domain, or \"\""],
               ["BadgeTier(addr) string", "\"seeded\", \"witnessed\" or \"dnssec\""],
               ["BadgeSince(addr) int64", "unix time of the claim"],
+              ["BadgeMailbox(addr) string", "opaque ID of the inbox behind the badge: rate-limit per person with it"],
+              ["KeyTier(key) string", "tier of a registry key; accept only \"seeded\"/\"dnssec\" before moving funds"],
               ["DomainCount(domain) int", "how many addresses hold that exact domain"],
               ["VerifyHeaders(headers) (from, key, err string)", "check any DKIM header block, no state change"],
             ].map(([f, d]) => (
@@ -59,17 +61,27 @@ func Join(cur realm) {
           <a className="underline" href={pkgUrl(config.faucetPkg)}>
             r/edufaucet
           </a>{" "}
-          pays 1 GNOT a week to anyone with a university badge:
+          pays 1 GNOT a week to anyone with a university badge. It keys its weekly limit on the mailbox, because one inbox
+          can move its badge to a fresh address:
         </p>
         <Code>{`var Suffixes = []string{".edu", ".ac.uk", ".edu.au", ".ac.jp"}
 
 func Eligible(addr address) bool {
+    if t := cachet.BadgeTier(addr); t != "seeded" && t != "dnssec" {
+        return false // only keys taken from DNS
+    }
     for _, s := range Suffixes {
         if cachet.HasDomainSuffix(addr, s) {
             return true
         }
     }
     return false
+}
+
+// in Claim: one claim per inbox per week
+mbox := cachet.BadgeMailbox(caller)
+if v := lastClaim.Get(mbox); v != nil && now-v.(int64) < Period {
+    panic("this email address already claimed this week")
 }`}</Code>
       </section>
 
@@ -87,7 +99,7 @@ if err != nil { panic(err) }
 from := res.FromAddress()          // signed From, lowercased
 subject, _ := res.Header("subject") // only signed headers are returned`}</Code>
         <p className="text-sm text-ink-soft">
-          RSA-SHA256 through <code>crypto/modexp</code> (about 10M gas for a 2048-bit key), Ed25519-SHA256 natively, relaxed and
+          RSA-SHA256 through <code>crypto/modexp</code> (about 9M gas for a 2048-bit key), Ed25519-SHA256 natively, relaxed and
           simple canonicalization, and strict From handling. Source:{" "}
           <a className="underline" href={pkgUrl(config.dkimPkg)}>
             p/dkim

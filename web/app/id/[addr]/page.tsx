@@ -52,10 +52,10 @@ async function ProfileView({ params }: { params: PageProps<"/id/[addr]">["params
       <Card className="grid items-center gap-8 md:grid-cols-[auto_1fr]">
         <Seal label={b ? `@${b.domain}` : "?"} tier={b ? b.tier : "none"} size={200} className={`mx-auto ${b ? "seal-press" : ""}`} />
         <div className="space-y-3">
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-wax">Cachet verification</p>
-          <h1 className="font-serif text-4xl font-semibold">{b ? `Verified @${b.domain}` : "No domain badge"}</h1>
+          <p className="font-mono text-[11px] tracking-[0.16em] text-wax uppercase">Cachet verification</p>
+          <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">{b ? `Verified @${b.domain}` : "No domain badge"}</h1>
           <div className="flex flex-wrap items-center gap-2">
-            <code className="rounded-lg border border-line bg-white px-3 py-1.5 font-mono text-sm break-all">{addr}</code>
+            <code className="rounded-lg border border-line bg-paper-2 px-3 py-1.5 font-mono text-sm break-all">{addr}</code>
             <CopyButton text={addr} label="Copy" />
           </div>
           {b ? (
@@ -100,7 +100,7 @@ async function ProfileView({ params }: { params: PageProps<"/id/[addr]">["params
       {p.drops.length > 0 && (
         <section className="space-y-3">
           <h2 className="font-serif text-2xl font-semibold">Recent drops</h2>
-          <div className="overflow-x-auto rounded-2xl border border-line bg-white/70">
+          <div className="overflow-x-auto rounded-2xl border border-line bg-paper-2/70">
             <table className="w-full text-left text-sm">
               <thead className="text-ink-soft">
                 <tr>

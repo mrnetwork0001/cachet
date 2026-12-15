@@ -70,8 +70,9 @@ export function KeysClient() {
 
   return (
     <div className="space-y-8">
-      <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm">
+      {/* On phones the table keeps its columns and scrolls sideways instead of squeezing them. */}
+      <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+        <table className="w-full min-w-[680px] text-left text-sm whitespace-nowrap [&_td]:pr-4 [&_th]:pr-4">
           <thead className="text-ink-soft">
             <tr>
               <th className="py-2">Key</th>
@@ -114,7 +115,7 @@ export function KeysClient() {
                   <td className="space-x-2 text-right whitespace-nowrap">
                     {k.status === "pending" && now > 0 && now > k.proposedAt + WINDOW && (
                       <button
-                        className="rounded-lg border border-line bg-white px-3 py-1.5"
+                        className="rounded-lg border border-line bg-paper-2 px-3 py-1.5"
                         onClick={() => act(id, () => call({ func: "ActivateKey", args: [k.domain, k.selector] }), `${id} is active.`)}
                       >
                         Activate
@@ -122,7 +123,7 @@ export function KeysClient() {
                     )}
                     {k.status === "pending" && (
                       <button
-                        className="rounded-lg border border-red-200 bg-white px-3 py-1.5 text-red-800"
+                        className="rounded-lg border border-red-400/40 bg-paper-2 px-3 py-1.5 text-red-300 hover:bg-red-500/10"
                         onClick={() =>
                           act(id, () => call({ func: "DisputeKey", args: [k.domain, k.selector], send: UGNOT }), `Dispute filed for ${id}.`)
                         }
