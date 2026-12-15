@@ -1,13 +1,33 @@
-// Network settings. Defaults target the Onyx testnet; set NEXT_PUBLIC_* to
-// point the app at a local gnodev chain (chain id "dev").
+// Network settings. NEXT_PUBLIC_NETWORK picks a preset: "testnet" (Onyx, the
+// default) or "mainnet" (gnoland-1). The other NEXT_PUBLIC_* variables override
+// single values, e.g. to point the app at a local gnodev chain (chain id "dev").
 
 const ADDR = "g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m";
 
+const NETWORKS = {
+  testnet: {
+    chainId: "onyx-1",
+    chainName: "Gno.land Onyx testnet",
+    rpc: "https://rpc.onyx.testnets.gno.land:443",
+    gnoweb: "https://onyx.testnets.gno.land",
+  },
+  mainnet: {
+    chainId: "gnoland-1",
+    chainName: "Gno.land",
+    rpc: "https://rpc.gno.land:443",
+    gnoweb: "https://gno.land",
+  },
+};
+export const network: keyof typeof NETWORKS = process.env.NEXT_PUBLIC_NETWORK === "mainnet" ? "mainnet" : "testnet";
+const preset = NETWORKS[network];
+
 export const config = {
-  chainId: process.env.NEXT_PUBLIC_CHAIN_ID ?? "onyx-1",
-  chainName: process.env.NEXT_PUBLIC_CHAIN_NAME ?? "Gno.land Onyx testnet",
-  rpc: process.env.NEXT_PUBLIC_RPC ?? "https://rpc.onyx.testnets.gno.land:443",
-  gnoweb: process.env.NEXT_PUBLIC_GNOWEB ?? "https://onyx.testnets.gno.land",
+  chainId: process.env.NEXT_PUBLIC_CHAIN_ID ?? preset.chainId,
+  chainName: process.env.NEXT_PUBLIC_CHAIN_NAME ?? preset.chainName,
+  rpc: process.env.NEXT_PUBLIC_RPC ?? preset.rpc,
+  gnoweb: process.env.NEXT_PUBLIC_GNOWEB ?? preset.gnoweb,
+  // Test GNOT comes from the faucet; on mainnet it has to be bought.
+  testnet: network === "testnet",
   faucet: "https://faucet.gno.land",
   pkg: process.env.NEXT_PUBLIC_CACHET_PKG ?? `gno.land/r/${ADDR}/cachet`,
   dkimPkg: `gno.land/p/${ADDR}/dkim`,
