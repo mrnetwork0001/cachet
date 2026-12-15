@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { SealCheckIcon, VaultIcon } from "@/components/Icons";
 import { ProofFlow, type Proof } from "@/components/ProofFlow";
 import { Button, Card, Field, Notice, Spinner, inputCls } from "@/components/ui";
@@ -18,8 +18,9 @@ export function RecoverClient() {
   const now = useNow();
   const [typed, setTyped] = useState<string | null>(null);
   const kitText = typed ?? hash;
-  const kit = decodeKit(kitText);
+  const kit = useMemo(() => decodeKit(kitText), [kitText]);
   const [vault, setVault] = useState<Vault | null | undefined>(undefined);
+  const [unreachable, setUnreachable] = useState(false);
   const [tick, setTick] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -29,8 +30,12 @@ export function RecoverClient() {
     if (kitId === undefined) return;
     let live = true;
     getVault(kitId)
-      .then((v) => live && setVault(v))
-      .catch(() => live && setVault(null));
+      .then((v) => {
+        if (!live) return;
+        setVault(v);
+        setUnreachable(false);
+      })
+      .catch(() => live && setUnreachable(true)); // the RPC failed: not the same as "doesn't exist"
     return () => {
       live = false;
     };
@@ -98,6 +103,9 @@ export function RecoverClient() {
             </p>
           )}
           {kit && vault === null && <Notice kind="error">Vault #{kit.id} doesn&apos;t exist.</Notice>}
+          {kit && vault === undefined && unreachable && (
+            <Notice kind="error">Couldn&apos;t reach the Gno.land RPC to load vault #{kit.id}. Check your connection and reload.</Notice>
+          )}
           {vault && (
             <div className="space-y-3 text-center">
               <VaultIcon size={72} className="mx-auto" />

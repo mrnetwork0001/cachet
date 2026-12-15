@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { VaultIcon } from "@/components/Icons";
+import { Seal } from "@/components/Seal";
 import { Button, Card, CopyButton, Field, Notice, Spinner, inputCls } from "@/components/ui";
 import { useWallet } from "@/components/wallet";
 import { call } from "@/lib/adena";
@@ -10,7 +11,7 @@ import { isEmail, newSalt, normEmail } from "@/lib/commitment";
 import { UGNOT, config, pkgUrl } from "@/lib/config";
 import { formatGnot } from "@/lib/gno";
 import { useNow } from "@/lib/hooks";
-import { encodeKit, getVaultsByOwner, loadKits, saveKit, vaultCommitment, type LocalKit, type Vault } from "@/lib/vault";
+import { encodeKit, getVaultsByOwner, kitFor, loadKits, saveKit, vaultCommitment, type LocalKit, type Vault } from "@/lib/vault";
 
 const MIN_GNOT = 0.01;
 const DEPOSIT = 600_000; // ugnot: measured storage deposit for a new vault, plus gas
@@ -72,7 +73,7 @@ export function VaultClient() {
               <div key={v.id} data-vault={v.id}>
                 <VaultCard
                   vault={v}
-                  kit={kits.find((k) => k.id === v.id)}
+                  kit={kitFor(kits, v)}
                   onChange={() => {
                     refresh();
                     reload();
@@ -116,6 +117,9 @@ function CreateForm({
       if (!from) throw new Error("Connect Adena first.");
       const salt = newSalt();
       const commitment = await vaultCommitment(email, salt);
+      // Keep the salt before signing: if the read-back below fails, the vault
+      // list still finds this kit by its commitment.
+      saveKit({ id: 0, salt, email: normEmail(email), commitment });
       await call({ func: "CreateVault", args: [commitment, String(delay)], send: ugnot, pkg: config.vaultPkg });
       let found: Vault | undefined;
       for (let i = 0; i < 10 && !found; i++) {
@@ -123,8 +127,8 @@ function CreateForm({
         found = mine.find((v) => v.commitment === commitment);
         if (!found) await new Promise((r) => setTimeout(r, 1500));
       }
-      if (!found) throw new Error("The vault was created, but could not be read back yet. Reload in a moment.");
-      const kit = { id: found.id, salt, email: normEmail(email) };
+      if (!found) throw new Error("The vault was created, but could not be read back yet. Reload in a moment; its recovery kit is saved in this browser.");
+      const kit = { id: found.id, salt, email: normEmail(email), commitment };
       saveKit(kit);
       onCreated(kit);
     } catch (e) {
@@ -156,13 +160,13 @@ function CreateForm({
           </Notice>
         )}
         <Button onClick={submit} disabled={!valid || busy}>
-          {busy ? <Spinner /> : <VaultIcon size={18} className="text-white" />} {address ? "Open vault" : "Connect & open vault"}
+          {busy ? <Spinner /> : <VaultIcon size={18} className="text-paper" />} {address ? "Open vault" : "Connect & open vault"}
         </Button>
         {error && <Notice kind="error">{error}</Notice>}
       </Card>
       <div className="space-y-4 text-sm text-ink-soft">
         <div className="flex justify-center">
-          <VaultIcon size={120} className="text-ink drop-shadow-[0_12px_18px_rgba(90,40,10,.2)]" />
+          <Seal label="VAULT" tier="wax" size={150} className="drop-shadow-[0_14px_24px_rgba(0,0,0,.5)]" />
         </div>
         <p>
           <b className="text-ink">On chain:</b> the balance, the delay and{" "}
@@ -173,8 +177,8 @@ function CreateForm({
           it in your inbox is fine.
         </p>
         <p>
-          <b className="text-ink">To recover:</b> from a new wallet, email yourself <code className="font-mono">cachet:&lt;new wallet&gt;</code>{" "}
-          and submit it with the kit. The vault moves when the delay ends, unless this wallet cancels.
+          <b className="text-ink">To recover:</b> from a new wallet, send an email from the recovery address with the subject{" "}
+          <code className="font-mono">cachet:&lt;new wallet&gt;</code> and submit it with the kit. The vault moves when the delay ends, unless this wallet cancels.
         </p>
       </div>
     </div>
@@ -203,26 +207,26 @@ function KitCard({ kit, fresh, onClose }: { kit: LocalKit; fresh?: boolean; onCl
           browser too.
         </Notice>
       )}
-      <div className="flex items-center gap-2 rounded-xl border border-line bg-white p-2">
+      <div className="flex items-center gap-2 rounded-xl border border-line bg-paper-2 p-2">
         <code className="flex-1 truncate px-2 font-mono text-sm">{code}</code>
         <CopyButton text={code} label="Copy kit" />
       </div>
       <div className="flex flex-wrap gap-3">
         <a
-          className="rounded-xl bg-wax px-5 py-2.5 font-medium text-white hover:bg-wax-dark"
+          className="rounded-xl bg-wax px-5 py-2.5 font-medium text-paper hover:bg-wax-dark"
           href={`mailto:${encodeURIComponent(kit.email)}?subject=${encodeURIComponent(`Cachet vault #${kit.id} recovery kit`)}&body=${encodeURIComponent(body)}`}
         >
           Email the kit to {kit.email}
         </a>
         <a
-          className="rounded-xl border border-line bg-white px-5 py-2.5"
+          className="rounded-xl border border-line bg-paper-2 px-5 py-2.5"
           download={`cachet-vault-${kit.id}-kit.txt`}
           href={`data:text/plain;charset=utf-8,${encodeURIComponent(body)}`}
         >
           Download as file
         </a>
         {onClose && (
-          <button className="rounded-xl border border-line bg-white px-5 py-2.5" onClick={onClose}>
+          <button className="rounded-xl border border-line bg-paper-2 px-5 py-2.5" onClick={onClose}>
             Done
           </button>
         )}
@@ -311,7 +315,7 @@ function VaultCard({ vault: v, kit, onChange }: { vault: Vault; kit?: LocalKit; 
         </Button>
       </div>
 
-      <details className="rounded-xl border border-line bg-white/60 px-4 py-3">
+      <details className="rounded-xl border border-line bg-paper-2/60 px-4 py-3">
         <summary className="cursor-pointer text-sm font-medium">Change recovery email</summary>
         <div className="mt-3 flex flex-wrap items-end gap-3">
           <Field label="New recovery email">
@@ -323,8 +327,9 @@ function VaultCard({ vault: v, kit, onChange }: { vault: Vault; kit?: LocalKit; 
             onClick={() =>
               run("email", async () => {
                 const salt = newSalt();
-                await call({ func: "SetEmail", args: [String(v.id), await vaultCommitment(newEmail, salt)], pkg: config.vaultPkg });
-                const k = { id: v.id, salt, email: normEmail(newEmail) };
+                const commitment = await vaultCommitment(newEmail, salt);
+                await call({ func: "SetEmail", args: [String(v.id), commitment], pkg: config.vaultPkg });
+                const k = { id: v.id, salt, email: normEmail(newEmail), commitment };
                 saveKit(k);
                 setShowKit(k);
               })
