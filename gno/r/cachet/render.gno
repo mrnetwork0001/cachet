@@ -72,7 +72,7 @@ func renderHome() string {
 
 	b.WriteString("## How it works\n\n")
 	b.WriteString("1. **Send** GNOT to `friend@example.com`. Only a salted hash of the address goes on chain; the salt rides in the claim link.\n")
-	b.WriteString("2. **Prove** the mailbox: email yourself with the subject `cachet:<your g1 address>` and drop the `.eml` into the web app. Only the signed headers are sent; the body never leaves your browser.\n")
+	b.WriteString("2. **Prove** the mailbox: send an email from it (Bcc to another inbox you own) with the subject `cachet:<your g1 address>` and drop the `.eml` into the web app. Only the signed headers are sent; the body never leaves your browser.\n")
 	b.WriteString("3. **Claim** the drop, or a **domain badge** that any realm can check with `cachet.HasDomain(addr, \"mit.edu\")`.\n\n")
 
 	b.WriteString("## Live\n\n")
@@ -84,7 +84,7 @@ func renderHome() string {
 		b.WriteString("## Recent\n\n")
 		for i := len(feed) - 1; i >= 0 && i >= len(feed)-10; i-- {
 			a := feed[i]
-			b.WriteString("- " + kindIcon(a.Kind) + " " + a.Text + " · " + ago(a.Time) + "\n")
+			b.WriteString("- " + a.Text + " · " + ago(a.Time) + "\n")
 		}
 		b.WriteString("\n")
 	}
@@ -104,22 +104,6 @@ func renderHome() string {
 	b.WriteString("- [Get a domain badge](" + WebApp + "/badge)\n")
 	b.WriteString("- [Verify any .eml (free)](" + WebApp + "/verify)\n")
 	return b.String()
-}
-
-func kindIcon(kind string) string {
-	switch kind {
-	case "drop":
-		return "✉️"
-	case "claim":
-		return "🔓"
-	case "refund":
-		return "↩️"
-	case "badge":
-		return "🔏"
-	case "key":
-		return "🔑"
-	}
-	return "•"
 }
 
 func ago(t int64) string {
@@ -155,7 +139,7 @@ func renderDrop(idStr string) string {
 	b.WriteString("# Drop #" + idStr + "\n\n" + nav())
 	b.WriteString(svgImage("envelope", envelopeSVG(gnot(d.Amount), d.Status)) + "\n\n")
 	if d.Memo != "" {
-		b.WriteString("> " + strings.ReplaceAll(d.Memo, "\n", " ") + "\n\n")
+		b.WriteString("> " + md(strings.ReplaceAll(d.Memo, "\n", " ")) + "\n\n")
 	}
 	b.WriteString("| | |\n|---|---|\n")
 	b.WriteString("| Amount | " + gnot(d.Amount) + " |\n")
@@ -196,10 +180,23 @@ func renderBadge(addrStr string) string {
 	return b.String()
 }
 
+// md escapes user text (memos, URL paths) so gnoweb shows it as plain text:
+// no links, images or headings that the realm did not write.
+func md(s string) string {
+	var b strings.Builder
+	for _, r := range s {
+		if strings.ContainsRune("\\`*_{}[]()<>#+-.!|~", r) {
+			b.WriteByte('\\')
+		}
+		b.WriteRune(r)
+	}
+	return b.String()
+}
+
 func renderDomain(domain string) string {
 	domain = strings.ToLower(domain)
 	var b strings.Builder
-	b.WriteString("# @" + domain + "\n\n" + nav())
+	b.WriteString("# @" + md(domain) + "\n\n" + nav())
 	set, ok := byDomain.Get(domain).(*avl.Tree)
 	if !ok {
 		b.WriteString("No verified addresses yet.\n")
@@ -246,6 +243,9 @@ func renderDocs() string {
 	b.WriteString("| `DomainOf(addr)` | the verified domain, or \"\" |\n")
 	b.WriteString("| `BadgeTier(addr)` | \"seeded\", \"witnessed\" or \"dnssec\" |\n")
 	b.WriteString("| `BadgeSince(addr)` | unix time of the claim |\n")
+	b.WriteString("| `BadgeMailbox(addr)` | opaque mailbox ID: rate-limit per person, not per address |\n")
+	b.WriteString("| `DomainCount(\"mit.edu\")` | how many addresses hold that domain |\n")
+	b.WriteString("| `KeyTier(\"gmail.com/20260707\")` | tier of an active key, as `VerifyHeaders` names it |\n")
 	b.WriteString("| `VerifyHeaders(headers)` | check any DKIM header block, no state change |\n\n")
 	b.WriteString("Want the verifier alone? Import the pure package `gno.land/p/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/dkim` ")
 	b.WriteString("and call `dkim.Verify(headers, lookup)` with your own key lookup.\n\n")
