@@ -12,6 +12,11 @@ DKIM signatures, verified inside GnoVM: no oracle, no bot, no backend.
 | Recovery vault | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/vault |
 | Email-oracle escrow | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/escrow |
 | Chain | Gno.land Onyx testnet (`onyx-1`) |
+| Mainnet (`gnoland-1`) | `gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/cachet`, deployed with the same key once mainnet GNOT arrives |
+
+**Status.** Deployed code can't be changed, so the Onyx realms run the code from
+before the final audit. Mainnet is deployed from this repository's current code,
+which adds the audit fixes listed under [Threat model](#threat-model).
 
 ## Why
 
@@ -21,7 +26,7 @@ they publish the public key in DNS. Cachet checks that signature on chain. That
 means:
 
 - **An inbox becomes a wallet you can pay.** Send 5 GNOT to `friend@uni.edu`.
-  They don't need a wallet yet. They claim it by emailing themselves once.
+  They don't need a wallet yet. They claim it by sending one email from that inbox.
 - **A domain becomes a credential any realm can check.** Prove you control an
   `@mit.edu` mailbox once; afterwards any realm can call
   `cachet.HasDomainSuffix(addr, ".edu")`.
@@ -30,11 +35,12 @@ means:
 
 | Feature | Page | What it does |
 | --- | --- | --- |
-| **Email drops** | `/send` | Pay any inbox. The recipient claims by emailing themselves once. |
+| **Email drops** | `/send` | Pay any inbox. The recipient claims by sending one email from that inbox. |
 | **Email airdrop** | `/send/airdrop` | Paste a list of emails and amounts; up to 20 drops per Adena approval, one claim link each. |
 | **Domain badges** | `/badge` | Prove `@company.com` once; any realm checks `cachet.HasDomain(addr, "company.com")`. |
+| **Edu faucet** | `/faucet` | 1 GNOT a week for holders of a university badge (`.edu`, `.ac.uk`, `.edu.au`, `.ac.jp`), built on `cachet.HasDomainSuffix`. |
 | **Verification pages** | `/id/<addr>` | A public page per address with a share image and an embeddable seal (`/id/<addr>/seal.svg`) drawn live from the chain. |
-| **Recovery vault** | `/vault` | GNOT you can recover with your inbox: from a new wallet, email yourself and the vault moves after a delay you chose, unless the old wallet cancels. |
+| **Recovery vault** | `/vault` | GNOT you can recover with your inbox: from a new wallet, send one email from your recovery address and the vault moves after a delay you chose, unless the old wallet cancels. |
 | **Email-oracle escrow** | `/escrow` | Lock a bounty that pays out when a DKIM-signed email proves the event, e.g. GitHub's "Merged #42 into main". The body hash is verified too. |
 
 ## Try it in 60 seconds
@@ -45,9 +51,11 @@ means:
    have (Gmail: ⋮ → *Download message*). The signature is checked twice: in
    your browser, and on chain via a free query. Press **Flip one byte** and both
    checks fail.
-3. Open [/badge](https://cachet-dkim.vercel.app/badge). Email yourself with the
-   subject it shows (`cachet:<your address>`), download that email, and drop it
-   in. You get a domain badge with an SVG seal on gnoweb.
+3. Open [/badge](https://cachet-dkim.vercel.app/badge). From the inbox you want
+   to prove, send an email with the subject it shows (`cachet:<your address>`) to
+   **another** inbox you own, in Bcc. Download it there and drop it in. (Gmail
+   doesn't sign mail you send to your own address, so that copy can't be
+   verified.) You get a domain badge with an SVG seal on gnoweb.
 4. Open [/send](https://cachet-dkim.vercel.app/send) and send 1 GNOT to a friend's
    email. Share the link and watch them claim it.
 
@@ -61,7 +69,7 @@ sequenceDiagram
     participant M as Mail provider
     S->>R: CreateDrop(sha256("cachet-drop:v1:" + email + ":" + salt)) + GNOT
     S-->>C: link /claim/<id>#<salt> (the salt never touches a server)
-    C->>M: email to self, Subject "cachet:<wallet address>"
+    C->>M: email from that inbox (Bcc to another), Subject "cachet:<wallet address>"
     M-->>C: message signed with DKIM
     Note over C: browser strips the body and unsigned headers,<br/>checks the signature locally, shows what will be sent
     C->>R: ClaimDrop(id, salt, signed headers)
@@ -90,10 +98,15 @@ registered on chain with a visible trust tier:
 | `dnssec` | Proven from the DNSSEC chain of trust (roadmap) | anyone |
 
 Every badge records which key and tier it used, so a consumer can require, for
-example, `BadgeTier(addr) != "witnessed"`.
+example, `BadgeTier(addr) != "witnessed"`. Nobody can propose a witnessed key
+for a domain that already has seeded keys (gmail.com, github.com, …), and the
+escrow and the edu faucet accept only `seeded` and `dnssec` keys, because they
+move funds on a proof.
 
 **The edu faucet** (`r/edufaucet`) is a working consumer: 1 GNOT a week to any
-address with a `.edu`, `.ac.uk`, `.edu.au` or `.ac.jp` badge.
+address with a `.edu`, `.ac.uk`, `.edu.au` or `.ac.jp` badge. The weekly limit
+is per mailbox (`BadgeMailbox`), since one inbox can move its badge to a new
+address.
 
 ## Integrate in two lines
 
@@ -142,20 +155,20 @@ a transaction.
 
 Verification gas is from the `p/dkim` benchmarks. The rest was measured on a
 local gno 1.8.1 node, whose stdlibs are byte-identical to Onyx's, and checked
-on Onyx itself by `web/e2e/onyx.mjs`: `CreateDrop` 8.1 M, `CreateVault` 6.6 M,
-`Deposit` 5.4 M, `Withdraw` 5.2 M, `CreateEscrow` 9.1 M.
+on Onyx itself by `web/e2e/onyx.mjs` (Dec 15, 2026): `CreateDrop` 9.6 M,
+`CreateVault` 6.7 M, `Deposit` 5.6 M, `Withdraw` 5.5 M, `CreateEscrow` 9.6 M.
 
 | Operation | Gas | Storage deposit |
 | --- | --- | --- |
 | Verify RSA-2048 (stripped headers) | ≈ 9.4 M | — |
 | Verify Ed25519 | ≈ 6.3 M | — |
-| `ClaimBadge` | ≈ 26 M | ≈ 0.64 GNOT |
+| `ClaimBadge` | ≈ 27 M | ≈ 0.64 GNOT |
 | `ClaimDrop` | ≈ 27 M | ≈ 0.02 GNOT |
-| `CreateDrop` | ≈ 13 M | ≈ 0.35 GNOT |
+| `CreateDrop` | ≈ 10–14 M | ≈ 0.35 GNOT |
 | `ProposeKey` | ≈ 17 M | ≈ 0.46 GNOT |
 | Airdrop, 20 `CreateDrop` in one tx | ≈ 50–64 M | ≈ 0.35 GNOT each |
-| `CreateVault` / `StartRecovery` | ≈ 7–10 M / ≈ 31 M | — |
-| `CreateEscrow` / `Release` (10 KB body) | ≈ 9 M / ≈ 34 M | — |
+| `CreateVault` / `StartRecovery` | ≈ 7–10 M / ≈ 32 M | — |
+| `CreateEscrow` / `Release` (10 KB body) | ≈ 10–13 M / ≈ 35 M | — |
 | Deploy `p/dkim` / `r/cachet` (Onyx) | 116 M / 90 M | 7.4 / 11.3 GNOT |
 | Deploy `r/vault` / `r/escrow` (Onyx) | 41 M / 59 M | ≈ 7.1 GNOT together |
 
@@ -172,14 +185,16 @@ and a GitHub-sized body costs ≈ 34 M gas instead of 600 M+.
 
 | Threat | Defense |
 | --- | --- |
-| A copied email or transaction is replayed by another address | The signed Subject must contain `cachet:<caller address>` |
+| A copied email or transaction is replayed by another address | The signed Subject must be exactly `cachet:<caller address>` |
+| An auto-reply or reply ("Re: cachet:g1attacker") from the victim's inbox | Same: a Subject that merely contains the address is refused |
 | Front-running a claim from the mempool | Same: the proof only works for the address it names |
 | Header injection (an extra From above the signed one) | Bottom-up instance selection; exactly one From header allowed |
 | Altering an unsigned header | Only signed header values are ever read |
 | `l=` body-length tricks | Drops, badges and the vault never use the body; the escrow refuses `l=` signatures and checks `bh=` |
 | A comment imitating a GitHub merge notification | Escrow conditions can require the signed Message-ID (`/issue_event/`), which comments don't have |
+| A look-alike repository (`xacme/widgets` merging a PR titled "[acme/widgets]") | The GitHub template anchors the Message-ID at its start: `<acme/widgets/pull/7/issue_event/` |
 | A hacked inbox draining a vault | Recovery waits out a 1–30 day delay during which the owner can cancel |
-| A fake key in the registry | Tiers (seeded / witnessed with bond and dispute / dnssec), shown on every badge |
+| A fake key in the registry | Tiers (seeded / witnessed with bond and dispute / dnssec), shown on every badge; no witnessed keys for seeded domains; the escrow and the edu faucet pay out only on seeded or dnssec keys |
 | Weak crypto | No `rsa-sha1`, no keys under 1024 bits, exact PKCS#1 v1.5 padding |
 | Guessing who a drop is for | Only `sha256(prefix + email + 128-bit salt)` is stored |
 | Key rotation | Keys are indexed by (domain, selector); badges remember which key they used |
@@ -197,6 +212,16 @@ and a GitHub-sized body costs ≈ 34 M gas instead of 600 M+.
   recovery.
 - **DKIM keys rotate.** An email signed with a retired selector fails until the
   new key is registered (anyone can propose it).
+- **Witnessed keys are only as good as their dispute window.** Drops, badges and
+  the vault accept them so that any domain works, not only seeded ones. A fake
+  key that nobody disputes within 24 h could forge mail for its (unseeded)
+  domain. Stealing a drop that way would still need the claim link's secret
+  salt, and a vault recovery can still be cancelled during its delay. The escrow
+  and the edu faucet accept only seeded and DNSSEC keys. A consumer that cares
+  checks `BadgeTier`.
+- **Addresses are matched exactly.** A drop sent to `john.smith@gmail.com` can't
+  be claimed with mail from `johnsmith@gmail.com`; Gmail's dot and `+tag`
+  aliases are not folded. An unclaimed drop goes back to the sender at expiry.
 
 ## Tests
 

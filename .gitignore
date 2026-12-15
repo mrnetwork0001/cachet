@@ -16,3 +16,6 @@ web/out/
 
 .DS_Store
 PLAN.md
+
+# local debug scripts
+web/e2e/.tmp/
