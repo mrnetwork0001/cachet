@@ -144,10 +144,17 @@ const FAQ: [string, React.ReactNode][] = [
   ],
   [
     "Is this live on mainnet?",
-    <>
-      Not yet. Cachet runs on the Gno.land Onyx testnet ({config.chainId}), and test GNOT has no value. Mainnet is the next step after
-      the testnet period.
-    </>,
+    config.testnet ? (
+      <>
+        This site runs on the Gno.land Onyx testnet ({config.chainId}), where test GNOT has no value. The same realms, at the same paths,
+        are also deployed on Gno.land mainnet.
+      </>
+    ) : (
+      <>
+        Yes. This site runs on Gno.land mainnet ({config.chainId}), and the GNOT is real. The same realms, at the same paths, also run on
+        the Onyx testnet for trying things out with free test GNOT.
+      </>
+    ),
   ],
 ];
 
