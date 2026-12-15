@@ -104,7 +104,7 @@ func CreateDrop(cur realm, commitment string, expiresInDays int, memo string) ui
 
 // ClaimDrop pays a drop to the caller. headers is a DKIM-signed email from
 // the recipient to themselves (header section only) whose signed Subject
-// contains "cachet:<caller address>". salt is the one from the claim link.
+// is exactly "cachet:<caller address>". salt is the one from the claim link.
 //
 // The From address becomes public in the transaction data.
 func ClaimDrop(cur realm, id uint64, salt string, headers string) {
@@ -165,7 +165,7 @@ func verifyBound(headers string, addr address) (*dkim.Result, *KeyEntry) {
 		panic("the Subject must be covered by the DKIM signature")
 	}
 	if !subjectNames(subject, addr) {
-		panic("the signed Subject must contain " + SubjectPrefix + addr.String())
+		panic("the signed Subject must be exactly " + SubjectPrefix + addr.String())
 	}
 	stats.Verifications++
 	return res, getKey(res.Sig.Domain, res.Sig.Selector)

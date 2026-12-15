@@ -60,7 +60,7 @@ func newKeyEntry(domain, selector, txt string) *KeyEntry {
 	if !validDomain(domain) {
 		panic("invalid domain")
 	}
-	if selector == "" || len(selector) > 63 || strings.ContainsAny(selector, " /;") {
+	if !validSelector(selector) {
 		panic("invalid selector")
 	}
 	if len(txt) > 2048 {
@@ -110,6 +110,51 @@ func getKey(domain, selector string) *KeyEntry {
 		return nil
 	}
 	return v.(*KeyEntry)
+}
+
+// validSelector accepts what DNS allows in a selector: dot-separated labels of
+// letters, digits, '-' and '_'. Anything else could break the Markdown pages.
+func validSelector(s string) bool {
+	if s == "" || len(s) > 63 || s[0] == '.' || s[len(s)-1] == '.' {
+		return false
+	}
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if !(c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c == '-' || c == '_' || c == '.') {
+			return false
+		}
+	}
+	return true
+}
+
+// hasAdminKey reports whether domain, a parent of it or a subdomain of it has
+// a seeded or DNSSEC key that is not revoked. Such a domain is managed from
+// DNS: nobody may add a witnessed key in its tree, or an unwatched proposal
+// could start forging its mail (a parent key signs for every subdomain, and a
+// subdomain badge passes HasDomain for the parent).
+func hasAdminKey(domain string) bool {
+	found := false
+	keys.Iterate("", "", func(_ string, v any) bool {
+		k := v.(*KeyEntry)
+		if k.Status == KeyRevoked || (k.Tier != TierSeeded && k.Tier != TierDNSSEC) {
+			return false
+		}
+		d := k.Domain
+		found = d == domain || strings.HasSuffix(domain, "."+d) || strings.HasSuffix(d, "."+domain)
+		return found
+	})
+	return found
+}
+
+// KeyTier returns the tier of an active key ("domain/selector", as
+// VerifyHeaders returns it), or "" if it is unknown or not active. Realms
+// that move funds on a proof should accept only "seeded" and "dnssec".
+func KeyTier(key string) string {
+	v := keys.Get(strings.ToLower(key))
+	if v == nil || v.(*KeyEntry).Status != KeyActive {
+		return ""
+	}
+	return v.(*KeyEntry).Tier
 }
 
 func mustKey(domain, selector string) *KeyEntry {
@@ -181,6 +226,9 @@ func ProposeKey(cur realm, domain, selector, txt string) {
 	k := newKeyEntry(domain, selector, txt)
 	if old := getKey(k.Domain, k.Selector); old != nil && old.Status != KeyRevoked {
 		panic("key already registered")
+	}
+	if hasAdminKey(k.Domain) {
+		panic(k.Domain + " or a domain above or below it has keys seeded from DNS; ask the registry admin to add this selector")
 	}
 	k.Tier, k.Status = TierWitnessed, KeyPending
 	k.Proposer, k.Bond, k.ProposedAt = cur.Previous().Address(), ProposalBond, now()

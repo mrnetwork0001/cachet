@@ -23,8 +23,8 @@ import (
 	"gno.land/p/nt/avl/v0"
 )
 
-// SubjectPrefix is what the signed Subject must contain, followed directly by
-// the caller's address.
+// SubjectPrefix, followed directly by the caller's address, is what the
+// signed Subject must be.
 const SubjectPrefix = "cachet:"
 
 var (
@@ -175,6 +175,10 @@ func mailboxID(email string) string {
 }
 
 // subjectNames reports whether the signed subject binds the proof to addr.
+// The subject (already unfolded and trimmed) must be exactly
+// "cachet:<addr>": a reply or an auto-reply ("Re: cachet:g1…",
+// "Automatic reply: cachet:g1…") to a message someone else wrote must not
+// count as a proof from the mailbox that sent it.
 func subjectNames(subject string, addr address) bool {
-	return strings.Contains(subject, SubjectPrefix+addr.String())
+	return strings.ToLower(subject) == SubjectPrefix+addr.String()
 }

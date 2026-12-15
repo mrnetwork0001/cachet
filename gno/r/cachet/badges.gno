@@ -38,7 +38,7 @@ func getBadge(addr address) *Badge {
 
 // ClaimBadge records the caller's email domain. headers is a DKIM-signed
 // email from the caller to themselves (header section only) whose signed
-// Subject contains "cachet:<caller address>", sent within MaxEmailAge.
+// Subject is exactly "cachet:<caller address>", sent within MaxEmailAge.
 //
 // Claiming again replaces the old badge (after a job change, say). A mailbox
 // backs one address at a time: claiming it for a new address removes the
@@ -156,6 +156,16 @@ func DomainOf(addr address) string {
 func BadgeTier(addr address) string {
 	if b := getBadge(addr); b != nil {
 		return b.Tier
+	}
+	return ""
+}
+
+// BadgeMailbox returns an opaque ID of the mailbox behind addr's badge, or "".
+// A mailbox backs one badge at a time but can move it to a new address, so a
+// realm that rate-limits per person should key on this, not on the address.
+func BadgeMailbox(addr address) string {
+	if b := getBadge(addr); b != nil {
+		return b.MailboxID
 	}
 	return ""
 }

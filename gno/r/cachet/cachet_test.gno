@@ -108,10 +108,12 @@ func TestBadgeFlow(cur realm, t *testing.T) {
 	uassert.Equal(t, "mail.example.com", DomainOf(vecBob))
 	uassert.True(t, HasDomain(vecBob, "example.com"))
 
-	// Ed25519-signed proof, mixed-case From, "Fwd:" subject.
+	// A forwarded or replied-to message ("Fwd: cachet:g1… (claim)") is not a
+	// proof: an auto-reply to a stranger's message would otherwise count.
 	testing.SetRealm(testing.NewUserRealm(vecAlice))
-	ClaimBadge(cross(cur), vecMail["alice_upper"])
+	uassert.AbortsContains(t, cur, "signed Subject must be exactly", func() { ClaimBadge(cross(cur), vecMail["alice_upper"]) })
 	uassert.Equal(t, "example.com", DomainOf(vecAlice))
+	// Ed25519-signed proof.
 	ClaimBadge(cross(cur), vecMail["alice_ed25519"])
 	uassert.Equal(t, "example.com/ed", getBadge(vecAlice).KeyRef)
 	uassert.Equal(t, 2, badges.Size())
@@ -127,7 +129,7 @@ func TestBadgeAttacks(cur realm, t *testing.T) {
 
 	// Bob replays Alice's email: the signed Subject names Alice.
 	testing.SetRealm(testing.NewUserRealm(vecBob))
-	uassert.AbortsContains(t, cur, "signed Subject must contain", func() { ClaimBadge(cross(cur), vecMail["alice"]) })
+	uassert.AbortsContains(t, cur, "signed Subject must be exactly", func() { ClaimBadge(cross(cur), vecMail["alice"]) })
 
 	// Alice edits the Subject to her own address: the signature breaks.
 	testing.SetRealm(testing.NewUserRealm(vecAlice))
@@ -195,7 +197,7 @@ func TestDropFlow(cur realm, t *testing.T) {
 	testing.SetRealm(testing.NewUserRealm(vecBob))
 	uassert.AbortsContains(t, cur, "not the drop's recipient", func() { ClaimDrop(cross(cur), id, salt, vecMail["bob"]) })
 	// Bob replays Alice's email.
-	uassert.AbortsContains(t, cur, "signed Subject must contain", func() { ClaimDrop(cross(cur), id, salt, vecMail["alice"]) })
+	uassert.AbortsContains(t, cur, "signed Subject must be exactly", func() { ClaimDrop(cross(cur), id, salt, vecMail["alice"]) })
 
 	// Alice with a wrong salt, then a malformed one.
 	testing.SetRealm(testing.NewUserRealm(vecAlice))
@@ -272,6 +274,19 @@ func TestWitnessedKey(cur realm, t *testing.T) {
 	fund(ProposalBond)
 	uassert.AbortsContains(t, cur, "invalid domain", func() { ProposeKey(cross(cur), "nodot", uni[1], uni[2]) })
 	uassert.AbortsContains(t, cur, "dkim:", func() { ProposeKey(cross(cur), uni[0], uni[1], "v=DKIM1; p=AAAA") })
+	// A domain with seeded keys is managed from DNS: no witnessed selectors for it.
+	uassert.AbortsContains(t, cur, "seeded from DNS", func() { ProposeKey(cross(cur), "Example.com", "extra", uni[2]) })
+	// Nor below it (a subdomain badge passes HasDomain for the parent) ...
+	uassert.AbortsContains(t, cur, "seeded from DNS", func() { ProposeKey(cross(cur), "evil.example.com", "s1", uni[2]) })
+	// ... nor above it (a parent key would sign for the seeded subdomain).
+	seededSub := newKeyEntry("cs.parent-test.org", "s1", uni[2])
+	seededSub.Tier, seededSub.Status = TierSeeded, KeyActive
+	putKey(seededSub)
+	uassert.AbortsContains(t, cur, "seeded from DNS", func() { ProposeKey(cross(cur), "parent-test.org", "s1", uni[2]) })
+	// Selectors are DNS labels only, so they can't break the Markdown pages.
+	for _, sel := range []string{"x`|**urgent**", "a[b](c)", "a b", "a/b", ".lead", "trail."} {
+		uassert.AbortsContains(t, cur, "invalid selector", func() { ProposeKey(cross(cur), uni[0], sel, uni[2]) })
+	}
 	ProposeKey(cross(cur), uni[0], uni[1], uni[2])
 	noSend()
 	uassert.AbortsContains(t, cur, "already registered", func() {
@@ -294,6 +309,11 @@ func TestWitnessedKey(cur realm, t *testing.T) {
 	ClaimBadge(cross(cur), vecMail["carol_edu"])
 	uassert.Equal(t, "cs.uni.edu", DomainOf(vecCarol))
 	uassert.Equal(t, TierWitnessed, BadgeTier(vecCarol))
+	uassert.Equal(t, TierWitnessed, KeyTier("UNI.edu/S1"))
+	uassert.Equal(t, TierSeeded, KeyTier("example.com/rsa2048"))
+	uassert.Equal(t, "", KeyTier("nosuch.example/x"))
+	uassert.Equal(t, 64, len(BadgeMailbox(vecCarol)))
+	uassert.Equal(t, "", BadgeMailbox(vecBob))
 	uassert.True(t, HasDomainSuffix(vecCarol, ".edu"))
 	uassert.True(t, HasDomain(vecCarol, "uni.edu"))
 }
@@ -387,4 +407,9 @@ func TestGnot(t *testing.T) {
 	uassert.Equal(t, "0.01 GNOT", gnot(10_000))
 	uassert.Equal(t, "2.5 GNOT", gnot(2_500_000))
 	uassert.Equal(t, "0.000001 GNOT", gnot(1))
+}
+
+func TestMarkdownEscape(t *testing.T) {
+	uassert.Equal(t, `\[click\]\(https://evil\.example\)`, md("[click](https://evil.example)"))
+	uassert.Equal(t, `\#\# hi \!\[x\]\(y\)`, md("## hi ![x](y)"))
 }
