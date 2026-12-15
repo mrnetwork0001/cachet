@@ -21,10 +21,10 @@ export const OWNER = {
   password: readFileSync(`${homedir()}/.cachet/deployer.password`, "utf8"),
 };
 export const TESTER = {
-  addr: "g1q3xv8kdjl47arry0tgn9uwyqksxuhvs70xc7lc",
-  key: "vault-tester",
+  addr: process.env.TESTER_ADDR ?? "g1q3xv8kdjl47arry0tgn9uwyqksxuhvs70xc7lc",
+  key: process.env.TESTER_KEY ?? "vault-tester",
   home: process.env.TESTER_HOME,
-  password: process.env.TESTER_PASSWORD ?? "testpass",
+  password: process.env.TESTER_PASSWORD_FILE ? readFileSync(process.env.TESTER_PASSWORD_FILE, "utf8") : (process.env.TESTER_PASSWORD ?? "testpass"),
 };
 
 export const gas = {}; // func -> max gas used per message
