@@ -58,8 +58,9 @@ export const TEMPLATES: Template[] = [
       domain: "github.com",
       from: "notifications@github.com",
       // Comments on the PR share its Subject; only the merge event's Message-ID has /issue_event/.
+      // The leading "<" anchors the owner: "<xacme/widgets/…" does not contain "<acme/widgets/…".
       subject: [`[${repo}]`, `(PR #${pr})`],
-      messageId: `${repo}/pull/${pr}/issue_event/`,
+      messageId: `<${repo}/pull/${pr}/issue_event/`,
       body: `Merged #${pr} into`,
     }),
   },

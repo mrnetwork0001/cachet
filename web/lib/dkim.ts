@@ -85,6 +85,10 @@ export function value(h: Header): string {
 
 /** Splits a message (or header section) into raw header fields; stops at the first empty line. */
 export function parseHeaders(msg: string): Header[] {
+  // Only the header section counts toward the limit: a whole .eml with a large
+  // body (attachments, HTML, an image signature) is fine.
+  const sep = /\r?\n\r?\n/.exec(msg);
+  if (sep) msg = msg.slice(0, sep.index + sep[0].length);
   if (msg.length > 2 * MAX_HEADER_BLOCK) throw new DkimError("dkim: header block too large");
   if (/(^|[^\r])\n/.test(msg) || /\r(?!\n)/.test(msg)) msg = normalizeCRLF(msg);
   const hs: Header[] = [];

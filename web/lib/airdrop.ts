@@ -33,10 +33,14 @@ export function parseRecipients(text: string, defaultGnot: number): Row[] {
       email = parts[0];
       cells.push(...parts.slice(1));
     }
-    const amountCell = cells.slice(1).find((c) => !c.includes("@") && !c.includes("<"));
+    const rest = cells.slice(1).filter((c) => !c.includes("@") && !c.includes("<"));
+    const numbers = rest.filter((c) => /^\d[\d.]*\s*(gnot)?$/i.test(c));
+    const amountCell = numbers[0] ?? rest[0];
     const amount = amountCell === undefined ? defaultGnot : Number(amountCell.replace(/gnot$/i, "").trim());
     const r: Row = { line: i + 1, email: normEmail(email), amount };
     if (!isEmail(email)) r.error = "not an email address";
+    // "1,5" or "1,000" split on the comma into two numbers: refuse to guess.
+    else if (numbers.length > 1) r.error = "two numbers on this line: write amounts with a dot (1.5) and no thousands separator";
     else if (!Number.isFinite(amount) || amount < 0.01) r.error = "amount must be at least 0.01 GNOT";
     else if (seen.has(r.email)) r.error = `duplicate of line ${seen.get(r.email)}`;
     if (!r.error) seen.set(r.email, r.line);

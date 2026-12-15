@@ -41,3 +41,12 @@ test("chunks and csv", () => {
   assert.deepEqual(chunks([1, 2, 3, 4, 5], 2), [[1, 2], [3, 4], [5]]);
   assert.equal(toCsv(["a", "b"], [["x,y", 'say "hi"']]), 'a,b\n"x,y","say ""hi"""\n');
 });
+
+test("decimal commas and thousands separators are refused, not misread", () => {
+  const rows = parseRecipients("a@b.co, 1,5\nc@d.co, 1,000\ne@f.co\t2,5\ng@h.co, 2, Gina\ni@j.co; 0.5", 1);
+  const two = "two numbers on this line: write amounts with a dot (1.5) and no thousands separator";
+  assert.deepEqual(
+    rows.map((r) => r.error ?? r.amount),
+    [two, two, two, 2, 0.5],
+  );
+});

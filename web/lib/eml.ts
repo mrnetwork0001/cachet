@@ -39,7 +39,7 @@ export function chooseSignature(hs: Header[], isKnown: (keyId: string) => boolea
     }
   }
   if (cands.length === 0) {
-    throw new DkimError("This email has no usable DKIM-Signature. Was it downloaded with all headers (\"Show original\")?");
+    throw new DkimError("This email has no DKIM signature. If you sent it to your own address, your provider may never have signed it: send it to another inbox you own (in Bcc) and download it from there. Otherwise, download it with all headers (\"Show original\").");
   }
   const known = cands.find((c) => isKnown(`${c.sig.domain}/${c.sig.selector.toLowerCase()}`));
   if (known) return known;

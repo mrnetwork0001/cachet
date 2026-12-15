@@ -24,6 +24,7 @@ export async function abciQuery(path: string, data: string, rpc = config.rpc): P
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "abci_query", params: { path, data: b64(data) } }),
+    signal: AbortSignal.timeout(20_000), // a stalled RPC shows an error instead of loading forever
   });
   if (!res.ok) throw new QueryError(`RPC ${res.status}`);
   const j = await res.json();

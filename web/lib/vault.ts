@@ -43,7 +43,15 @@ export const getVaultStats = () => q<VaultStats>("StatsJSON()");
 
 // Kits this browser created, so the owner can copy them again later.
 const KEY = "cachet.vaultkits.v1";
-export type LocalKit = { id: number; salt: string; email: string };
+// commitment ties a kit to the vault's current email; a kit saved before the
+// vault was read back has id 0 until the list finds its commitment.
+export type LocalKit = { id: number; salt: string; email: string; commitment?: string };
+
+/** The kit for v: matched by id, or by commitment for one saved before signing. */
+export function kitFor(kits: LocalKit[], v: { id: number; commitment: string }): LocalKit | undefined {
+  const k = kits.find((k) => k.commitment === v.commitment) ?? kits.find((k) => k.id === v.id && !k.commitment);
+  return k && { ...k, id: v.id };
+}
 
 export function loadKits(): LocalKit[] {
   try {
@@ -54,6 +62,6 @@ export function loadKits(): LocalKit[] {
 }
 
 export function saveKit(k: LocalKit) {
-  const all = loadKits().filter((x) => x.id !== k.id);
+  const all = loadKits().filter((x) => !(k.commitment && x.commitment === k.commitment) && !(k.id && x.id === k.id));
   localStorage.setItem(KEY, JSON.stringify([k, ...all]));
 }
