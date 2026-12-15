@@ -1,5 +1,6 @@
 "use client";
 
+import { byteLen } from "@/lib/text";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -13,7 +14,6 @@ import { formatGnot } from "@/lib/gno";
 import { isAddress } from "@/lib/profile";
 
 const DEPOSIT = 600_000; // ugnot: storage deposit plus gas, roughly
-const unixNow = () => Math.floor(Date.now() / 1000);
 
 export function EscrowClient() {
   return (
@@ -62,7 +62,7 @@ function CreateForm() {
   const d = Math.floor(Number(days));
   const condOk =
     !!cond && /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(cond.domain) && (cond.subject.length > 0 || !!cond.messageId || !!cond.body);
-  const valid = condOk && isAddress(payee.trim()) && ugnot >= 10_000 && d >= 1 && d <= 365 && shownTitle.length <= 140;
+  const valid = condOk && isAddress(payee.trim()) && ugnot >= 10_000 && d >= 1 && d <= 365 && byteLen(shownTitle) <= 140;
 
   const submit = async () => {
     if (!cond) return;
@@ -71,8 +71,9 @@ function CreateForm() {
     try {
       const from = address ?? (await connect());
       if (!from) throw new Error("Connect Adena first.");
-      const started = unixNow() - 120;
       const p = payee.trim();
+      // The new escrow is the matching one that wasn't there before: no reliance on the local clock.
+      const before = new Set((await getEscrowsFor(from).catch(() => [] as Escrow[])).map((e) => e.id));
       await call({
         func: "CreateEscrow",
         args: [p, shownTitle, cond.domain, cond.from, cond.subject.join("\n"), cond.messageId, cond.body, String(d)],
@@ -83,9 +84,9 @@ function CreateForm() {
       for (let i = 0; i < 10 && !found; i++) {
         if (i) await new Promise((r) => setTimeout(r, 1500));
         const mine = await getEscrowsFor(from).catch(() => [] as Escrow[]);
-        found = mine.find((e) => e.funder === from && e.payee === p && e.amount === ugnot && e.createdAt >= started && e.title === shownTitle);
+        found = mine.find((e) => e.funder === from && e.payee === p && e.amount === ugnot && !before.has(e.id) && e.title === shownTitle);
       }
-      if (!found) throw new Error("The escrow was created, but could not be read back yet. It will appear in the list below.");
+      if (!found) throw new Error("The escrow was created, but could not be read back yet. Reload in a moment: it will appear in the list below.");
       router.push(`/escrow/${found.id}`);
     } catch (e) {
       setError((e as Error).message);
@@ -106,7 +107,7 @@ function CreateForm() {
                 setTpl(x.key);
                 setTitle(null);
               }}
-              className={`rounded-xl border px-4 py-3 text-left text-sm ${tpl === x.key ? "border-wax bg-wax/5 ring-2 ring-wax/15" : "border-line bg-white"}`}
+              className={`rounded-xl border px-4 py-3 text-left text-sm ${tpl === x.key ? "border-wax bg-wax/5 ring-2 ring-wax/15" : "border-line bg-paper-2"}`}
             >
               <b className="block">{x.label}</b>
             </button>
@@ -126,7 +127,7 @@ function CreateForm() {
               <textarea className={`${inputCls} h-20`} value={custom.subject} onChange={(e) => setCustom({ ...custom, subject: e.target.value })} />
             </Field>
             <div className="space-y-4">
-              <Field label="Message-ID contains (optional)">
+              <Field label="Message-ID contains (optional)" hint="Start it with < to match from the beginning of the ID, e.g. <owner/repo/">
                 <input className={inputCls} value={custom.messageId} onChange={(e) => setCustom({ ...custom, messageId: e.target.value })} />
               </Field>
               <Field label="Body contains (optional)">
@@ -163,7 +164,7 @@ function CreateForm() {
             <input className={inputCls} type="number" min={1} max={365} value={days} onChange={(e) => setDays(e.target.value)} />
           </Field>
         </div>
-        <Field label="Title (public)" hint={`${shownTitle.length}/140`}>
+        <Field label="Title (public)" hint={`${byteLen(shownTitle)}/140 bytes`}>
           <input className={inputCls} maxLength={140} value={shownTitle} onChange={(e) => setTitle(e.target.value)} />
         </Field>
         <Button onClick={submit} disabled={!valid || busy}>
@@ -230,7 +231,7 @@ function Table({ title, rows, me }: { title: string; rows: Escrow[]; me?: string
   return (
     <section className="space-y-3">
       <h2 className="font-serif text-2xl font-semibold">{title}</h2>
-      <div className="overflow-x-auto rounded-2xl border border-line bg-white/70">
+      <div className="overflow-x-auto rounded-2xl border border-line bg-paper-2/70">
         <table className="w-full text-left text-sm">
           <thead className="text-ink-soft">
             <tr>

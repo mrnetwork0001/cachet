@@ -23,6 +23,7 @@ export function EscrowView({ id }: { id: number }) {
   const { address, connect, refresh } = useWallet();
   const now = useNow();
   const [e, setE] = useState<Escrow | null | undefined>(undefined);
+  const [unreachable, setUnreachable] = useState(false);
   const [tick, setTick] = useState(0);
   const [cand, setCand] = useState<Candidate | null>(null);
   const [verdict, setVerdict] = useState<string | null>(null); // "" = would release
@@ -30,15 +31,21 @@ export function EscrowView({ id }: { id: number }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const validId = Number.isFinite(id) && id >= 1;
   useEffect(() => {
+    if (!validId) return;
     let live = true;
     getEscrow(id)
-      .then((x) => live && setE(x))
-      .catch(() => live && setE(null));
+      .then((x) => {
+        if (!live) return;
+        setE(x);
+        setUnreachable(false);
+      })
+      .catch(() => live && setUnreachable(true)); // the RPC failed: not the same as "doesn't exist"
     return () => {
       live = false;
     };
-  }, [id, tick]);
+  }, [id, tick, validId]);
 
   const load = useCallback(
     async (raw: string) => {
@@ -80,6 +87,9 @@ export function EscrowView({ id }: { id: number }) {
     }
   };
 
+  if (!validId) return <Notice kind="error">That isn&apos;t an escrow number.</Notice>;
+  if (e === undefined && unreachable)
+    return <Notice kind="error">Couldn&apos;t reach the Gno.land RPC to load escrow #{id}. Check your connection and reload.</Notice>;
   if (e === undefined) return <p className="text-ink-soft">Opening the escrow…</p>;
   if (e === null) return <Notice kind="error">Escrow #{id} doesn&apos;t exist.</Notice>;
 
@@ -89,18 +99,18 @@ export function EscrowView({ id }: { id: number }) {
 
   return (
     <div className="space-y-8">
-      <Card className="grid items-center gap-8 md:grid-cols-[auto_1fr]">
-        <Seal label={open ? "G" : e.status === "released" ? "✓" : "↩"} tier={open ? "wax" : e.status === "released" ? "seeded" : "none"} size={150} className="mx-auto" />
-        <div className="space-y-3">
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-wax">Escrow #{e.id}</p>
-          <h1 className="font-serif text-4xl font-semibold">{e.title || "Untitled escrow"}</h1>
+      <Card className="grid items-center gap-8 md:grid-cols-[auto_minmax(0,1fr)]">
+        <Seal label={open ? "OPEN" : e.status === "released" ? "PAID" : "REFUND"} tier={open ? "wax" : e.status === "released" ? "seeded" : "none"} size={150} className="mx-auto" />
+        <div className="min-w-0 space-y-3">
+          <p className="font-mono text-[11px] tracking-[0.16em] text-wax uppercase">Escrow #{e.id}</p>
+          <h1 className="font-serif text-3xl break-words font-semibold tracking-tight sm:text-5xl">{e.title || "Untitled escrow"}</h1>
           <p className="text-2xl">
             <b>{formatGnot(e.amount)}</b>{" "}
             <span className="text-ink-soft">
               {e.status === "open" ? "locked" : e.status === "released" ? "released" : "refunded"}
             </span>
           </p>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+          <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-sm">
             <dt className="text-ink-soft">Pays</dt>
             <dd className="truncate font-mono text-xs leading-5">
               <Link className="underline" href={`/id/${e.payee}`}>
@@ -121,13 +131,13 @@ export function EscrowView({ id }: { id: number }) {
         </div>
       </Card>
 
-      <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
+      <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr] [&>*]:min-w-0">
         <Card className="space-y-3">
           <h2 className="font-serif text-xl font-semibold">Released by an email that is</h2>
           <ul className="space-y-2 text-sm">
             {describe(e.cond).map((s) => (
               <li key={s} className="flex items-start gap-2">
-                <SealCheckIcon size={18} className="mt-0.5 shrink-0" /> <span>{s}</span>
+                <SealCheckIcon size={18} className="mt-0.5 shrink-0" /> <span className="min-w-0 [overflow-wrap:anywhere]">{s}</span>
               </li>
             ))}
           </ul>
