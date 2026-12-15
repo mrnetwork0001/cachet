@@ -229,6 +229,24 @@ cd tools/vectorgen && go run .                          # regenerate vectors
   wallet: a drop, a two-drop airdrop, a vault opened, topped up and emptied, an
   escrow, and the profile, keys and verify pages.
 
+## Deploy
+
+The same key deploys the same paths on both networks. Every step is simulated
+first (free), then paid at the measured gas plus 10%. Packages that already
+exist are skipped, so the scripts are safe to rerun.
+
+```sh
+scripts/deploy.sh                              # Onyx testnet (onyx-1)
+scripts/seed-providers.sh                      # register the provider keys
+
+NETWORK=mainnet scripts/deploy.sh              # Gno.land mainnet (gnoland-1)
+NETWORK=mainnet scripts/seed-providers.sh
+```
+
+The web app reads `NEXT_PUBLIC_NETWORK` (`testnet` or `mainnet`); see
+`web/.env.example`. It is a Next.js app that keeps no server state; Vercel or
+any Node host works.
+
 ## Repository
 
 ```
