@@ -225,7 +225,9 @@ cd tools/vectorgen && go run .                          # regenerate vectors
   `airdrop.mjs` sends 23 drops in two transactions and claims one.
   `profile.mjs` covers verification pages and embeds. `escrow.mjs` checks that
   a comment imitating a merge is refused and that the real notification pays
-  the bounty.
+  the bounty. `onyx.mjs` runs against the live testnet with a separate funded
+  wallet: a drop, a two-drop airdrop, a vault opened, topped up and emptied, an
+  escrow, and the profile, keys and verify pages.
 
 ## Repository
 
@@ -237,7 +239,8 @@ gno/r/vault        email recovery vault
 gno/r/escrow       email-oracle escrow (verifies the body hash)
 web/               Next.js app (no backend; Adena + JSON-RPC)
 tools/vectorgen    test-vector generator (Go, go-msgauth)
-scripts/deploy.sh  idempotent deploy to onyx-1
+scripts/deploy.sh  idempotent deploy to onyx-1, or gnoland-1 with NETWORK=mainnet
+scripts/seed-providers.sh  registers the 11 provider DKIM keys from DNS
 ```
 
 ## Roadmap
