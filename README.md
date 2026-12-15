@@ -141,7 +141,9 @@ a transaction.
 ### Gas
 
 Verification gas is from the `p/dkim` benchmarks. The rest was measured on a
-local gno 1.8.1 node, whose stdlibs are byte-identical to Onyx's.
+local gno 1.8.1 node, whose stdlibs are byte-identical to Onyx's, and checked
+on Onyx itself by `web/e2e/onyx.mjs`: `CreateDrop` 8.1 M, `CreateVault` 6.6 M,
+`Deposit` 5.4 M, `Withdraw` 5.2 M, `CreateEscrow` 9.1 M.
 
 | Operation | Gas | Storage deposit |
 | --- | --- | --- |
@@ -155,6 +157,7 @@ local gno 1.8.1 node, whose stdlibs are byte-identical to Onyx's.
 | `CreateVault` / `StartRecovery` | ≈ 7–10 M / ≈ 31 M | — |
 | `CreateEscrow` / `Release` (10 KB body) | ≈ 9 M / ≈ 34 M | — |
 | Deploy `p/dkim` / `r/cachet` (Onyx) | 116 M / 90 M | 7.4 / 11.3 GNOT |
+| Deploy `r/vault` / `r/escrow` (Onyx) | 41 M / 59 M | ≈ 7.1 GNOT together |
 
 Getting verification from ~52 M down to ~9 M meant working around the
 interpreter's costs. Bytes are sliced, not appended one at a time. Base64 is
