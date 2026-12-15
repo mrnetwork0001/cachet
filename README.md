@@ -267,7 +267,7 @@ scripts/seed-providers.sh  registers the 11 provider DKIM keys from DNS
    can be proven today with `crypto/modexp`.
 2. **P-256 in pure Gno.** This would make `.com` DNSSEC chains trustless.
 3. **zk-email privacy mode.** Claim without revealing the address.
-4. **Email recovery for multisigs**, and a mainnet release.
+4. **Email recovery for multisigs.**
 
 ## License
 
