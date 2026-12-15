@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CheckIcon } from "@/components/Icons";
 
 export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`paper-card p-6 ${className}`}>{children}</div>;
+  return <div className={`paper-card p-5 sm:p-6 ${className}`}>{children}</div>;
 }
 
 export function Button({
@@ -23,16 +23,16 @@ export function Button({
   className?: string;
 }) {
   const styles = {
-    wax: "bg-wax text-white hover:bg-wax-dark shadow-[inset_0_-2px_0_rgba(0,0,0,.25)]",
-    ink: "bg-ink text-paper hover:bg-black",
-    ghost: "border border-line bg-white/70 hover:bg-white",
+    wax: "bg-wax text-paper font-semibold hover:bg-wax-dark",
+    ink: "bg-ink text-paper hover:bg-white",
+    ghost: "border border-line bg-paper-2/70 hover:border-ink-soft",
   }[variant];
   return (
     <button
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${styles} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${styles} ${className}`}
     >
       {children}
     </button>
@@ -49,7 +49,7 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
         setDone(true);
         setTimeout(() => setDone(false), 1500);
       }}
-      className="rounded-lg border border-line bg-white px-3 py-1.5 text-sm hover:bg-paper-2"
+      className="rounded-lg border border-line bg-paper-2 px-3 py-1.5 text-sm hover:bg-paper-2"
     >
       {done ? (
         <span className="inline-flex items-center gap-1">
@@ -65,9 +65,9 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
 export function Notice({ kind = "info", children }: { kind?: "info" | "warn" | "error" | "ok"; children: React.ReactNode }) {
   const s = {
     info: "border-line bg-paper-2/60",
-    warn: "border-amber-300 bg-amber-50",
-    error: "border-red-300 bg-red-50 text-red-900",
-    ok: "border-green-300 bg-green-50 text-green-900",
+    warn: "border-amber-400/40 bg-amber-400/10 text-amber-100",
+    error: "border-red-400/40 bg-red-500/10 text-red-200",
+    ok: "border-wax/40 bg-wax/[.07] text-emerald-100",
   }[kind];
   return <div className={`rounded-xl border px-4 py-3 text-sm ${s}`}>{children}</div>;
 }
@@ -92,8 +92,8 @@ export function Step({
   return (
     <div className={`relative pl-12 ${active || done ? "" : "opacity-50"}`}>
       <span
-        className={`absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full font-serif text-sm font-semibold ${
-          done ? "bg-ok text-white" : active ? "bg-wax text-white" : "border border-line bg-white text-ink-soft"
+        className={`absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full font-mono text-sm font-semibold ${
+          done ? "bg-ok text-paper" : active ? "bg-wax text-paper" : "border border-line bg-paper-2 text-ink-soft"
         }`}
       >
         {done ? <CheckIcon size={16} /> : n}
@@ -115,4 +115,4 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
 }
 
 export const inputCls =
-  "w-full rounded-xl border border-line bg-white px-3.5 py-2.5 outline-none focus:border-wax focus:ring-2 focus:ring-wax/15";
+  "w-full rounded-lg border border-line bg-paper px-3.5 py-2.5 text-ink outline-none placeholder:text-ink-soft/60 focus:border-wax/60 focus:ring-2 focus:ring-wax/15";

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Cachet's mark (components/Mark.tsx) on the site's background, strokes thickened to read at 16px. -->
+  <rect width="200" height="200" rx="44" fill="#07090b"/>
+  <g transform="translate(100 100) scale(.84) translate(-100 -100)" fill="none" stroke="#5cf2a5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M182.0 100.0Q196.8 115.3 178.0 125.3Q187.3 144.5 166.3 148.2Q169.3 169.3 148.2 166.3Q144.5 187.3 125.3 178.0Q115.3 196.8 100.0 182.0Q84.7 196.8 74.7 178.0Q55.5 187.3 51.8 166.3Q30.7 169.3 33.7 148.2Q12.7 144.5 22.0 125.3Q3.2 115.3 18.0 100.0Q3.2 84.7 22.0 74.7Q12.7 55.5 33.7 51.8Q30.7 30.7 51.8 33.7Q55.5 12.7 74.7 22.0Q84.7 3.2 100.0 18.0Q115.3 3.2 125.3 22.0Q144.5 12.7 148.2 33.7Q169.3 30.7 166.3 51.8Q187.3 55.5 178.0 74.7Q196.8 84.7 182.0 100.0Z" fill="#5cf2a5" fill-opacity=".12" stroke-width="11"/>
+    <circle cx="100" cy="100" r="58" stroke-width="7" opacity=".55"/>
+    <path d="M124 76a34 34 0 1 0 0 48" stroke-width="18"/>
+  </g>
+</svg>

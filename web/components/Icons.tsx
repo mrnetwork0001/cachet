@@ -1,6 +1,6 @@
-// Small hand-drawn icons in the site's wax-seal palette, used instead of
-// generic emoji. Outlines use currentColor (ink by default); accents use the
-// theme's wax and gold.
+// Small hand-drawn icons, used instead of generic emoji. Outlines use
+// currentColor (ink by default); accents use the theme's accent and gold, and
+// a failed check is always red.
 
 type P = { size?: number; className?: string; title?: string };
 
@@ -9,6 +9,7 @@ const WAX_DARK = "var(--color-wax-dark)";
 const GOLD = "var(--color-gold)";
 const PAPER = "var(--color-paper)";
 const OK = "var(--color-ok)";
+const BAD = "var(--color-bad)";
 
 function Svg({ size = 20, className = "", title, children }: P & { children: React.ReactNode }) {
   return (
@@ -107,7 +108,7 @@ export function SealCheckIcon(p: P) {
   return (
     <Svg {...p}>
       <path d={SEAL_BIG} fill={OK} stroke="none" />
-      <path d="m7.8 12.2 2.8 2.8 5.6-6" stroke="#fff" strokeWidth={2.2} />
+      <path d="m7.8 12.2 2.8 2.8 5.6-6" stroke={PAPER} strokeWidth={2.2} />
     </Svg>
   );
 }
@@ -116,8 +117,8 @@ export function SealCheckIcon(p: P) {
 export function SealCrossIcon(p: P) {
   return (
     <Svg {...p}>
-      <path d={SEAL_BIG} fill={WAX} stroke="none" />
-      <path d="m8.6 8.6 6.8 6.8M15.4 8.6l-6.8 6.8" stroke="#fff" strokeWidth={2.2} />
+      <path d={SEAL_BIG} fill={BAD} stroke="none" />
+      <path d="m8.6 8.6 6.8 6.8M15.4 8.6l-6.8 6.8" stroke={PAPER} strokeWidth={2.2} />
     </Svg>
   );
 }

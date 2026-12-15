@@ -1,55 +1,94 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #fbf6ee;
-  --color-paper-2: #f4ead9;
-  --color-line: #e3d5bd;
-  --color-ink: #2b2118;
-  --color-ink-soft: #6b5a48;
-  --color-wax: #9b1c1c;
-  --color-wax-dark: #6f1111;
+  /* Signal Terminal: near-black, signal green, cyan for code. The token names
+     are the old paper-and-wax ones so every page picks the theme up. */
+  --color-paper: #07090b;
+  --color-paper-2: #0d1115;
+  --color-line: #1f272e;
+  --color-ink: #e6edf0;
+  --color-ink-soft: #8d9aa3;
+  --color-wax: #5cf2a5;
+  --color-wax-dark: #3ddc8f;
+  --color-cyan: #6be3f0;
   --color-gold: #c9a227;
   --color-bronze: #b0652a;
   --color-silver: #9aa3ad;
-  --color-ok: #2e7d32;
-  --font-serif: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-ok: #5cf2a5;
+  --color-bad: #f2665c;
+  --font-serif: var(--font-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html {
   background: var(--color-paper);
   color: var(--color-ink);
+  color-scheme: dark;
 }
 
 body {
   font-family: var(--font-sans);
-  background:
-    radial-gradient(1200px 600px at 80% -10%, #fff7e6 0%, transparent 60%),
-    radial-gradient(900px 500px at -10% 20%, #f7ecdc 0%, transparent 55%),
-    var(--color-paper);
+  background: var(--color-paper);
+  position: relative;
+  isolation: isolate;
 }
 
+/* The faint grid behind every page, fading out below the fold. */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1100px;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.022) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at top, black 25%, transparent 75%);
+}
 ::selection {
-  background: #f2c9a8;
+  background: rgb(92 242 165 / 0.3);
 }
 
 .paper-card {
-  background: #fffdf9;
+  background: var(--color-paper-2);
   border: 1px solid var(--color-line);
-  border-radius: 18px;
-  box-shadow:
-    0 1px 0 #fff inset,
-    0 10px 30px -18px rgba(70, 40, 10, 0.35);
+  border-radius: 12px;
 }
 
 .mono-block {
   font-family: var(--font-mono);
   font-size: 12px;
-  line-height: 1.55;
+  line-height: 1.6;
   white-space: pre-wrap;
   word-break: break-all;
 }
+
+/* Fade-in for proof log lines, a blinking caret, a slow scan line. */
+@keyframes line-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.line-in { opacity: 0; animation: line-in .35s ease-out forwards; }
+@keyframes caret { 50% { opacity: 0; } }
+.caret { animation: caret 1s steps(1) infinite; }
+@keyframes scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(300%); }
+}
+.scan { animation: scan 6s linear infinite; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee { animation: marquee 40s linear infinite; }
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+.pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
 
 @keyframes press {
   0% { transform: translateY(-40px) scale(1.25) rotate(-12deg); opacity: 0; }
@@ -65,5 +104,6 @@ body {
 .seal-float { animation: float 6s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .seal-press, .seal-float { animation: none; }
+  .seal-press, .seal-float, .marquee, .pulse-dot, .scan, .caret { animation: none; }
+  .line-in { animation: none; opacity: 1; }
 }
