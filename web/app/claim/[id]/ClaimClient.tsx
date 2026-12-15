@@ -72,7 +72,7 @@ export function ClaimClient({ id }: { id: number }) {
           </dl>
         </Card>
         <p className="text-sm text-ink-soft">
-          Someone sent GNOT to your email address. Prove the inbox is yours with one email to yourself, and it lands in your wallet. Your
+          Someone sent GNOT to your email address. Prove the inbox is yours by sending one email from it, and it lands in your wallet. Your
           address was never put on chain, only a salted hash of it.{" "}
           <a className="underline" href={realmUrl(`drop/${drop.id}`)}>
             See it on chain
@@ -81,7 +81,7 @@ export function ClaimClient({ id }: { id: number }) {
         </p>
       </aside>
       <section>
-        <h1 className="mb-6 font-serif text-4xl font-semibold">Claim {formatGnot(drop.amount)}</h1>
+        <h1 className="mb-6 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">Claim {formatGnot(drop.amount)}</h1>
         {drop.status === "claimed" && !claimed ? (
           <Notice kind="ok">Already claimed via @{drop.domain}.</Notice>
         ) : drop.status === "refunded" ? (
@@ -101,7 +101,7 @@ export function ClaimClient({ id }: { id: number }) {
             done={
               <Card className="space-y-4 text-center">
                 <Seal label="C" size={150} className="seal-press mx-auto" />
-                <h2 className="font-serif text-3xl font-semibold">{formatGnot(drop.amount)} is yours</h2>
+                <h2 className="font-serif text-3xl font-semibold tracking-tight">{formatGnot(drop.amount)} is yours</h2>
                 <p className="text-ink-soft">It&apos;s in your wallet now.</p>
                 <Link href="/badge" className="inline-block rounded-xl bg-ink px-5 py-2.5 font-medium text-paper">
                   Turn the same email into a domain badge →

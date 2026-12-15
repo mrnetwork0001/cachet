@@ -1,5 +1,6 @@
 "use client";
 
+import { byteLen } from "@/lib/text";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { EnvelopeIcon } from "@/components/Icons";
@@ -10,10 +11,11 @@ import { BATCH, MAX_RECIPIENTS, chunks, parseRecipients, toCsv, type Row } from 
 import { dropCommitment, newSalt } from "@/lib/commitment";
 import { UGNOT } from "@/lib/config";
 import { formatGnot, getDropsBySender, type Drop } from "@/lib/gno";
-import { claimLink, saveLocalDrop } from "@/lib/localDrops";
+import { claimLink, saveLocalDrop, saveLocalDrops } from "@/lib/localDrops";
 
 const DEPOSIT_PER_DROP = 400_000; // ugnot: measured storage deposit (~0.35) plus gas, as on /send
 const EXTRA_DROP_GAS = 8_000_000;
+const unixNow = () => Math.floor(Date.now() / 1000);
 
 type Job = { email: string; amount: number; salt: string; commitment: string; id?: number };
 
@@ -38,15 +40,28 @@ export function AirdropClient() {
   const total = good.reduce((n, r) => n + Math.round(r.amount * UGNOT), 0);
   const cost = total + good.length * DEPOSIT_PER_DROP;
   const d = Math.floor(Number(days));
-  const valid = good.length > 0 && bad.length === 0 && good.length <= MAX_RECIPIENTS && d >= 1 && d <= 365 && memo.length <= 140;
+  const valid = good.length > 0 && bad.length === 0 && good.length <= MAX_RECIPIENTS && d >= 1 && d <= 365 && byteLen(memo) <= 140;
   const batches = Math.ceil(good.length / BATCH);
 
-  // Sends every job that has no id yet, BATCH at a time. Safe to call again after a failure.
+  // Sends every job that has no id yet, BATCH at a time. Safe to call again after a failure:
+  // drops that already reached the chain (say a batch went through but its read-back timed
+  // out) are found by commitment first and never sent twice.
   const run = async (list: Job[]) => {
     setError(null);
     try {
       const from = address ?? (await connect());
       if (!from) throw new Error("Connect Adena first.");
+      if (list.some((j) => j.id === undefined)) {
+        setProgress("Checking which drops are already on chain…");
+        const onChain = await getDropsBySender(from);
+        for (const j of list) {
+          const x = j.id === undefined ? onChain.find((f) => f.commitment === j.commitment) : undefined;
+          if (!x) continue;
+          j.id = x.id;
+          saveLocalDrop({ id: x.id, email: j.email, salt: j.salt, amount: Math.round(j.amount * UGNOT), createdAt: x.createdAt, commitment: j.commitment });
+        }
+        setJobs([...list]);
+      }
       const pending = chunks(
         list.filter((j) => j.id === undefined),
         BATCH,
@@ -54,6 +69,11 @@ export function AirdropClient() {
       let n = 0;
       for (const batch of pending) {
         n++;
+        // Keep every salt before signing, so no claim link is lost if the tab closes.
+        const stamp = unixNow();
+        saveLocalDrops(
+          batch.map((j) => ({ id: 0, email: j.email, salt: j.salt, amount: Math.round(j.amount * UGNOT), createdAt: stamp, commitment: j.commitment })),
+        );
         setProgress(`Batch ${n} of ${pending.length}: approve ${batch.length} drops in Adena…`);
         await callMany(
           batch.map((j, i) => ({
@@ -77,7 +97,7 @@ export function AirdropClient() {
           const x = found.find((f) => f.commitment === j.commitment);
           if (!x) continue;
           j.id = x.id;
-          saveLocalDrop({ id: x.id, email: j.email, salt: j.salt, amount: Math.round(j.amount * UGNOT), createdAt: x.createdAt });
+          saveLocalDrop({ id: x.id, email: j.email, salt: j.salt, amount: Math.round(j.amount * UGNOT), createdAt: x.createdAt, commitment: j.commitment });
         }
         setJobs([...list]);
         if (found.length < want.size) {
@@ -144,12 +164,12 @@ export function AirdropClient() {
           <Field label="Refundable after" hint="days, 1 to 365">
             <input className={inputCls} type="number" min={1} max={365} value={days} onChange={(e) => setDays(e.target.value)} />
           </Field>
-          <Field label="Note (public)" hint={`${memo.length}/140`}>
+          <Field label="Note (public)" hint={`${byteLen(memo)}/140 bytes`}>
             <input className={inputCls} maxLength={140} placeholder="Welcome aboard" value={memo} onChange={(e) => setMemo(e.target.value)} />
           </Field>
         </div>
         <Button onClick={start} disabled={!valid}>
-          <EnvelopeIcon size={18} className="text-white" />{" "}
+          <EnvelopeIcon size={18} className="text-paper" />{" "}
           {address ? `Seal ${good.length || ""} drop${good.length === 1 ? "" : "s"}` : "Connect & seal"}
           {batches > 1 ? ` in ${batches} transactions` : ""}
         </Button>
@@ -190,7 +210,7 @@ export function AirdropClient() {
                   </ul>
                 </Notice>
               )}
-              <div className="max-h-64 overflow-y-auto rounded-xl border border-line bg-white">
+              <div className="max-h-64 overflow-y-auto rounded-xl border border-line bg-paper-2">
                 <table className="w-full text-left text-sm">
                   <tbody>
                     {good.map((r) => (
@@ -239,14 +259,14 @@ function Results({
   );
   const body = (j: Job) =>
     `${memo ? memo + "\n\n" : ""}I sent you ${formatGnot(Math.round(j.amount * UGNOT))} on Gno.land with Cachet. Claim it here:\n\n${link(j)}\n\n` +
-    `You'll prove this inbox is yours by sending yourself one email.`;
+    `You'll prove this inbox is yours by sending one email from it.`;
 
   return (
     <div className="space-y-6">
       <Card className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="font-serif text-3xl font-semibold">
+            <h2 className="font-serif text-3xl font-semibold tracking-tight">
               {left === 0 ? `Sealed ${done.length} drops` : `Sealed ${done.length} of ${jobs.length}`}
             </h2>
             <p className="text-ink-soft">
@@ -271,7 +291,7 @@ function Results({
           <div className="flex flex-wrap gap-3">
             <CopyButton text={csv} label="Copy as CSV" />
             <a
-              className="rounded-lg border border-line bg-white px-3 py-1.5 text-sm hover:bg-paper-2"
+              className="rounded-lg border border-line bg-paper-2 px-3 py-1.5 text-sm hover:bg-paper-2"
               download="cachet-airdrop.csv"
               href={`data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`}
             >
@@ -281,7 +301,7 @@ function Results({
         )}
       </Card>
 
-      <div className="overflow-x-auto rounded-2xl border border-line bg-white/70">
+      <div className="overflow-x-auto rounded-2xl border border-line bg-paper-2/70">
         <table className="w-full text-left text-sm" data-testid="airdrop-results">
           <thead className="text-ink-soft">
             <tr>
@@ -302,7 +322,7 @@ function Results({
                     <>
                       <CopyButton text={link(j)} label="Link" />
                       <a
-                        className="rounded-lg bg-wax px-3 py-1.5 text-white hover:bg-wax-dark"
+                        className="rounded-lg bg-wax px-3 py-1.5 text-paper hover:bg-wax-dark"
                         href={`mailto:${encodeURIComponent(j.email)}?subject=${encodeURIComponent("You've got GNOT")}&body=${encodeURIComponent(body(j))}`}
                       >
                         Email

@@ -1,5 +1,6 @@
 "use client";
 
+import { byteLen } from "@/lib/text";
 import { useCallback, useEffect, useState } from "react";
 import { useWallet } from "@/components/wallet";
 import { Button, Card, CopyButton, Field, Notice, Spinner, inputCls } from "@/components/ui";
@@ -7,11 +8,13 @@ import { Seal } from "@/components/Seal";
 import { call } from "@/lib/adena";
 import { dropCommitment, isEmail, newSalt, normEmail } from "@/lib/commitment";
 import { formatGnot, getDropsBySender, type Drop } from "@/lib/gno";
-import { claimLink, loadLocalDrops, saveLocalDrop, type LocalDrop } from "@/lib/localDrops";
+import { claimLink, findLocal, loadLocalDrops, saveLocalDrop, type LocalDrop } from "@/lib/localDrops";
 import { UGNOT, config } from "@/lib/config";
 import { useNow } from "@/lib/hooks";
 
 const MIN_GNOT = 0.01;
+
+const unixNow = () => Math.floor(Date.now() / 1000);
 
 const DEPOSIT = 400_000; // ugnot: measured storage deposit (~0.35) plus gas
 
@@ -26,7 +29,7 @@ export function SendForm() {
   const [sent, setSent] = useState<LocalDrop | null>(null);
 
   const ugnot = Math.round(Number(amount) * UGNOT);
-  const valid = isEmail(email) && ugnot >= MIN_GNOT * UGNOT && Number(days) >= 1 && Number(days) <= 365 && memo.length <= 140;
+  const valid = isEmail(email) && ugnot >= MIN_GNOT * UGNOT && Number(days) >= 1 && Number(days) <= 365 && byteLen(memo) <= 140;
 
   const submit = async () => {
     setError(null);
@@ -36,6 +39,10 @@ export function SendForm() {
       if (!from) throw new Error("Connect Adena first.");
       const salt = newSalt();
       const commitment = await dropCommitment(email, salt);
+      // Keep the salt before signing: if the read-back below fails, or the tab closes,
+      // the claim link can still be rebuilt from "Your drops".
+      const pending = { id: 0, email: normEmail(email), salt, amount: ugnot, createdAt: unixNow(), commitment };
+      saveLocalDrop(pending);
       await call({ func: "CreateDrop", args: [commitment, String(Math.floor(Number(days))), memo], send: ugnot });
       // The id is the sender's newest drop with this commitment.
       let found: Drop | undefined;
@@ -44,8 +51,8 @@ export function SendForm() {
         found = mine.find((d) => d.commitment === commitment);
         if (!found) await new Promise((r) => setTimeout(r, 1500));
       }
-      if (!found) throw new Error("The transaction went through, but the drop could not be found yet. Reload in a moment: it will appear below.");
-      const d = { id: found.id, email: normEmail(email), salt, amount: ugnot, createdAt: found.createdAt };
+      if (!found) throw new Error("The transaction went through, but the drop could not be found yet. Reload in a moment: it will appear below with its link.");
+      const d = { ...pending, id: found.id, createdAt: found.createdAt };
       saveLocalDrop(d);
       setSent(d);
       refresh();
@@ -72,7 +79,7 @@ export function SendForm() {
             <input className={inputCls} type="number" min={1} max={365} value={days} onChange={(e) => setDays(e.target.value)} />
           </Field>
         </div>
-        <Field label="Note (public, optional)" hint={`${memo.length}/140`}>
+        <Field label="Note (public, optional)" hint={`${byteLen(memo)}/140 bytes`}>
           <input className={inputCls} maxLength={140} placeholder="Happy birthday!" value={memo} onChange={(e) => setMemo(e.target.value)} />
         </Field>
         <Button onClick={submit} disabled={!valid || busy}>
@@ -113,27 +120,27 @@ export function SendForm() {
 
 function Sent({ drop, onAgain }: { drop: LocalDrop; onAgain: () => void }) {
   const link = claimLink(window.location.origin, drop.id, drop.salt);
-  const body = `I sent you ${formatGnot(drop.amount)} on Gno.land with Cachet. Claim it here:\n\n${link}\n\nYou'll prove this inbox is yours by sending yourself one email.`;
+  const body = `I sent you ${formatGnot(drop.amount)} on Gno.land with Cachet. Claim it here:\n\n${link}\n\nYou'll prove this inbox is yours by sending one email from it.`;
   return (
     <Card className="space-y-5 text-center">
       <Seal label="C" size={150} className="seal-press mx-auto" />
-      <h2 className="font-serif text-3xl font-semibold">Sealed. Drop #{drop.id}</h2>
+      <h2 className="font-serif text-3xl font-semibold tracking-tight">Sealed. Drop #{drop.id}</h2>
       <p className="text-ink-soft">
         {formatGnot(drop.amount)} waits for <b className="text-ink">{drop.email}</b>. Send them this link. It is the only copy of the salt
         besides this browser.
       </p>
-      <div className="mx-auto flex max-w-2xl items-center gap-2 rounded-xl border border-line bg-white p-2">
+      <div className="mx-auto flex max-w-2xl items-center gap-2 rounded-xl border border-line bg-paper-2 p-2">
         <code className="flex-1 truncate px-2 text-left font-mono text-sm">{link}</code>
         <CopyButton text={link} label="Copy link" />
       </div>
       <div className="flex flex-wrap justify-center gap-3">
         <a
-          className="rounded-xl bg-wax px-5 py-2.5 font-medium text-white hover:bg-wax-dark"
+          className="rounded-xl bg-wax px-5 py-2.5 font-medium text-paper hover:bg-wax-dark"
           href={`mailto:${encodeURIComponent(drop.email)}?subject=${encodeURIComponent("You've got GNOT")}&body=${encodeURIComponent(body)}`}
         >
           Email it to {drop.email}
         </a>
-        <button className="rounded-xl border border-line bg-white px-5 py-2.5" onClick={onAgain}>
+        <button className="rounded-xl border border-line bg-paper-2 px-5 py-2.5" onClick={onAgain}>
           Send another
         </button>
       </div>
@@ -177,7 +184,7 @@ function MyDrops() {
           </thead>
           <tbody>
             {drops.map((d) => {
-              const l = local.find((x) => x.id === d.id);
+              const l = findLocal(local, d);
               const expired = now > 0 && now > d.expiresAt;
               return (
                 <tr key={d.id} className="border-t border-line">
@@ -190,7 +197,7 @@ function MyDrops() {
                     {d.status === "open" && l && <CopyButton text={claimLink(window.location.origin, d.id, l.salt)} label="Link" />}
                     {d.status === "open" && expired && (
                       <button
-                        className="rounded-lg border border-line bg-white px-3 py-1.5"
+                        className="rounded-lg border border-line bg-paper-2 px-3 py-1.5"
                         onClick={async () => {
                           setMsg(null);
                           try {
