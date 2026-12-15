@@ -267,7 +267,7 @@ func verifyProof(headers string, caller address) (from, domain string) {
 	if err != nil {
 		panic("email rejected: " + err.Error())
 	}
-	if sig.Domain+"/"+sig.Selector != key {
+	if strings.ToLower(sig.Domain+"/"+sig.Selector) != key { // registry key IDs are lowercase
 		panic("signature mismatch")
 	}
 	signed := false
@@ -280,8 +280,10 @@ func verifyProof(headers string, caller address) (from, domain string) {
 	if !signed {
 		panic("the Subject is not covered by the signature")
 	}
-	if !strings.Contains(subjH.Value(), cachet.SubjectPrefix+caller.String()) {
-		panic("the signed Subject must be " + cachet.SubjectPrefix + caller.String())
+	// Exactly "cachet:<caller>": a reply or auto-reply from the vault's mailbox
+	// to a message someone else wrote must not hand them the vault.
+	if strings.ToLower(dkim.RelaxedValue(subjH.Value())) != cachet.SubjectPrefix+caller.String() {
+		panic("the signed Subject must be exactly " + cachet.SubjectPrefix + caller.String())
 	}
 	if sig.Timestamp == 0 {
 		panic("the signature has no timestamp")

@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"gno.land/p/moul/txlink/v0"
+	"gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/cachet"
 )
 
 // ---------------------------------------------------------------- JSON
@@ -75,7 +76,7 @@ func renderHome() string {
 	var b strings.Builder
 	b.WriteString("# Cachet Vault\n\n")
 	b.WriteString("**GNOT you can recover with your email.** Deposit, register a salted hash of your email address, and pick a ")
-	b.WriteString("recovery delay. Lose your wallet? Email yourself `cachet:<new wallet>` and the vault moves to the new wallet when ")
+	b.WriteString("recovery delay. Lose your wallet? Send one email from the recovery address with the subject `cachet:<new wallet>` and the vault moves to the new wallet when ")
 	b.WriteString("the delay ends, unless the current owner cancels. DKIM signatures are checked on chain against ")
 	b.WriteString("[Cachet's key registry](/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/cachet:keys).\n\n")
 	b.WriteString("| Vaults | Held | Recoveries started | Completed | Cancelled |\n|---|---|---|---|---|\n")
@@ -101,7 +102,7 @@ func renderHome() string {
 	if n == 0 {
 		b.WriteString("No vaults yet.\n")
 	}
-	b.WriteString("\n[Open the app](https://cachet-dkim.vercel.app/vault)\n")
+	b.WriteString("\n[Open the app](" + cachet.WebApp + "/vault)\n")
 	return b.String()
 }
 

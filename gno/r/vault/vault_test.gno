@@ -149,6 +149,11 @@ func TestRecoveryAttacks(cur realm, t *testing.T) {
 	uassert.AbortsContains(t, cur, "32 hex", func() { StartRecovery(cross(cur), id, "abc", vecMail["alice_names_bob"]) })
 	// Right inbox, but the Subject names someone else (Alice's own wallet).
 	uassert.AbortsContains(t, cur, "signed Subject must be", func() { StartRecovery(cross(cur), id, salt, vecMail["alice"]) })
+	// Bob emails Alice with the subject "cachet:<bob>"; her auto-reply is signed by her
+	// provider and contains it, but it is not a recovery email she wrote.
+	uassert.AbortsContains(t, cur, "signed Subject must be exactly", func() {
+		StartRecovery(cross(cur), id, salt, vecMail["alice_autoreply_bob"])
+	})
 	// A different mailbox (Bob's own email) does not match the commitment.
 	uassert.AbortsContains(t, cur, "does not match", func() { StartRecovery(cross(cur), id, salt, vecMail["bob"]) })
 	// A Subject rewritten after signing fails the signature.
