@@ -13,13 +13,13 @@ const exampleKeyTXT = "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgK
 var vecMail = map[string]string{
 	"alice": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796833708;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1797332045;\r\n" +
 			" v=1;\r\n" +
-			" b=Dkmx2B6WYHACb55sj05yLh3TQrMRDv8vYYTyCaTXxElvnmjTPPClXsc8cppQKpn1pzOWU+Zq\r\n" +
-			" v15tLWO0OQxg6xhl4OaqUxXiBnYLISoo/WxDx//KEmztI/cP02FMWQ989ezXwQBhiW2Gck8HJuw\r\n" +
-			" 2xn0T48A36uz6CaImXaH1/nbIpit3wGjrVOIBVEsRBIoXOTOsg9m+JQk4FZH77gWSsTT8tVTygJ\r\n" +
-			" 95GIuNMSfkRQFbjPQk4GtHZGpNk7CjrAJDzRwc3ge8Z3Bs91TE0beD8o2l13wnO/kzx/17N+6Ds\r\n" +
-			" crruixP0J0wlsTZn4W+94/qXcA7T8A3izU3yWqZt1ggWw==\r\n" +
+			" b=QV/F8ho2odbY7XPry5xfGgnK1gAiaFFtsh6hpyg2CaYJoHtcQHQaTwUPguP0VqQF9nCv5Rwx\r\n" +
+			" VI6FNu5RzglmB6e5mLKChinCfS8C4+NCfPmPA0dZD2uGiJHknUW8Jv8b9aqHA9z/2GeBpGN5dZ7\r\n" +
+			" oywlwFPtPzPLgrHw8iIew8AGBIVrfjGtEddUdlR6D9CksAw7w0NW5CZwpHf9UY56ABruxnH8isy\r\n" +
+			" 9/1QtkmbuoQr23m2UTD1yYJYmAmEtGfH0KAPcv2nknMTk4gyd9B3OFgsVXJmo+9xIeFqdek48a+\r\n" +
+			" 2r7cnn9TW+hZcta9WeAUxmPqwezjvWaZLOiq07m7rfk5g==\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"Message-ID: <realm-72@example.com>\r\n" +
@@ -28,13 +28,13 @@ var vecMail = map[string]string{
 			"To: Alice <alice@example.com>\r\n",
 	"bob": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796833708;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1797332045;\r\n" +
 			" v=1;\r\n" +
-			" b=Evrjd0pwZo9fqgmpN02KJF3tl/a6H3jxktNJFLCEzJgoqCnO8w3fIsSdRLnin3CXr7MIMvVh\r\n" +
-			" YUqhF6zhaAzyNWoLpV+MXlbcIxD9qZS/xJAlC5k/o6UQ1tqxzH4OS0AZibUEEEUYI6nN0pv/mbH\r\n" +
-			" GUtUPSsaScLR60+vJYZAju4337exj32pEiSJuBUb4n80WXBdSqnIvGM4AgMtIzP/B2kk3iFkOvr\r\n" +
-			" ytgcauDGqMm5AwVVYq9B2pVgXwF9ZCmhUxdIJIVUrR0cbmhSkyGAkA679xLm3CMx3H1nTEGEFIN\r\n" +
-			" cpkame4KzhheBuc7GRzdTgUko/k88LJr6L34dyLRFw4Wg==\r\n" +
+			" b=MnATxh8lmFxCZcODI7yAL8IBtXjsabj6NX+iUmIdgV0xRY6T3mGWtkBGMgUESrMenYpsgEGw\r\n" +
+			" STwFho+F+xb17zdwqTn4DCRNEp6rBSYalP5nR4mhN1m0IUXVf25b/sXlVhshZCKrdaPfATXSKoJ\r\n" +
+			" fksArYW3UfqEzNv4P5N9FOE5VK+tJ70T7LV8TJYaoDItG2ItZu7GLu9tFEZ3RbLiHauUbglfqJR\r\n" +
+			" SfkT6EeiGtdytkSNM9c0Zmk6auWyIcY6BXwA9Jg5BIIzihNGhUOVcYGI6aqKu6pjRIHsNasAQbm\r\n" +
+			" 6axkZa0GkjZNrsa6ZwfCy1ONYAhMA0YUOWqVpFu9lLDUw==\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"Message-ID: <realm-73@example.com>\r\n" +
@@ -43,13 +43,13 @@ var vecMail = map[string]string{
 			"To: Bob <bob@mail.example.com>\r\n",
 	"alice_names_bob": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796833708;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1797332045;\r\n" +
 			" v=1;\r\n" +
-			" b=mJ5LWweRqByoP10fQwqEAOjrmH783AY/Kno532k7Js/3ac09r79Qz8Kf8Hje6PGB21GkHjHZ\r\n" +
-			" rYDZnW+cjCwNS8idEADe+42KijcrwzxsW3NujIlrzEdY/bR87DN23ROP3uQ28SFHOYuCLY03RrE\r\n" +
-			" Ab1aIlkZOoaDmkW7hZLcjLUBORUzShP/XwcxsTeO+PsZ5EuCBrao4ZXJotkdxGJikLMx99DTQEQ\r\n" +
-			" LWEnApvV+D8wFTWLpzqZ7aJ8Ji8Xpo1fqQ3Ggm9M74srI1cV2NPjZLs89JSF1/XfLqzMXxgV4Tc\r\n" +
-			" qDZPyCOjfXVAvZdNTW7/mH8/bJ4mTkPWzkVcsI+jVrq8g==\r\n" +
+			" b=B5I2bbey93aCT10eJ/kFHphIV+AkgZMMllKkOn9vYAdBAKxSL2dA+0HySNGVqkPka7GMaGYt\r\n" +
+			" IJO8D1OHuISX6wZlVLPzRe3EhVT1eyQg2DbkXcTqrfZruDPZ8ycpiiUdJVCpPeeGlQiOLpY2/QB\r\n" +
+			" zj6LRtbQWV46IsuELZI8EUEQZpplA1B40Mpan/qPWEMd8WKlBo1x1k44ZGyV3qyH4+JIbspaOd8\r\n" +
+			" WUFmXl6IMwdEekCm2u31r0MT9kGmQsNHbF7dUL/7/vhtNpbem3ivu4Zcx/+W2n0Y/DlQnS3tvJs\r\n" +
+			" XQzvdrvLc1LuJmFijkGL+H3wbKtWJeIPvICYKz35SE56w==\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"Message-ID: <realm-72@example.com>\r\n" +
@@ -58,13 +58,13 @@ var vecMail = map[string]string{
 			"To: Alice <alice@example.com>\r\n",
 	"alice_tampered": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
 			" c=relaxed/relaxed; d=example.com;\r\n" +
-			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1796833708;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1797332045;\r\n" +
 			" v=1;\r\n" +
-			" b=mJ5LWweRqByoP10fQwqEAOjrmH783AY/Kno532k7Js/3ac09r79Qz8Kf8Hje6PGB21GkHjHZ\r\n" +
-			" rYDZnW+cjCwNS8idEADe+42KijcrwzxsW3NujIlrzEdY/bR87DN23ROP3uQ28SFHOYuCLY03RrE\r\n" +
-			" Ab1aIlkZOoaDmkW7hZLcjLUBORUzShP/XwcxsTeO+PsZ5EuCBrao4ZXJotkdxGJikLMx99DTQEQ\r\n" +
-			" LWEnApvV+D8wFTWLpzqZ7aJ8Ji8Xpo1fqQ3Ggm9M74srI1cV2NPjZLs89JSF1/XfLqzMXxgV4Tc\r\n" +
-			" qDZPyCOjfXVAvZdNTW7/mH8/bJ4mTkPWzkVcsI+jVrq8g==\r\n" +
+			" b=B5I2bbey93aCT10eJ/kFHphIV+AkgZMMllKkOn9vYAdBAKxSL2dA+0HySNGVqkPka7GMaGYt\r\n" +
+			" IJO8D1OHuISX6wZlVLPzRe3EhVT1eyQg2DbkXcTqrfZruDPZ8ycpiiUdJVCpPeeGlQiOLpY2/QB\r\n" +
+			" zj6LRtbQWV46IsuELZI8EUEQZpplA1B40Mpan/qPWEMd8WKlBo1x1k44ZGyV3qyH4+JIbspaOd8\r\n" +
+			" WUFmXl6IMwdEekCm2u31r0MT9kGmQsNHbF7dUL/7/vhtNpbem3ivu4Zcx/+W2n0Y/DlQnS3tvJs\r\n" +
+			" XQzvdrvLc1LuJmFijkGL+H3wbKtWJeIPvICYKz35SE56w==\r\n" +
 			"MIME-Version: 1.0\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
 			"Message-ID: <realm-72@example.com>\r\n" +
@@ -72,14 +72,29 @@ var vecMail = map[string]string{
 			"From: Alice <alice@example.com>\r\n" +
 			"To: Alice <alice@example.com>\r\n",
 	"alice_no_subject": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
-			" c=relaxed/relaxed; d=example.com; h=From:To:Date; s=rsa2048; t=1796833708;\r\n" +
+			" c=relaxed/relaxed; d=example.com; h=From:To:Date; s=rsa2048; t=1797332045;\r\n" +
 			" v=1;\r\n" +
-			" b=uWLFLr2qq6+rAGISgweCffhqiYGJ9ZjTtj0mfGB5ELdndVAItJ4XOp0mIo7gWrVuObR0DkGX\r\n" +
-			" kyRKjX4hKrn3zRQX173Jfh2VyXghSzLR5JRpFobfS3Vh+j97nZCagTNI9pw89j1F34rcRZRb/eA\r\n" +
-			" KQtvZCpbbf28HYBQo4e5FU6yTKvTQ/TEzF3lB0xpty0N3CJpPfhZOpfS2DdyUwdI9eecJ6M8xRJ\r\n" +
-			" JqPwq0tnVG0LdA395O1PoYZioTBZy8DuFBt5M/ntTAbS9t8xXNxIVAzUZ3H27F8KsXhnqc3USCY\r\n" +
-			" J/qBQHMG2/dKD7K5MBW9yQdO+Ye0KJzzQsFKFmDZcRwZQ==\r\n" +
+			" b=R8vFtIAj2SpHkLB4YEr3l+XJVZTOeUOeroNehiEff8JSxpwOBTWRPP7iZZ9eQhkTQkSwUdhL\r\n" +
+			" G6yK40J/mX8TfVBKgduGetQJdWbiakoqHGCEzVL5ERr6aFwmxB+/G9UyKO+vc1nkX31NvSQyAs8\r\n" +
+			" dfnlSX7SXXD446NxjdzvOJIl/dKeyPqMfU7b9yFNVwkPUjLRLYMCn5sQy+q85XvMVla4g66B1oF\r\n" +
+			" KSmVVCl8PqfA3pMV3nyMrxIRNVkMEGaLaVaVH3Gbce3jkkW5m5UXAqSmaobZCJgVZWROwac16DK\r\n" +
+			" apQntixGhr4k0SaKX3DgOmANoAiWCbjFJyc+rPOjGf3tA==\r\n" +
 			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
+			"From: Alice <alice@example.com>\r\n" +
+			"To: Alice <alice@example.com>\r\n",
+	"alice_autoreply_bob": "DKIM-Signature: a=rsa-sha256; bh=mzcSYAYUOTNfGwRVNsCcDitQaphR2zbw5CpjogNanok=;\r\n" +
+			" c=relaxed/relaxed; d=example.com;\r\n" +
+			" h=From:To:Subject:Date:Message-ID:MIME-Version; s=rsa2048; t=1797332045;\r\n" +
+			" v=1;\r\n" +
+			" b=SSkVb75GYlbBwvsfEOVfEy8gKtidp4J4BM2FmMyRcaov5Vt9q5NPJG9zR04yYKlcnb+pgQEX\r\n" +
+			" wffJjCFt70nws/Sr8VDlxNfq2xrhfBXYLbEzecUXzGj9YwGCZi8dR1koxkDxSto9IRayfo3n8MZ\r\n" +
+			" OjuH8frqsaaAi6X4wBUNVbQHTY63HKX0yGYti2yfh414tWM3SgqrBg14+JhKkKcX+hVQtDo00Nl\r\n" +
+			" OLO9/EFuONRIKSosvPeQyy5gehMGcIKY6ieiqZNdFCVM6vJ7VTlYGYr8s6ga2wolm8SH84W0eyR\r\n" +
+			" SLsX4dJtFcbYKfbii9yZe8pNBr4EKHON3ve8/hC8mlXkw==\r\n" +
+			"MIME-Version: 1.0\r\n" +
+			"Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n" +
+			"Message-ID: <realm-89@example.com>\r\n" +
+			"Subject: Automatic reply: cachet:g1vfhkyh6lta047h6lta047h6lta047h6l03vdhu\r\n" +
 			"From: Alice <alice@example.com>\r\n" +
 			"To: Alice <alice@example.com>\r\n",
 }
