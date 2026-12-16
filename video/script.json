@@ -1,0 +1,336 @@
+{
+  "title": "Cachet: email is the identity layer you already have",
+  "model": "eleven_multilingual_v2",
+  "voices": {
+    "narrator": {
+      "name": "Michael Onoja",
+      "id": "lessJP1z7bvQVbfEDaZ9",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.22,
+        "use_speaker_boost": true
+      }
+    }
+  },
+  "overrides": {
+    "open_0": {
+      "stability": 0.55,
+      "style": 0.28,
+      "speed": 1.0
+    },
+    "gno_0": {
+      "stability": 0.55,
+      "style": 0.3,
+      "speed": 0.95
+    },
+    "cachet_0": {
+      "stability": 0.55,
+      "style": 0.3,
+      "speed": 0.95
+    },
+    "line_0": {
+      "stability": 0.6,
+      "style": 0.28,
+      "speed": 0.95
+    },
+    "close_0": {
+      "stability": 0.6,
+      "style": 0.25,
+      "speed": 0.95
+    }
+  },
+  "timing": {
+    "max": 5250,
+    "tail": 12,
+    "endHold": {
+      "close": 150,
+      "line": 36,
+      "gno": 24,
+      "cachet": 30,
+      "open": 16,
+      "forge": 24
+    },
+    "trimOrder": [
+      "more",
+      "gates",
+      "keys",
+      "trust",
+      "gnovm",
+      "dkim",
+      "send",
+      "claim"
+    ]
+  },
+  "music": "Modern minimal electronic score for a two and a half minute product film about email signatures verified on a blockchain, about 96 BPM, precise, calm and confident, no vocals. 0-40s: sparse and curious, a soft sub pulse, a muted ticking percussion, a two-note question motif, unresolved. 40-44s: a short airy riser into a clean warm hit at 43s, the reveal. 44-130s: a steady pulsing arpeggio with a warm analog bass, glassy plucks, light crisp percussion, forward momentum, building gently in layers, focused and bright. 130-145s: the arrangement opens wider and more confident. Final 12 seconds: resolves on a warm major chord with one soft final hit and a short airy tail. No vocals, no lyrics.",
+  "sfx": {
+    "tick": [
+      "Single crisp mechanical split-flap tick, close, dry, short",
+      0.5
+    ],
+    "whoosh": [
+      "Soft fast airy whoosh, smooth cinematic transition, no music",
+      1.0
+    ],
+    "click": [
+      "Soft modern UI click, single, clean, short",
+      0.5
+    ],
+    "pop": [
+      "Soft UI pop, single, clean, short",
+      0.5
+    ],
+    "seal": [
+      "Firm rubber stamp pressed onto thick paper, single, close, dry, no reverb",
+      0.7
+    ],
+    "stamp": [
+      "Firm heavy rubber stamp hit on paper, single, close, dry",
+      0.6
+    ],
+    "denied": [
+      "Low firm digital access denied buzz, single, clean, short",
+      0.8
+    ],
+    "riser": [
+      "Tension riser, rising airy synth swell building to a peak, cinematic, no drums",
+      3
+    ],
+    "impact": [
+      "Deep clean cinematic impact with a warm sub tail, modern, single hit",
+      2
+    ],
+    "chime": [
+      "Bright clean confirmation chime, two soft ascending notes, modern, short tail",
+      1.5
+    ],
+    "coin": [
+      "A single small coin dropped on a wooden desk, clean, short",
+      0.6
+    ],
+    "typing": [
+      "Fast soft keyboard typing on a laptop, close, dry, no music",
+      2
+    ],
+    "message": [
+      "Soft chat message sent sound, single short bubbly pop, modern phone UI",
+      0.6
+    ],
+    "drop": [
+      "Soft paper file dropped onto a desk, gentle thud, close, dry",
+      0.6
+    ]
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "seconds": 7,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "You want to send a friend some crypto. The first thing you ask is: what's your wallet address?"
+        }
+      ]
+    },
+    {
+      "id": "nowallet",
+      "seconds": 5.5,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "Most people don't have one. But everyone has an email."
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "seconds": 8,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "And when a community asks who's really a student, it trusts a screenshot, a bot, or someone's server."
+        }
+      ]
+    },
+    {
+      "id": "signed",
+      "seconds": 5,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "Here's the thing. Every email you send is already signed."
+        }
+      ]
+    },
+    {
+      "id": "dkim",
+      "seconds": 9,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "Gmail, Outlook and Proton sign each message with a private key, and publish the public key in DNS. It's called DKIM.",
+          "say": "Gmail, Outlook and Proton sign each message with a private key, and publish the public key in D.N.S. It's called Dee-Kim."
+        }
+      ]
+    },
+    {
+      "id": "chain",
+      "seconds": 5.5,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "A blockchain can check that signature. If the contract can do real cryptography."
+        }
+      ]
+    },
+    {
+      "id": "gno",
+      "seconds": 3.5,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "That's why Cachet is built on Gno.land.",
+          "say": "That's why Cashay is built on Gno land."
+        }
+      ]
+    },
+    {
+      "id": "gnovm",
+      "seconds": 10,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "Gno.land runs Go in a deterministic VM, with native RSA and Ed25519. So the whole DKIM verifier is a Gno package. Readable on chain, no oracle, no bot.",
+          "say": "Gno land runs Go in a deterministic V.M., with native R.S.A. and Ed two-five-five-one-nine. So the whole Dee-Kim verifier is a Gno package. Readable on chain, no oracle, no bot."
+        }
+      ]
+    },
+    {
+      "id": "cachet",
+      "seconds": 5,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "Cachet. Email is the identity layer you already have.",
+          "say": "Cashay. Email is the identity layer you already have."
+        }
+      ]
+    },
+    {
+      "id": "send",
+      "seconds": 10,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "Send GNOT to any email. Only a salted hash of the address goes on chain. The secret travels in the link.",
+          "say": "Send gee-not to any email. Only a salted hash of the address goes on chain. The secret travels in the link."
+        }
+      ]
+    },
+    {
+      "id": "claim",
+      "seconds": 9,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "The recipient sends one email from that inbox, with their wallet in the subject, and drops it in."
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "seconds": 7,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "The realm verifies Gmail's RSA signature itself, in one transaction, and pays out.",
+          "say": "The realm verifies Gmail's R.S.A. signature itself, in one transaction, and pays out."
+        }
+      ]
+    },
+    {
+      "id": "forge",
+      "seconds": 6,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "Change a single byte, and it's rejected."
+        }
+      ]
+    },
+    {
+      "id": "badge",
+      "seconds": 9,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "The same proof earns a domain badge. Any realm can check it in one line."
+        }
+      ]
+    },
+    {
+      "id": "gates",
+      "seconds": 6,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "A student faucet. A DAO seat. An allowlist, by real internet domain.",
+          "say": "A student faucet. A DAO seat. An allow-list, by real internet domain."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "seconds": 13,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "And it's more than payments. A vault you recover with your inbox. A bounty that pays when GitHub emails that your pull request merged. Airdrops to a list of emails."
+        }
+      ]
+    },
+    {
+      "id": "keys",
+      "seconds": 9,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "Every key is public. Seeded from DNS, or proposed by anyone with a bond and a dispute window.",
+          "say": "Every key is public. Seeded from D.N.S., or proposed by anyone with a bond and a dispute window."
+        }
+      ]
+    },
+    {
+      "id": "live",
+      "seconds": 9,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "Live on Gno.land's Onyx testnet, with real Gmail proofs. Mainnet goes live after Wednesday's review, as soon as the mainnet GNOT arrives.",
+          "say": "Lyve on Gno land's Onyx testnet, with real Gmail proofs. Mainnet goes lyve after Wednesday's review, as soon as the mainnet gee-not arrives."
+        }
+      ]
+    },
+    {
+      "id": "line",
+      "seconds": 6,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "Don't ask for a screenshot. Ask for a signature."
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "seconds": 7,
+      "lines": [
+        {
+          "voice": "narrator",
+          "text": "Cachet. On Gno.land.",
+          "say": "Cashay. On Gno land."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+ "airdrop": {
+  "file": "footage/airdrop.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 272,
+  "marks": {
+   "airdrop_scroll": 104
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "rects": {}
+ },
+ "badge": {
+  "file": "footage/badge.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 264,
+  "marks": {},
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "rects": {
+   "badge": null
+  }
+ },
+ "escrow": {
+  "file": "footage/escrow.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 272,
+  "marks": {
+   "escrow_scroll": 104
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "rects": {}
+ },
+ "faucet": {
+  "file": "footage/faucet.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 272,
+  "marks": {
+   "faucet_scroll": 104
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "rects": {}
+ },
+ "forge": {
+  "file": "footage/forge.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 221,
+  "marks": {
+   "forge_type": 99,
+   "forge_rejected": 110
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "rects": {
+   "panel": {
+    "x": 92,
+    "y": 279,
+    "w": 1416,
+    "h": 264
+   },
+   "verdict": {
+    "x": 924,
+    "y": 383,
+    "w": 551,
+    "h": 48
+   }
+  }
+ },
+ "keys": {
+  "file": "footage/keys.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 204,
+  "marks": {},
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "rects": {}
+ },
+ "pdkim": {
+  "file": "footage/pdkim.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 254,
+  "marks": {
+   "pdkim_scroll": 75
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "rects": {}
+ },
+ "vault": {
+  "file": "footage/vault.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 272,
+  "marks": {
+   "vault_scroll": 104
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "rects": {}
+ },
+ "claim": {
+  "file": "footage/claim.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 402,
+  "marks": {
+   "claim_drop": 75,
+   "claim_valid": 84,
+   "claim_click": 138,
+   "claim_paid": 270
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "rects": {}
+ },
+ "send": {
+  "file": "footage/send.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 663,
+  "marks": {
+   "send_type": 35,
+   "send_seal": 301,
+   "send_sealed": 469
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "w": 1600,
+   "h": 900
+  },
+  "rects": {
+   "form": {
+    "x": 72,
+    "y": 59,
+    "w": 1456,
+    "h": 1197
+   },
+   "sealed": null
+  }
+ }
+}
