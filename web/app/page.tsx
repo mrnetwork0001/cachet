@@ -174,8 +174,12 @@ const FAQ: [string, ReactNode][] = [
     "Is this live on mainnet?",
     config.testnet ? (
       <>
-        This site runs on the Gno.land Onyx testnet ({config.chainId}), where test GNOT has no value. Mainnet (gnoland-1) follows the hackathon
-        review: the same realms at the same paths, deployed with the same key.
+        This site runs on the Gno.land Onyx testnet ({config.chainId}), where test GNOT has no value. On mainnet (gnoland-1), the DKIM library{" "}
+        <a className="underline" href="https://gno.land/p/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/dkim">
+          is live
+        </a>
+        . The realms are submitted with the same key at the same paths. They go live when mainnet&apos;s package approvers enable them, as
+        mainnet does for all new code. This site then switches to mainnet.
       </>
     ) : (
       <>

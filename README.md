@@ -15,11 +15,15 @@ DKIM signatures, verified inside GnoVM: no oracle, no bot, no backend.
 | Recovery vault | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/vault |
 | Email-oracle escrow | https://onyx.testnets.gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/escrow |
 | Chain | Gno.land Onyx testnet (`onyx-1`) |
-| Mainnet (`gnoland-1`) | `gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/cachet`, deployed with the same key after the hackathon review, as soon as mainnet GNOT arrives |
+| Mainnet (`gnoland-1`) DKIM library | https://gno.land/p/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/dkim (live since 2026-12-16) |
+| Mainnet (`gnoland-1`) realms | `gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/{cachet,edufaucet,vault,escrow}`: submitted 2026-12-16, waiting for mainnet's package approvers to enable them |
 
 **Status.** Deployed code can't be changed, so the Onyx realms run the code from
 before the final audit. Mainnet is deployed from this repository's current code,
-which adds the audit fixes listed under [Threat model](#threat-model).
+which adds the audit fixes listed under [Threat model](#threat-model). Mainnet
+reviews all new code: a submitted package is parked until one of the chain's
+package approvers enables it. `p/dkim` was enabled on 2026-12-16; the four realms
+are in the queue. The web app switches to mainnet once `r/cachet` is live.
 
 ## Why
 
@@ -274,6 +278,12 @@ The same key deploys the same paths on both networks. Every step is simulated
 first (free), then paid at the measured gas plus 10%. Packages that already
 exist are skipped, so the scripts are safe to rerun.
 
+Mainnet runs the `inert` code-submission policy: `addpkg` only parks a package
+(listed by the `vm/qinertpaths` query) until a package approver enables it, and
+the storage deposit is charged at that point. `deploy.sh` treats a parked package
+as submitted and moves on. Approvers must enable `p/dkim` before the realms,
+which import it. Provider keys can only be seeded once `r/cachet` is live.
+
 ```sh
 scripts/deploy.sh                              # Onyx testnet (onyx-1)
 scripts/seed-providers.sh                      # register the provider keys
@@ -297,7 +307,7 @@ gno/r/escrow       email-oracle escrow (verifies the body hash)
 web/               Next.js app (no backend; Adena + JSON-RPC)
 tools/vectorgen    test-vector generator (Go, go-msgauth)
 scripts/deploy.sh  idempotent deploy to onyx-1, or gnoland-1 with NETWORK=mainnet
-scripts/seed-providers.sh  registers the 11 provider DKIM keys from DNS
+scripts/seed-providers.sh  registers the 12 provider DKIM keys from DNS
 ```
 
 ## Roadmap
