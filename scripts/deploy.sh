@@ -53,6 +53,10 @@ print("ERR:"+str(r["Error"]) if r.get("Error") else base64.b64decode(r.get("Data
 
 exists() { [[ "$(query vm/qfile "$1")" != ERR:* ]]; }
 
+# Mainnet runs the "inert" code-submission policy: addpkg parks the package
+# until a package approver enables it (the deposit is charged then).
+parked() { query vm/qinertpaths "${1%/*}" | grep -qxF "$1"; }
+
 balance_ugnot() {
   query "bank/balances/$ADDR" "" | python3 -c 'import sys,re;m=re.search(r"(\d+)ugnot",sys.stdin.read());print(m.group(1) if m else 0)'
 }
@@ -78,11 +82,16 @@ addpkg() { # dir, pkgpath, max-deposit-ugnot
     echo "• $2 already exists, skipping"
     return
   fi
+  if parked "$2"; then
+    echo "• $2 already submitted, waiting for a package approver, skipping"
+    return
+  fi
   echo "• adding $2"
   tx addpkg -pkgdir "$1" -pkgpath "$2" -max-deposit "${3}ugnot"
   # The public RPC balances across nodes that can lag a few blocks; a call
   # simulated against a lagging node fails with "unexpected node". Wait.
-  until exists "$2"; do sleep 3; done
+  until exists "$2" || parked "$2"; do sleep 3; done
+  if ! exists "$2"; then echo "  parked: live once a package approver enables it"; return; fi
   sleep 10
 }
 
